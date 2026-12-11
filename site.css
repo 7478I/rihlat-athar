@@ -25,7 +25,7 @@ html{scroll-behavior:smooth}
 
   /* landing */
   .p-main header{flex-wrap:nowrap!important;align-items:flex-start!important}
-  #root .p-x,.p-main #root header a[aria-label="Rihlat Athar home"] img{height:88px!important}
+  #root .p-x,.p-main #root header a[aria-label="Rihlat Athar home"] img{height:100px!important}
   .p-main header>div{flex:1 1 auto;min-width:0;gap:4px!important;padding-top:4px}
   .p-main [aria-label="Makkah now"]{font-size:10.5px!important;gap:2px 7px!important;letter-spacing:.06em!important}
   .p-main nav[aria-label="Primary"]{width:auto;justify-content:flex-end!important;gap:0 16px!important}
