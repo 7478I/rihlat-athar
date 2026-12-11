@@ -23,7 +23,8 @@ html{scroll-behavior:smooth}
   #root nav[aria-label="Primary"]{width:100%;flex-wrap:nowrap!important;justify-content:space-between!important;gap:0 10px!important;padding-top:2px!important}
   #root nav[aria-label="Primary"] a{font-size:13px!important;padding:9px 0!important;white-space:nowrap}
   /* full-screen pages follow the visible part of the phone screen */
-  .p-main section,.p-site section{height:100vh!important;height:100svh!important;min-height:520px!important}
+  .p-site section{height:100vh!important;height:100svh!important;min-height:520px!important}
+  .p-main section{min-height:500px!important}
 
   /* landing */
   .p-main header{flex-wrap:nowrap!important;align-items:flex-start!important}
@@ -32,10 +33,6 @@ html{scroll-behavior:smooth}
   .p-main [aria-label="Makkah now"]{font-size:10.5px!important;gap:2px 7px!important;letter-spacing:.06em!important}
   .p-main nav[aria-label="Primary"]{width:auto;justify-content:flex-end!important;gap:0 16px!important}
   .p-main h1{font-size:clamp(32px,10vw,44px)!important}
-  .p-main section>div:last-child{flex-direction:row!important;flex-wrap:nowrap!important;align-items:flex-end!important;justify-content:space-between!important;gap:12px!important;padding:0 20px calc(22px + env(safe-area-inset-bottom,0px))!important}
-  .p-main nav[aria-label="Explore"],.p-main nav[aria-label="Travel"]{flex:0 1 auto!important;gap:2px!important}
-  .p-main nav[aria-label="Explore"] a,.p-main nav[aria-label="Travel"] a{font-size:clamp(17px,4.9vw,21px)!important;padding:8px 0!important;white-space:nowrap;text-shadow:0 1px 14px rgba(7,17,32,.95),0 0 4px rgba(7,17,32,.7)}
-
   /* landmark pages */
   .p-site header>a.opt{font-size:14px!important;margin-top:10px!important}
   .p-site section>div[style*="flex: 1 1 auto"]{padding:0 18px!important}
@@ -69,8 +66,27 @@ html{scroll-behavior:smooth}
   #root input[type="date"]{-webkit-appearance:none;appearance:none;min-height:48px;display:block;width:100%;box-sizing:border-box;text-align:left}
   #root input[type="date"]::-webkit-date-and-time-value{text-align:left}
   a,button{-webkit-tap-highlight-color:transparent}
-  /* landing photo on phones: soft night sky above, most of the mosque in a wide band below */
+}
+
+/* ---------- landing page: fluid on every screen ---------- */
+.p-main section{height:100vh!important;height:100svh!important;--bh:clamp(44px,6.4vh,60px);--bw:clamp(100vw,85vh,180vw)}
+@supports (height:1svh){.p-main section{--bh:clamp(44px,6.4svh,60px);--bw:clamp(100vw,85svh,180vw)}}
+.p-main nav[aria-label="Explore"] a,.p-main nav[aria-label="Travel"] a{-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);transition:color .4s ease,text-shadow .4s ease,border-color .4s ease,background .4s ease}
+.p-main nav[aria-label="Explore"] a:hover,.p-main nav[aria-label="Travel"] a:hover,.p-main nav[aria-label="Explore"] a:active,.p-main nav[aria-label="Travel"] a:active{border-color:#E6CE96!important;background:rgba(201,164,92,.16)!important}
+/* narrow or upright screens: the four options become a 2 x 2 block pinned to the bottom */
+@media (max-width:900px),(max-aspect-ratio:5/4){
+  .p-main section>div:last-child{display:grid!important;grid-template-columns:1fr 1fr;gap:10px!important;padding:0 clamp(12px,4vw,44px) calc(16px + env(safe-area-inset-bottom,0px))!important}
+  .p-main nav[aria-label="Explore"],.p-main nav[aria-label="Travel"]{display:contents!important;white-space:normal!important}
+  .p-main nav[aria-label="Explore"] a,.p-main nav[aria-label="Travel"] a{display:flex!important;align-items:center;justify-content:center;box-sizing:border-box;min-height:var(--bh);padding:4px 8px!important;font-size:clamp(14px,4.3vw,22px)!important;line-height:1.1!important;text-align:center;text-wrap:balance}
+}
+/* upright screens (phones, folds, tablets held upright): sky above, a wide view of the mosque just above the options */
+@media (max-aspect-ratio:5/4){
   .p-main img.m-sky{height:68%!important;object-fit:cover;object-position:100% 0!important;transform:scale(1.9);transform-origin:100% 0;-webkit-mask-image:linear-gradient(180deg,#000 26%,transparent 50%);mask-image:linear-gradient(180deg,#000 26%,transparent 50%)}
-  .p-main img.m-band{display:block!important;position:absolute;left:50%;bottom:calc(58px + env(safe-area-inset-bottom,0px));width:172%;max-width:none;height:auto;transform:translateX(-47%);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 84%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 84%,transparent 100%)}
+  .p-main img.m-band{display:block!important;position:absolute;left:0;margin-left:calc((100vw - var(--bw)) * .44);bottom:calc(var(--bh) * 2 + 34px + env(safe-area-inset-bottom,0px));width:var(--bw);max-width:none;height:auto;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 86%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 86%,transparent 100%)}
   .p-main section>div[aria-hidden="true"]{background:linear-gradient(180deg,rgba(7,17,32,.35) 0%,rgba(7,17,32,0) 30%,rgba(7,17,32,0) 80%,rgba(7,17,32,.55) 100%)!important}
+}
+@media (max-width:340px){
+  #root nav[aria-label="Primary"]{flex-wrap:wrap!important;justify-content:flex-end!important;gap:0 12px!important}
+  #root nav[aria-label="Primary"] a{font-size:12px!important;padding:6px 0!important}
+  .p-main header a[aria-label="Rihlat Athar home"] img{height:78px!important}
 }
