@@ -1,0 +1,12 @@
+body{margin:0;background:#0A1628;color-scheme:dark}
+a{color:#C9A45C;text-decoration:none}a:hover{color:#E6CE96}
+.pat{background-image:url(images/pattern.svg);background-size:152px 263px}
+.btn{transition:all .35s ease}.btn:hover{background:#E6CE96;color:#0A1628;border-color:#E6CE96}
+.ghost{transition:all .35s ease}.ghost:hover{background:rgba(201,164,92,.14);color:#E6CE96;border-color:#E6CE96}
+.lift{transition:border-color .4s ease,transform .4s ease,background .4s ease}.lift:hover{border-color:#E6CE96;transform:translateY(-4px)}
+select,input,textarea{font-family:inherit}select option{background:#0F2038;color:#F4EFE4}
+button{font-family:inherit;cursor:pointer}
+.soft{opacity:.55;transition:opacity .5s ease}.soft:hover,.soft:focus-visible{opacity:1}
+em{font-style:italic}
+.opt{transition:color .4s ease,text-shadow .4s ease,font-weight .4s ease}.opt:hover,.opt:focus-visible{color:#FBE9B7!important;font-weight:600!important;text-shadow:0 0 14px rgba(246,222,160,.95),0 0 46px rgba(201,164,92,.7)}
+html{scroll-behavior:smooth}
