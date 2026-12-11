@@ -7,16 +7,16 @@
 <meta name="theme-color" content="#0A1628">
 <link rel="apple-touch-icon" href="images/emblem.png">
 <title>Rihlat Athar — Private Fleet</title>
-<meta name="description" content="Rihlat Athar: a private pilgrimage and sacred heritage concierge for Makkah and Madinah. Guided ziyarah, a private fleet and unhurried care.">
+<meta name="description" content="Rihlat Athar: private guided ziyarah in Makkah and Madinah. Collected from your hotel lobby, taken to the sacred sites, and returned.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rihlat Athar">
 <meta property="og:title" content="Rihlat Athar — Private Fleet">
-<meta property="og:description" content="A private pilgrimage and sacred heritage concierge for Makkah and Madinah.">
+<meta property="og:description" content="Private guided ziyarah in Makkah and Madinah, from your hotel lobby and back.">
 <meta property="og:image" content="https://7478i.github.io/rihlat-athar/images/mosque-night.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/emblem.png">
-<link rel="stylesheet" href="fonts/fonts.css?v=849c591e">
-<link rel="stylesheet" href="site.css?v=849c591e">
+<link rel="stylesheet" href="fonts/fonts.css?v=683dc65b">
+<link rel="stylesheet" href="site.css?v=683dc65b">
 </head>
 <body class="p-one">
 <div id="root"></div>
@@ -56,12 +56,12 @@
 </div>
 </section>
 </script>
-<script src="rt.js?v=849c591e"></script>
+<script src="rt.js?v=683dc65b"></script>
 <script>
 class Component extends DCLogic {
 constructor(props) { super(props); this.state = { i: 0 }; }
 renderVals() {
-const A = [{"id": "sedan", "label": "Toyota Camry", "eyebrow": "Executive Sedan", "title": "Toyota Camry", "quote": "For couples and solo travellers, with a trained chauffeur.", "facts": [{"label": "Guests", "value": "Up to 3 passengers"}, {"label": "Luggage", "value": "3 suitcases"}, {"label": "On board", "value": "Zamzam, Wi-Fi, Arabic coffee"}]}, {"id": "suv", "label": "GMC Yukon", "eyebrow": "Full-Size SUV", "title": "GMC Yukon", "quote": "For families between Jeddah, Makkah and Madinah, with a trained chauffeur.", "facts": [{"label": "Guests", "value": "Up to 6 passengers"}, {"label": "Luggage", "value": "5 suitcases"}, {"label": "On board", "value": "Zamzam, Wi-Fi, Arabic coffee"}]}, {"id": "mpv", "label": "Hyundai Staria", "eyebrow": "Premium Lounge MPV", "title": "Hyundai Staria", "quote": "For larger families who wish to travel together, with a trained chauffeur.", "facts": [{"label": "Guests", "value": "Up to 7 passengers"}, {"label": "Luggage", "value": "6 suitcases"}, {"label": "On board", "value": "Zamzam, Wi-Fi, Arabic coffee"}]}, {"id": "van", "label": "Toyota Hiace", "eyebrow": "Group Van", "title": "Toyota Hiace", "quote": "For extended families and small groups, with a trained chauffeur.", "facts": [{"label": "Guests", "value": "Up to 12 passengers"}, {"label": "Luggage", "value": "10 suitcases"}, {"label": "On board", "value": "Zamzam, Wi-Fi, Arabic coffee"}]}];
+const A = [{"id": "sedan", "label": "Toyota Camry", "eyebrow": "Executive Sedan", "title": "Toyota Camry", "quote": "For couples and solo travellers.", "facts": [{"label": "Guests", "value": "Up to 3 passengers"}, {"label": "Chauffeur", "value": "Trained and private"}, {"label": "On board", "value": "Zamzam, Wi-Fi, Arabic coffee"}]}, {"id": "suv", "label": "GMC Yukon", "eyebrow": "Full-Size SUV", "title": "GMC Yukon", "quote": "For families, in comfort.", "facts": [{"label": "Guests", "value": "Up to 6 passengers"}, {"label": "Chauffeur", "value": "Trained and private"}, {"label": "On board", "value": "Zamzam, Wi-Fi, Arabic coffee"}]}, {"id": "mpv", "label": "Hyundai Staria", "eyebrow": "Premium Lounge MPV", "title": "Hyundai Staria", "quote": "For larger families who wish to travel together.", "facts": [{"label": "Guests", "value": "Up to 7 passengers"}, {"label": "Chauffeur", "value": "Trained and private"}, {"label": "On board", "value": "Zamzam, Wi-Fi, Arabic coffee"}]}, {"id": "van", "label": "Toyota Hiace", "eyebrow": "Group Van", "title": "Toyota Hiace", "quote": "For extended families and small groups.", "facts": [{"label": "Guests", "value": "Up to 12 passengers"}, {"label": "Chauffeur", "value": "Trained and private"}, {"label": "On board", "value": "Zamzam, Wi-Fi, Arabic coffee"}]}];
 const i = this.state.i, n = A.length;
 const out = { cur: A[i], count: (i + 1) + ' / ' + n,
 prev: () => this.setState({ i: (i + n - 1) % n }), next: () => this.setState({ i: (i + 1) % n }),
