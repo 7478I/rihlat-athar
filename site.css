@@ -21,7 +21,7 @@ html{scroll-behavior:smooth}
   #root nav[aria-label="Primary"]{width:100%;flex-wrap:nowrap!important;justify-content:space-between!important;gap:0 10px!important;padding-top:2px!important}
   #root nav[aria-label="Primary"] a{font-size:13px!important;padding:9px 0!important;white-space:nowrap}
   /* full-screen pages follow the visible part of the phone screen */
-  .p-main section,.p-site section{height:100svh!important;min-height:520px!important}
+  .p-main section,.p-site section{height:100vh!important;height:100svh!important;min-height:520px!important}
 
   /* landing */
   .p-main header{flex-wrap:nowrap!important;align-items:flex-start!important}
@@ -30,7 +30,7 @@ html{scroll-behavior:smooth}
   .p-main [aria-label="Makkah now"]{font-size:10.5px!important;gap:2px 7px!important;letter-spacing:.06em!important}
   .p-main nav[aria-label="Primary"]{width:auto;justify-content:flex-end!important;gap:0 16px!important}
   .p-main h1{font-size:clamp(32px,10vw,44px)!important}
-  .p-main section>div:last-child{flex-direction:column!important;align-items:center!important;gap:0!important;padding:0 20px 30px!important}
+  .p-main section>div:last-child{flex-direction:column!important;align-items:center!important;gap:0!important;padding:0 20px calc(26px + env(safe-area-inset-bottom,0px))!important}
   .p-main nav[aria-label="Explore"],.p-main nav[aria-label="Travel"]{flex:0 0 auto!important;width:100%;align-items:center!important;text-align:center!important;gap:0!important}
   .p-main nav[aria-label="Explore"] a,.p-main nav[aria-label="Travel"] a{font-size:23px!important;padding:9px 0!important;text-shadow:0 1px 16px rgba(7,17,32,.85)}
 
@@ -42,17 +42,17 @@ html{scroll-behavior:smooth}
   .p-site div[style*="max-width: 740px"]{gap:14px 4%!important}
   .p-site div[style*="max-width: 740px"]>div{flex:0 1 46%!important;max-width:46%!important;gap:5px!important}
   .p-site div[style*="max-width: 740px"] span{font-size:13.5px!important;line-height:1.35!important}
-  .p-site section>div:last-child{padding:0 14px 16px!important;gap:10px!important;align-items:flex-end!important}
+  .p-site section>div:last-child{padding:0 14px calc(14px + env(safe-area-inset-bottom,0px))!important;gap:10px!important;align-items:flex-end!important}
   .p-site section>div:last-child a{font-size:12px!important;gap:7px!important;max-width:46%}
 
   /* services and fleet: let the page scroll, options as a tidy row */
-  .p-one section{height:auto!important;min-height:100svh!important;overflow:visible!important}
+  .p-one section{height:auto!important;min-height:100vh!important;min-height:100svh!important;overflow:visible!important}
   .p-one section>div[style*="flex: 1 1 auto"]{padding:14px 20px 0!important;gap:10px!important}
   .p-one h1{font-size:clamp(30px,9vw,40px)!important}
   .p-one div[style*="max-width: 760px"]{gap:14px 4%!important}
   .p-one div[style*="max-width: 760px"]>div{flex:0 1 46%!important;gap:5px!important}
   .p-one div[style*="max-width: 760px"] span{font-size:14px!important}
-  .p-one section>div:last-child{flex-direction:column!important;align-items:center!important;gap:6px!important;padding:26px 20px 22px!important}
+  .p-one section>div:last-child{flex-direction:column!important;align-items:center!important;gap:6px!important;padding:26px 20px calc(20px + env(safe-area-inset-bottom,0px))!important}
   .p-one [role="tablist"]{flex-direction:row!important;flex-wrap:wrap!important;justify-content:center!important;align-items:center!important;gap:0 18px!important;width:100%}
   .p-one [role="tablist"] button{font-size:17px!important;padding:7px 0!important;min-height:38px!important;text-align:center!important}
 
@@ -62,4 +62,9 @@ html{scroll-behavior:smooth}
   .p-long h2{font-size:clamp(26px,7.6vw,36px)!important}
   .p-long section[style*="padding: 120px 6vw"]{padding:64px 20px!important;gap:44px!important}
   .p-long section[style*="padding: 0 6vw 120px"]{padding:0 20px 64px!important}
+  /* iPhone: no zoom when a field is tapped, tidy date fields, no grey tap flash */
+  #root input,#root select,#root textarea{font-size:16px!important}
+  #root input[type="date"]{-webkit-appearance:none;appearance:none;min-height:48px;display:block;width:100%;box-sizing:border-box;text-align:left}
+  #root input[type="date"]::-webkit-date-and-time-value{text-align:left}
+  a,button{-webkit-tap-highlight-color:transparent}
 }
