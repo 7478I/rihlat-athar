@@ -9,7 +9,19 @@ button{font-family:inherit;cursor:pointer}
 .soft{opacity:.55;transition:opacity .5s ease}.soft:hover,.soft:focus-visible{opacity:1}
 em{font-style:italic}
 .opt{transition:color .4s ease,text-shadow .4s ease,font-weight .4s ease}.opt:hover,.opt:focus-visible{color:#FBE9B7!important;font-weight:600!important;text-shadow:0 0 14px rgba(246,222,160,.95),0 0 46px rgba(201,164,92,.7)}
-
+.jr{display:flex;gap:0}
+.jr-step{flex:1 1 0;transition:flex-grow .7s ease}
+.jr-step .jr-veil{transition:opacity .7s ease}
+.jr-step .jr-text{transition:opacity .5s ease,transform .5s ease}
+@media (hover:hover){.jr:hover .jr-step{flex-grow:.82}.jr .jr-step:hover{flex-grow:1.7}.jr .jr-step:hover .jr-veil{opacity:.82}}
+@media (max-width:800px){
+.jr{flex-direction:column!important;height:auto!important}
+.jr-step{flex:none!important;min-height:44vh;border-left:0!important;border-top:1px solid rgba(201,164,92,.25)}
+.jr-line{display:none!important}
+.jr-node{left:26px!important;top:26px!important;transform:none!important}
+.jr-body{padding:24px 22px 26px 86px!important}
+.jr-rail{display:block!important}
+}
 .ghost{transition:all .35s ease}.ghost:hover{background:rgba(201,164,92,.14);color:#E6CE96;border-color:#E6CE96}
 html{scroll-behavior:smooth}
 
@@ -114,4 +126,12 @@ body.p-madinah{background:#06241E}body.p-makkah{background:#14100B}
 @media (max-width:380px){
   #root nav[aria-label="Primary"]{gap:0 6px!important}
   #root nav[aria-label="Primary"] a{font-size:12px!important}
+}
+
+/* Experience page on phones */
+@media (max-width:700px){
+  .p-long .sd-panel{margin-bottom:22px!important}
+  .jr-step h3{font-size:24px!important;text-align:left}
+  .jr-step .jr-body{align-items:flex-start!important;text-align:left!important}
+  .jr-step .jr-text{max-width:none!important}
 }
