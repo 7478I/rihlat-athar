@@ -10,7 +10,7 @@
 <link rel="icon" href="images/emblem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Figtree:wght@300..700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=fcf1b264">
+<link rel="stylesheet" href="site.css?v=4c6194e1">
 <style>
 .rt{position:relative;background:#0A1628;color:#F4EFE4;font-family:Figtree,sans-serif;overflow:hidden}
 .rt-head{padding:clamp(18px,4vh,44px) 6vw 0;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 40px}
@@ -18,7 +18,7 @@
 .rt h1{margin:10px 0 0;font-family:Newsreader,serif;font-weight:300;font-size:clamp(32px,4.4vw,60px);line-height:1.06;color:#E6CE96;text-wrap:balance}
 .rt-lede{margin:12px 0 0;max-width:560px;font-weight:300;font-size:clamp(15px,1.25vw,17px);line-height:1.65;color:rgba(244,239,228,.86)}
 .rt-tabs{display:flex;gap:10px}
-.rt-tab{padding:13px 26px;border-radius:14px;border:1px solid rgba(201,164,92,.6);background:transparent;color:#F4EFE4;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;min-height:46px;transition:all .35s ease}
+.rt-tab{padding:13px 26px;border-radius:14px;border:1px solid rgba(201,164,92,.6);background:rgba(110,31,46,.45);color:#F4EFE4;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;min-height:46px;transition:all .35s ease}
 .rt-tab[aria-selected="true"]{background:#C9A45C;border-color:#C9A45C;color:#0A1628}
 .rt-body{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:0 3vw;padding:0 6vw;align-items:center}
 .rt-stage{clip-path:inset(-80px 0 -30px -6vw);position:relative;height:clamp(320px,58vh,600px);perspective:1300px;perspective-origin:50% 20%;display:flex;align-items:center;justify-content:center}
@@ -51,12 +51,12 @@
 .rt-list .rt-s{display:block;font-family:Figtree,sans-serif;font-size:12.5px;font-weight:300;line-height:1.45;color:rgba(244,239,228,.72);margin-top:2px}
 .rt-list .rt-d{font-size:11.5px;letter-spacing:.08em;color:#C9A45C;text-align:right;white-space:nowrap}
 .rt-list li.on a,.rt-list li.on .rt-row{background:rgba(201,164,92,.16)}
-.rt-list a:hover{background:rgba(201,164,92,.1)}
+.rt-list a:hover{background:rgba(110,31,46,.45)}
 .rt-foot{padding:clamp(18px,3vh,30px) 6vw clamp(34px,6vh,60px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 30px}
 .rt-sum{font-size:13.5px;font-weight:300;line-height:1.6;color:rgba(244,239,228,.78);max-width:640px}
 .rt-sum b{font-weight:500;color:#E6CE96}
 .rt-btn{display:inline-block;padding:15px 30px;border-radius:14px;background:#C9A45C;border:1px solid #C9A45C;color:#0A1628;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;line-height:1.35}
-.rt-ghost{padding:11px 20px;border-radius:14px;border:1px solid rgba(201,164,92,.6);background:rgba(10,22,40,.6);color:#E6CE96;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;min-height:42px}
+.rt-ghost{padding:11px 20px;border-radius:14px;border:1px solid rgba(201,164,92,.6);background:rgba(110,31,46,.6);color:#E6CE96;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;min-height:42px}
 /* Madinah: deep green and pearl; Makkah keeps warm gold */
 .rt{transition:background 1s ease}
 .rt[data-city="makkah"]{background:linear-gradient(180deg,#0A1628 0%,#15110D 100%)}
@@ -108,7 +108,7 @@
 <p class="rt-credit" id="credit" style="display:none">Satellite view: <a href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless – https://s2maps.eu</a> by <a href="https://eox.at" target="_blank" rel="noopener">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2016 &amp; 2017)</p>
 <div class="rt-foot"><p class="rt-sum" id="sum"></p><a class="rt-btn btn" href="inquire.html">Compose Your Journey</a></div>
 </section>
-<footer style="box-sizing: border-box; width: 100%; background: #050D19; border-top: 1px solid #C9A45C; font-family: Figtree, sans-serif; color: #F4EFE4">
+<footer style="box-sizing: border-box; width: 100%; background: linear-gradient(180deg, #050D19 0%, #2B0F18 100%); border-top: 1px solid #C9A45C; font-family: Figtree, sans-serif; color: #F4EFE4">
 <div style="padding: 72px 6vw 56px; display: flex; flex-wrap: wrap; gap: 56px 80px; align-items: flex-start">
 <div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 22px; align-items: flex-start"><img src="images/logo-en.png" alt="Rihlat Athar" style="height: 200px; width: auto; display: block"><p style="margin: 0; font-size: 14px; font-weight: 300; line-height: 1.7; color: #A9B4C4; max-width: 280px">A private pilgrimage and sacred heritage concierge serving Makkah and Madinah.</p></div>
 <nav aria-label="Footer" style="flex: 0 1 240px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: Figtree, sans-serif; font-size: 11px; letter-spacing: 0.3em; color: #C9A45C; text-transform: uppercase; margin-bottom: 8px">Navigate</span><a href="index.html" style="font-family: Figtree, sans-serif; font-size: 15px; font-weight: 300; color: #F4EFE4">Home</a><a href="experience.html" style="font-family: Figtree, sans-serif; font-size: 15px; font-weight: 300; color: #F4EFE4">The Experience</a><a href="sites.html" style="font-family: Figtree, sans-serif; font-size: 15px; font-weight: 300; color: #F4EFE4">Sacred &amp; Historical Sites</a><a href="services.html" style="font-family: Figtree, sans-serif; font-size: 15px; font-weight: 300; color: #F4EFE4">Our Services</a><a href="fleet.html" style="font-family: Figtree, sans-serif; font-size: 15px; font-weight: 300; color: #F4EFE4">Private Fleet</a><a href="inquire.html" style="font-family: Figtree, sans-serif; font-size: 15px; font-weight: 300; color: #F4EFE4">Inquire</a></nav>
