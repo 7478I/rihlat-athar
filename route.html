@@ -10,7 +10,7 @@
 <link rel="icon" href="images/emblem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Figtree:wght@300..700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=19b03d49">
+<link rel="stylesheet" href="site.css?v=f8f264aa">
 <style>
 .rt{position:relative;background:#0A1628;color:#F4EFE4;font-family:Figtree,sans-serif;overflow:hidden}
 .rt-head{padding:clamp(18px,4vh,44px) 6vw 0;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 40px}
@@ -21,11 +21,15 @@
 .rt-tab{padding:13px 26px;border-radius:14px;border:1px solid rgba(201,164,92,.6);background:transparent;color:#F4EFE4;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;min-height:46px;transition:all .35s ease}
 .rt-tab[aria-selected="true"]{background:#C9A45C;border-color:#C9A45C;color:#0A1628}
 .rt-body{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:0 3vw;padding:0 6vw;align-items:center}
-.rt-stage{position:relative;height:clamp(320px,58vh,600px);perspective:1300px;perspective-origin:50% 20%;display:flex;align-items:center;justify-content:center}
+.rt-stage{clip-path:inset(-80px 0 -30px -6vw);position:relative;height:clamp(320px,58vh,600px);perspective:1300px;perspective-origin:50% 20%;display:flex;align-items:center;justify-content:center}
 .rt-plane{position:relative;flex:0 0 auto;width:min(118%,980px);aspect-ratio:1000/800;transform:rotateX(56deg) rotateZ(var(--rz,-8deg));transform-style:preserve-3d;will-change:transform}
 .rt-plane svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .rt-ground{position:absolute;inset:-6%;border-radius:50%;background:radial-gradient(closest-side,rgba(36,58,92,.75) 0%,rgba(20,36,60,.55) 55%,rgba(10,22,40,0) 100%)}
 #pins{position:absolute;inset:0;z-index:3;pointer-events:none}
+.rt-sat{position:absolute;inset:-22.5%;background-size:100% 100%;background-position:center;opacity:0;transition:opacity 1.2s ease;filter:saturate(.7) brightness(.6) contrast(1.12);-webkit-mask-image:radial-gradient(closest-side,#000 52%,transparent 96%);mask-image:radial-gradient(closest-side,#000 52%,transparent 96%)}
+.rt-sat::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,22,40,.5),rgba(16,30,54,.22))}
+.has-sat .rt-sketch{opacity:.0;transition:opacity 1s ease}
+.rt-credit{margin:6px 6vw 0;font-size:10.5px;line-height:1.5;color:rgba(244,239,228,.55)}.rt-credit a{color:rgba(230,206,150,.8)}
 .rt-pin{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
 .rt-pin.on{z-index:5}
 .rt-stand{position:absolute;left:0;bottom:0;pointer-events:auto}
@@ -62,6 +66,7 @@
   .rt-name{display:none}.rt-pin.on .rt-name{display:inline;padding:0 8px 0 7px}
   .rt-ctl{left:20px}
   .rt-tab{padding:11px 20px}
+  .rt-credit{margin:6px 20px 0}
   .rt-foot{padding:20px 20px calc(34px + env(safe-area-inset-bottom,0px))}
   .rt-btn{width:100%;box-sizing:border-box;text-align:center}
 }
@@ -81,10 +86,11 @@
 <div class="rt-tabs" role="tablist" aria-label="City"><button type="button" class="rt-tab" role="tab" data-city="makkah" aria-selected="true">Makkah</button><button type="button" class="rt-tab" role="tab" data-city="madinah" aria-selected="false">Madinah</button></div>
 </div>
 <div class="rt-body">
-<div class="rt-stage"><div class="rt-plane" id="plane"><div class="rt-ground"></div><svg id="map" viewBox="0 0 1000 800" role="img" aria-label="Animated map of the ziyarah route"></svg></div><div id="pins"></div>
+<div class="rt-stage"><div class="rt-plane" id="plane"><div class="rt-ground"></div><div class="rt-sat" id="sat"></div><svg id="map" viewBox="0 0 1000 800" role="img" aria-label="Animated map of the ziyarah route"></svg></div><div id="pins"></div>
 <div class="rt-ctl"><button type="button" class="rt-ghost" id="play">Pause</button><span class="rt-leg" id="leg" aria-live="off"></span></div></div>
 <ol class="rt-list" id="stops"></ol>
 </div>
+<p class="rt-credit" id="credit" style="display:none">Satellite view: <a href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless – https://s2maps.eu</a> by <a href="https://eox.at" target="_blank" rel="noopener">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2016 &amp; 2017)</p>
 <div class="rt-foot"><p class="rt-sum" id="sum"></p><a class="rt-btn btn" href="inquire.html">Compose Your Journey</a></div>
 </section>
 <footer style="box-sizing: border-box; width: 100%; background: #050D19; border-top: 1px solid #C9A45C; font-family: Figtree, sans-serif; color: #F4EFE4">
@@ -93,7 +99,7 @@
 <nav aria-label="Footer" style="flex: 0 1 240px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: Figtree, sans-serif; font-size: 11px; letter-spacing: 0.3em; color: #C9A45C; text-transform: uppercase; margin-bottom: 8px">Navigate</span><a href="index.html" style="font-family: Figtree, sans-serif; font-size: 15px; font-weight: 300; color: #F4EFE4">Home</a><a href="experience.html" style="font-family: Figtree, sans-serif; font-size: 15px; font-weight: 300; color: #F4EFE4">The Experience</a><a href="sites.html" style="font-family: Figtree, sans-serif; font-size: 15px; font-weight: 300; color: #F4EFE4">Sacred &amp; Historical Sites</a><a href="services.html" style="font-family: Figtree, sans-serif; font-size: 15px; font-weight: 300; color: #F4EFE4">Our Services</a><a href="fleet.html" style="font-family: Figtree, sans-serif; font-size: 15px; font-weight: 300; color: #F4EFE4">Private Fleet</a><a href="inquire.html" style="font-family: Figtree, sans-serif; font-size: 15px; font-weight: 300; color: #F4EFE4">Inquire</a></nav>
 <div style="flex: 3 1 420px; display: flex; flex-direction: column; gap: 20px"><span style="font-family: Figtree, sans-serif; font-size: 11px; letter-spacing: 0.3em; color: #C9A45C; text-transform: uppercase">Regional Offices</span><div style="display: flex; flex-wrap: wrap; gap: 28px"><div style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Newsreader, serif; font-weight: 300; font-size: 26px; color: #F4EFE4">Jeddah</span><span style="font-family: Figtree, sans-serif; font-size: 14px; font-weight: 300; color: #A9B4C4">Gateway office</span><span style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #A9B4C4">[OFFICE ADDRESS]</span><span style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #A9B4C4">[TELEPHONE]</span></div><div style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Newsreader, serif; font-weight: 300; font-size: 26px; color: #F4EFE4">Makkah</span><span style="font-family: Figtree, sans-serif; font-size: 14px; font-weight: 300; color: #A9B4C4">Sanctuary desk</span><span style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #A9B4C4">[OFFICE ADDRESS]</span><span style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #A9B4C4">[TELEPHONE]</span></div><div style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Newsreader, serif; font-weight: 300; font-size: 26px; color: #F4EFE4">Madinah</span><span style="font-family: Figtree, sans-serif; font-size: 14px; font-weight: 300; color: #A9B4C4">Heritage desk</span><span style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #A9B4C4">[OFFICE ADDRESS]</span><span style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #A9B4C4">[TELEPHONE]</span></div></div></div>
 </div>
-<div style="border-top: 1px solid rgba(201,164,92,0.28); padding: 22px 6vw; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px"><span style="font-size: 12px; letter-spacing: 0.12em; color: #A9B4C4">© 2026 Rihlat Athar. All rights reserved.</span><span lang="ar" dir="rtl" style="font-family: Amiri, serif; font-size: 22px; color: #C9A45C">رحلة أثر</span></div>
+<div style="border-top: 1px solid rgba(201,164,92,0.28); padding: 22px 6vw; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px"><span style="font-size: 12px; letter-spacing: 0.12em; color: #A9B4C4">© 2026 Rihlat Athar. All rights reserved. Weather data by Open-Meteo.com.</span><span lang="ar" dir="rtl" style="font-family: Amiri, serif; font-size: 22px; color: #C9A45C">رحلة أثر</span></div>
 </footer>
 </div>
 <script>
@@ -120,25 +126,26 @@ var CITIES={
   {n:'Mount Uhud',lat:24.5030,lon:39.6117,h:34,m:1,href:'site-uhud.html',note:'The battlefield and the Martyrs\' cemetery',d:'15 min drive'}
  ],back:'15 min return to the Prophet\'s Mosque'}
 };
-var NS='http://www.w3.org/2000/svg',W=1000,H=800,PAD=170;
+var NS='http://www.w3.org/2000/svg',W=1000,H=800,PAD=160;
 var plane=document.getElementById('plane'),svg=document.getElementById('map'),pins=document.getElementById('pins'),list=document.getElementById('stops'),
     legEl=document.getElementById('leg'),sumEl=document.getElementById('sum'),playBtn=document.getElementById('play');
-var legs=[],pts=[],bases=[],stage=document.querySelector('.rt-stage'),city,st,playing=true,car,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var geo,current,sat=document.getElementById('sat'),credit=document.getElementById('credit'),legs=[],pts=[],bases=[],stage=document.querySelector('.rt-stage'),city,st,playing=true,car,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e}
 function project(stops){
- // true bearings from the city centre, with distances eased so the close-in stops do not sit on top of each other
+ // true scale: the plane is a north-up rectangle of real ground, so the satellite picture and the stops line up
  var la=stops.map(function(s){return s.lat}),lo=stops.map(function(s){return s.lon});
- var cla=(Math.min.apply(0,la)+Math.max.apply(0,la))/2,clo=(Math.min.apply(0,lo)+Math.max.apply(0,lo))/2,k=Math.cos(cla*Math.PI/180);
- var q=stops.map(function(p){var x=(p.lon-clo)*k,y=(p.lat-cla),r=Math.sqrt(x*x+y*y)||1e-9,rr=Math.pow(r,.55);return {x:x/r*rr,y:y/r*rr}});
- var xs=q.map(function(p){return p.x}),ys=q.map(function(p){return p.y}),x0=Math.min.apply(0,xs),x1=Math.max.apply(0,xs),y0=Math.min.apply(0,ys),y1=Math.max.apply(0,ys);
- var s=Math.min((W-2*PAD)/(x1-x0),(H-2*PAD)/(y1-y0));
- return q.map(function(p){return {x:W/2+(p.x-(x0+x1)/2)*s,y:H/2-(p.y-(y0+y1)/2)*s}});
+ var la0=Math.min.apply(0,la),la1=Math.max.apply(0,la),lo0=Math.min.apply(0,lo),lo1=Math.max.apply(0,lo),cla=(la0+la1)/2,clo=(lo0+lo1)/2,k=Math.cos(cla*Math.PI/180);
+ var s=Math.min((W-2*PAD)/((lo1-lo0)*k),(H-2*PAD)/(la1-la0));
+ geo={cla:cla,clo:clo,dlon:W/2/s/k,dlat:H/2/s};
+ return stops.map(function(p){return {x:W/2+(p.lon-clo)*k*s,y:H/2-(p.lat-cla)*s}});
 }
+function satUrl(g){var m=1.45,px=1600;return 'https://tiles.maps.eox.at/wms?service=WMS&version=1.1.1&request=GetMap&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&width='+px+'&height='+Math.round(px*H/W)+'&bbox='+[(g.clo-g.dlon*m).toFixed(5),(g.cla-g.dlat*m).toFixed(5),(g.clo+g.dlon*m).toFixed(5),(g.cla+g.dlat*m).toFixed(5)].join(',')}
+function loadSat(name,g){sat.style.opacity=0;plane.classList.remove('has-sat');var u=satUrl(g),im=new Image();im.onload=function(){if(current!=name)return;sat.style.backgroundImage='url("'+u+'")';plane.classList.add('has-sat');sat.style.opacity=1;credit.style.display='block'};im.onerror=function(){if(current==name)credit.style.display='none'};im.src=u}
 function rnd(seed){return function(){seed=(seed*16807)%2147483647;return seed/2147483647}}
 function build(name){
- city=CITIES[name];var S=city.stops;pts=project(S);legs=[];svg.innerHTML='';pins.innerHTML='';list.innerHTML='';
+ city=CITIES[name];current=name;var S=city.stops;pts=project(S);loadSat(name,geo);legs=[];svg.innerHTML='';pins.innerHTML='';list.innerHTML='';
  var defs=el('defs',{});defs.innerHTML='<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><radialGradient id="fade"><stop offset="55%" stop-color="#fff"/><stop offset="100%" stop-color="#000"/></radialGradient><mask id="mk"><rect x="-80" y="-80" width="1160" height="960" fill="url(#fade)"/></mask>';svg.appendChild(defs);
- var g=el('g',{mask:'url(#mk)'});svg.appendChild(g);
+ var g=el('g',{mask:'url(#mk)','class':'rt-sketch'});svg.appendChild(g);
  for(var i=-1;i<=11;i++){g.appendChild(el('line',{x1:i*100,y1:-80,x2:i*100,y2:880,stroke:'rgba(201,164,92,.09)','stroke-width':1}))}
  for(i=-1;i<=9;i++){g.appendChild(el('line',{x1:-80,y1:i*100,x2:1080,y2:i*100,stroke:'rgba(201,164,92,.09)','stroke-width':1}))}
  var r=rnd(name=='makkah'?7:19),hills=[];S.forEach(function(s,i){if(s.m)hills.push(pts[i])});
@@ -147,7 +154,7 @@ function build(name){
  var n=S.length;
  for(i=0;i<n;i++){var a=pts[i],b=pts[(i+1)%n],mx=(a.x+b.x)/2,my=(a.y+b.y)/2,dx=b.x-a.x,dy=b.y-a.y,bend=(i%2?-1:1)*.14;
   var d='M'+a.x+' '+a.y+' Q'+(mx-dy*bend)+' '+(my+dx*bend)+' '+b.x+' '+b.y;
-  svg.appendChild(el('path',{d:d,fill:'none',stroke:'rgba(244,239,228,.28)','stroke-width':2,'stroke-dasharray':'3 9','stroke-linecap':'round'}));
+  svg.appendChild(el('path',{d:d,fill:'none',stroke:'rgba(244,239,228,.5)','stroke-width':2,'stroke-dasharray':'3 9','stroke-linecap':'round'}));
   var p=el('path',{d:d,fill:'none',stroke:'#F0D48F','stroke-width':4,'stroke-linecap':'round',filter:'url(#glow)'});svg.appendChild(p);
   var L=p.getTotalLength();p.setAttribute('stroke-dasharray',L);p.setAttribute('stroke-dashoffset',L);legs.push({p:p,L:L});}
  bases=[];pts.forEach(function(p,i){var bc=el('circle',{cx:p.x,cy:p.y,r:2,fill:'none'});svg.appendChild(bc);bases.push(bc);svg.appendChild(el('circle',{cx:p.x,cy:p.y,r:13,fill:'rgba(10,22,40,.9)',stroke:'#C9A45C','stroke-width':2}));svg.appendChild(el('circle',{cx:p.x,cy:p.y,r:4.5,fill:'#C9A45C'}))});
@@ -157,7 +164,7 @@ function build(name){
   var tag=s.href?'a':'a';pin.innerHTML='<div class="rt-stand"><'+tag+(s.href?' href="'+s.href+'"':'')+'><span class="rt-chip"><span class="rt-num">'+(i?i:'★')+'</span><span class="rt-name">'+s.n+'</span></span><span class="rt-stem" style="height:'+s.h+'px"></span></'+tag+'></div>';pins.appendChild(pin);
   var li=document.createElement('li');var inner='<span class="rt-n">'+(i?i:'★')+'</span><span class="rt-t">'+s.n+'<span class="rt-s">'+s.note+'</span></span><span class="rt-d">'+s.d+'</span>';
   li.innerHTML=s.href?'<a href="'+s.href+'">'+inner+'</a>':'<div class="rt-row">'+inner+'</div>';list.appendChild(li);});
- sumEl.innerHTML=city.sum+' The map is a sketch: directions are true, distances are eased for clarity, and drive times are approximate.';
+ sumEl.innerHTML=city.sum+' Site positions and drive times are approximate.';
  document.querySelectorAll('.rt-tab').forEach(function(t){t.setAttribute('aria-selected',t.dataset.city==name?'true':'false')});
  st={leg:0,phase:'dwell',t0:performance.now(),dur:1400};mark(0);place(0,0);
  if(reduce){legs.forEach(function(l){l.p.setAttribute('stroke-dashoffset',0)});legEl.textContent='The full loop';}

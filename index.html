@@ -10,7 +10,7 @@
 <link rel="icon" href="images/emblem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Figtree:wght@300..700&amp;family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=19b03d49">
+<link rel="stylesheet" href="site.css?v=f8f264aa">
 </head>
 <body class="p-main">
 <div id="root"></div>
@@ -22,7 +22,7 @@
 <header style="position: relative; padding: 34px 6vw 0; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px 40px">
 <a href="index.html" aria-label="Rihlat Athar home"><img src="images/logo-en.png" alt="Rihlat Athar" style="display: block; height: clamp(104px, 21vh, 200px); width: auto"></a>
 <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px">
-<div aria-label="Makkah now" style="display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 4px 12px; font-family: Figtree, sans-serif; font-weight: 400; font-size: 12px; letter-spacing: 0.1em; color: rgba(244,239,228,0.8)"><span style="font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: #C9A45C">Makkah</span><span>{{ time }}</span><span aria-hidden="true" style="color: rgba(201,164,92,0.7)">·</span><span>31° Clear (sample)</span><span aria-hidden="true" style="color: rgba(201,164,92,0.7)">·</span><span>{{ hijri }}</span></div>
+<div aria-label="Makkah now" style="display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 4px 12px; font-family: Figtree, sans-serif; font-weight: 400; font-size: 12px; letter-spacing: 0.1em; color: rgba(244,239,228,0.8)"><span style="font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: #C9A45C">Makkah</span><span>{{ time }}</span><sc-if value="{{ wx }}"><span aria-hidden="true" style="color: rgba(201,164,92,0.7)">·</span><span>{{ wx }}</span></sc-if><span aria-hidden="true" style="color: rgba(201,164,92,0.7)">·</span><span>{{ hijri }}</span></div>
 <nav aria-label="Primary" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 44px; padding-top: 0"><a class="opt" href="experience.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #F4EFE4; padding: 12px 0">The Experience</a><a class="opt" href="sites.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #F4EFE4; padding: 12px 0">Sacred Sites</a><a class="opt" href="inquire.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #F4EFE4; padding: 12px 0">Inquire</a></nav>
 </div>
 </header>
@@ -35,7 +35,7 @@
 </div>
 </section>
 </script>
-<script src="rt.js?v=19b03d49"></script>
+<script src="rt.js?v=f8f264aa"></script>
 <script>
 class Component extends DCLogic {
 componentDidMount() { this.tick = setInterval(() => this.forceUpdate(), 20000); }
@@ -48,6 +48,11 @@ try { hijri = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { timeZone: 'A
 return { time: time, hijri: hijri };
 }
 }
+/* live Makkah weather (Open-Meteo); the line simply stays hidden if it cannot be fetched */
+(function(){var L={0:'Clear',1:'Mainly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Fog',51:'Drizzle',53:'Drizzle',55:'Drizzle',56:'Drizzle',57:'Drizzle',61:'Rain',63:'Rain',65:'Heavy rain',66:'Rain',67:'Rain',71:'Snow',73:'Snow',75:'Snow',77:'Snow',80:'Showers',81:'Showers',82:'Heavy showers',85:'Snow',86:'Snow',95:'Thunderstorm',96:'Thunderstorm',99:'Thunderstorm'};
+var rv=Component.prototype.renderVals;Component.prototype.renderVals=function(){var v=rv.call(this)||{};v.wx=window.__wx||'';return v};
+function get(){fetch('https://api.open-meteo.com/v1/forecast?latitude=21.4225&longitude=39.8262&current=temperature_2m,weather_code&timezone=Asia%2FRiyadh').then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.current||typeof d.current.temperature_2m!='number')return;var c=d.current;window.__wx=Math.round(c.temperature_2m)+'\u00b0 '+(L[c.weather_code]||'');if(window.RT)RT.render()}).catch(function(){})}
+get();setInterval(get,15*60*1000);})();
 RT.mount(Component);
 </script>
 </body>
