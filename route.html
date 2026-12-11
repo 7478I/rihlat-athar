@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no, date=no, address=no">
+<meta name="theme-color" content="#0A1628">
+<link rel="apple-touch-icon" href="images/emblem.png">
+<title>Rihlat Athar — The Route</title>
+<link rel="icon" href="images/emblem.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Figtree:wght@300..700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=19b03d49">
+<style>
+.rt{position:relative;background:#0A1628;color:#F4EFE4;font-family:Figtree,sans-serif;overflow:hidden}
+.rt-head{padding:clamp(18px,4vh,44px) 6vw 0;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 40px}
+.rt-eyebrow{font-size:12px;font-weight:500;letter-spacing:.34em;text-transform:uppercase;color:#C9A45C}
+.rt h1{margin:10px 0 0;font-family:Newsreader,serif;font-weight:300;font-size:clamp(32px,4.4vw,60px);line-height:1.06;color:#E6CE96;text-wrap:balance}
+.rt-lede{margin:12px 0 0;max-width:560px;font-weight:300;font-size:clamp(15px,1.25vw,17px);line-height:1.65;color:rgba(244,239,228,.86)}
+.rt-tabs{display:flex;gap:10px}
+.rt-tab{padding:13px 26px;border-radius:14px;border:1px solid rgba(201,164,92,.6);background:transparent;color:#F4EFE4;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;min-height:46px;transition:all .35s ease}
+.rt-tab[aria-selected="true"]{background:#C9A45C;border-color:#C9A45C;color:#0A1628}
+.rt-body{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:0 3vw;padding:0 6vw;align-items:center}
+.rt-stage{position:relative;height:clamp(320px,58vh,600px);perspective:1300px;perspective-origin:50% 20%;display:flex;align-items:center;justify-content:center}
+.rt-plane{position:relative;flex:0 0 auto;width:min(118%,980px);aspect-ratio:1000/800;transform:rotateX(56deg) rotateZ(var(--rz,-8deg));transform-style:preserve-3d;will-change:transform}
+.rt-plane svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rt-ground{position:absolute;inset:-6%;border-radius:50%;background:radial-gradient(closest-side,rgba(36,58,92,.75) 0%,rgba(20,36,60,.55) 55%,rgba(10,22,40,0) 100%)}
+#pins{position:absolute;inset:0;z-index:3;pointer-events:none}
+.rt-pin{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
+.rt-pin.on{z-index:5}
+.rt-stand{position:absolute;left:0;bottom:0;pointer-events:auto}
+.rt-stand>a{display:flex;flex-direction:column;align-items:center;transform:translateX(-50%);color:#F4EFE4;text-decoration:none;white-space:nowrap}
+.rt-chip{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:14px;border:1px solid rgba(201,164,92,.45);background:rgba(10,22,40,.82);font-size:13px;font-weight:500;letter-spacing:.02em;transition:all .4s ease}
+.rt-num{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid #C9A45C;color:#C9A45C;font-size:11px;font-weight:600}
+.rt-stem{width:1px;background:linear-gradient(180deg,#C9A45C,rgba(201,164,92,.15))}
+.rt-pin.on .rt-chip{background:#C9A45C;border-color:#F6DEA0;color:#0A1628;box-shadow:0 0 22px rgba(246,222,160,.75)}
+.rt-pin.on .rt-num{border-color:#0A1628;color:#0A1628}
+.rt-pin.done .rt-chip{border-color:rgba(201,164,92,.85)}
+.rt-ctl{position:absolute;left:0;bottom:8px;display:flex;align-items:center;gap:16px;z-index:4}
+.rt-leg{font-size:13px;letter-spacing:.06em;color:rgba(244,239,228,.8);min-height:18px}
+.rt-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.rt-list li{border-top:1px solid rgba(201,164,92,.18)}
+.rt-list li:last-child{border-bottom:1px solid rgba(201,164,92,.18)}
+.rt-list a,.rt-list .rt-row{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:4px 12px;padding:11px 8px;color:#F4EFE4;text-decoration:none;border-radius:10px;transition:background .4s ease}
+.rt-list .rt-n{font-family:Newsreader,serif;font-size:22px;color:#C9A45C}
+.rt-list .rt-t{font-family:Newsreader,serif;font-size:clamp(17px,1.5vw,21px);line-height:1.2}
+.rt-list .rt-s{display:block;font-family:Figtree,sans-serif;font-size:12.5px;font-weight:300;line-height:1.45;color:rgba(244,239,228,.72);margin-top:2px}
+.rt-list .rt-d{font-size:11.5px;letter-spacing:.08em;color:#C9A45C;text-align:right;white-space:nowrap}
+.rt-list li.on a,.rt-list li.on .rt-row{background:rgba(201,164,92,.16)}
+.rt-list a:hover{background:rgba(201,164,92,.1)}
+.rt-foot{padding:clamp(18px,3vh,30px) 6vw clamp(34px,6vh,60px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 30px}
+.rt-sum{font-size:13.5px;font-weight:300;line-height:1.6;color:rgba(244,239,228,.78);max-width:640px}
+.rt-sum b{font-weight:500;color:#E6CE96}
+.rt-btn{display:inline-block;padding:15px 30px;border-radius:14px;background:#C9A45C;border:1px solid #C9A45C;color:#0A1628;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;line-height:1.35}
+.rt-ghost{padding:11px 20px;border-radius:14px;border:1px solid rgba(201,164,92,.6);background:rgba(10,22,40,.6);color:#E6CE96;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;min-height:42px}
+@media (max-width:900px){
+  .rt-head{padding:14px 20px 0}
+  .rt-body{grid-template-columns:1fr;padding:0 20px}
+  .rt-stage{height:clamp(250px,42vh,420px);margin:0 -20px}
+  .rt-plane{width:108%}
+  .rt-chip{font-size:12px;padding:4px;gap:0}.rt-num{width:20px;height:20px;font-size:11px}
+  .rt-name{display:none}.rt-pin.on .rt-name{display:inline;padding:0 8px 0 7px}
+  .rt-ctl{left:20px}
+  .rt-tab{padding:11px 20px}
+  .rt-foot{padding:20px 20px calc(34px + env(safe-area-inset-bottom,0px))}
+  .rt-btn{width:100%;box-sizing:border-box;text-align:center}
+}
+</style>
+</head>
+<body class="p-long p-route">
+<div id="root">
+<section class="rt">
+<header style="position: relative; z-index: 3; box-sizing: border-box; width: 100%; padding: 22px 5vw 0; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 40px">
+<a href="index.html" aria-label="Rihlat Athar home"><img src="images/logo-en.png" alt="Rihlat Athar" style="display: block; height: clamp(64px, 11vh, 104px); width: auto"></a>
+<nav aria-label="Primary" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 40px; padding-top: 10px"><a class="opt" href="experience.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #F4EFE4; padding: 12px 0; border-bottom: 1px solid transparent">The Experience</a><a class="opt" href="sites.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #F4EFE4; padding: 12px 0; border-bottom: 1px solid transparent">Sacred Sites</a><a class="opt" href="services.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #F4EFE4; padding: 12px 0; border-bottom: 1px solid transparent">Services</a><a class="opt" href="fleet.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #F4EFE4; padding: 12px 0; border-bottom: 1px solid transparent">Fleet</a><a class="opt" href="inquire.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #F4EFE4; padding: 12px 0; border-bottom: 1px solid transparent">Inquire</a></nav>
+</header>
+<div class="rt-head">
+<div><span class="rt-eyebrow">The Route</span>
+<h1>How your ziyarah unfolds</h1>
+<p class="rt-lede">One unhurried loop in each holy city. Follow the light as it moves from stop to stop, or select any stop to read why it matters.</p></div>
+<div class="rt-tabs" role="tablist" aria-label="City"><button type="button" class="rt-tab" role="tab" data-city="makkah" aria-selected="true">Makkah</button><button type="button" class="rt-tab" role="tab" data-city="madinah" aria-selected="false">Madinah</button></div>
+</div>
+<div class="rt-body">
+<div class="rt-stage"><div class="rt-plane" id="plane"><div class="rt-ground"></div><svg id="map" viewBox="0 0 1000 800" role="img" aria-label="Animated map of the ziyarah route"></svg></div><div id="pins"></div>
+<div class="rt-ctl"><button type="button" class="rt-ghost" id="play">Pause</button><span class="rt-leg" id="leg" aria-live="off"></span></div></div>
+<ol class="rt-list" id="stops"></ol>
+</div>
+<div class="rt-foot"><p class="rt-sum" id="sum"></p><a class="rt-btn btn" href="inquire.html">Compose Your Journey</a></div>
+</section>
+<footer style="box-sizing: border-box; width: 100%; background: #050D19; border-top: 1px solid #C9A45C; font-family: Figtree, sans-serif; color: #F4EFE4">
+<div style="padding: 72px 6vw 56px; display: flex; flex-wrap: wrap; gap: 56px 80px; align-items: flex-start">
+<div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 22px; align-items: flex-start"><img src="images/logo-en.png" alt="Rihlat Athar" style="height: 200px; width: auto; display: block"><p style="margin: 0; font-size: 14px; font-weight: 300; line-height: 1.7; color: #A9B4C4; max-width: 280px">A private pilgrimage and sacred heritage concierge serving Makkah and Madinah.</p></div>
+<nav aria-label="Footer" style="flex: 0 1 240px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: Figtree, sans-serif; font-size: 11px; letter-spacing: 0.3em; color: #C9A45C; text-transform: uppercase; margin-bottom: 8px">Navigate</span><a href="index.html" style="font-family: Figtree, sans-serif; font-size: 15px; font-weight: 300; color: #F4EFE4">Home</a><a href="experience.html" style="font-family: Figtree, sans-serif; font-size: 15px; font-weight: 300; color: #F4EFE4">The Experience</a><a href="sites.html" style="font-family: Figtree, sans-serif; font-size: 15px; font-weight: 300; color: #F4EFE4">Sacred &amp; Historical Sites</a><a href="services.html" style="font-family: Figtree, sans-serif; font-size: 15px; font-weight: 300; color: #F4EFE4">Our Services</a><a href="fleet.html" style="font-family: Figtree, sans-serif; font-size: 15px; font-weight: 300; color: #F4EFE4">Private Fleet</a><a href="inquire.html" style="font-family: Figtree, sans-serif; font-size: 15px; font-weight: 300; color: #F4EFE4">Inquire</a></nav>
+<div style="flex: 3 1 420px; display: flex; flex-direction: column; gap: 20px"><span style="font-family: Figtree, sans-serif; font-size: 11px; letter-spacing: 0.3em; color: #C9A45C; text-transform: uppercase">Regional Offices</span><div style="display: flex; flex-wrap: wrap; gap: 28px"><div style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Newsreader, serif; font-weight: 300; font-size: 26px; color: #F4EFE4">Jeddah</span><span style="font-family: Figtree, sans-serif; font-size: 14px; font-weight: 300; color: #A9B4C4">Gateway office</span><span style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #A9B4C4">[OFFICE ADDRESS]</span><span style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #A9B4C4">[TELEPHONE]</span></div><div style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Newsreader, serif; font-weight: 300; font-size: 26px; color: #F4EFE4">Makkah</span><span style="font-family: Figtree, sans-serif; font-size: 14px; font-weight: 300; color: #A9B4C4">Sanctuary desk</span><span style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #A9B4C4">[OFFICE ADDRESS]</span><span style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #A9B4C4">[TELEPHONE]</span></div><div style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Newsreader, serif; font-weight: 300; font-size: 26px; color: #F4EFE4">Madinah</span><span style="font-family: Figtree, sans-serif; font-size: 14px; font-weight: 300; color: #A9B4C4">Heritage desk</span><span style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #A9B4C4">[OFFICE ADDRESS]</span><span style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #A9B4C4">[TELEPHONE]</span></div></div></div>
+</div>
+<div style="border-top: 1px solid rgba(201,164,92,0.28); padding: 22px 6vw; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px"><span style="font-size: 12px; letter-spacing: 0.12em; color: #A9B4C4">© 2026 Rihlat Athar. All rights reserved.</span><span lang="ar" dir="rtl" style="font-family: Amiri, serif; font-size: 22px; color: #C9A45C">رحلة أثر</span></div>
+</footer>
+</div>
+<script>
+(function(){
+var CITIES={
+ makkah:{sum:'<b>Makkah · about half a day.</b> A private vehicle and your scholar-guide leave from your residence beside the Haram after Fajr, circle the city in one unhurried loop, and return before Dhuhr.',
+  stops:[
+  {n:'Masjid al-Haram',lat:21.4225,lon:39.8262,h:30,note:'Departure from your residence beside the Haram',d:'Start'},
+  {n:'Masjid al-Jinn',lat:21.4334,lon:39.8286,h:74,href:'site-jin.html',note:'A short first stop, minutes from the Haram',d:'5 min drive'},
+  {n:'Jabal al-Nour',lat:21.4575,lon:39.8594,h:34,m:1,href:'site-nour.html',note:'The mountain of the first revelation, viewed from its foot',d:'15 min drive'},
+  {n:'Mina',lat:21.4133,lon:39.8933,h:40,href:'site-mina.html',note:'The tent city and the Jamarat, seen from the valley road',d:'15 min drive'},
+  {n:'Arafat',lat:21.3549,lon:39.9841,h:34,m:1,href:'site-mina.html',note:'The plain of Arafat and Jabal al-Rahmah',d:'20 min drive'},
+  {n:'Jabal Thawr',lat:21.3772,lon:39.8497,h:36,m:1,href:'site-thawr.html',note:'The cave of the Hijrah, south of the city',d:'30 min drive'},
+  {n:'Two Holy Mosques Exhibition',lat:21.409,lon:39.759,h:34,href:'site-expo.html',note:'A seated, guided visit beside the Kiswah complex',d:'30 min drive'}
+ ],back:'20 min return to the Haram'},
+ madinah:{sum:'<b>Madinah · about half a day.</b> The visit begins on foot at the Prophet\'s Mosque, then a private vehicle takes you south to Quba and round the city to Uhud, returning for prayer.',
+  stops:[
+  {n:"The Prophet's Mosque",lat:24.4672,lon:39.6112,h:28,note:'Departure after prayer, on foot',d:'Start'},
+  {n:'Al-Baqi',lat:24.4672,lon:39.6150,h:78,href:'site-baqi.html',note:'The cemetery beside the mosque, visited from its perimeter',d:'5 min walk'},
+  {n:'Quba Mosque',lat:24.4393,lon:39.6173,h:34,href:'site-quba.html',note:'Two rak\'ahs in the first mosque of Islam',d:'10 min drive'},
+  {n:'Hejaz Railway Museum',lat:24.4605,lon:39.5985,h:30,href:'site-hejaz.html',note:'The Ottoman station and its collection',d:'10 min drive'},
+  {n:'The Seven Mosques',lat:24.4772,lon:39.5958,h:64,href:'site-khandaq.html',note:'The line of the Trench beneath Mount Sal\'',d:'10 min drive'},
+  {n:'Masjid al-Qiblatayn',lat:24.4841,lon:39.5789,h:32,href:'site-qiblatayn.html',note:'Where the qiblah turned towards Makkah',d:'8 min drive'},
+  {n:'Mount Uhud',lat:24.5030,lon:39.6117,h:34,m:1,href:'site-uhud.html',note:'The battlefield and the Martyrs\' cemetery',d:'15 min drive'}
+ ],back:'15 min return to the Prophet\'s Mosque'}
+};
+var NS='http://www.w3.org/2000/svg',W=1000,H=800,PAD=170;
+var plane=document.getElementById('plane'),svg=document.getElementById('map'),pins=document.getElementById('pins'),list=document.getElementById('stops'),
+    legEl=document.getElementById('leg'),sumEl=document.getElementById('sum'),playBtn=document.getElementById('play');
+var legs=[],pts=[],bases=[],stage=document.querySelector('.rt-stage'),city,st,playing=true,car,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e}
+function project(stops){
+ // true bearings from the city centre, with distances eased so the close-in stops do not sit on top of each other
+ var la=stops.map(function(s){return s.lat}),lo=stops.map(function(s){return s.lon});
+ var cla=(Math.min.apply(0,la)+Math.max.apply(0,la))/2,clo=(Math.min.apply(0,lo)+Math.max.apply(0,lo))/2,k=Math.cos(cla*Math.PI/180);
+ var q=stops.map(function(p){var x=(p.lon-clo)*k,y=(p.lat-cla),r=Math.sqrt(x*x+y*y)||1e-9,rr=Math.pow(r,.55);return {x:x/r*rr,y:y/r*rr}});
+ var xs=q.map(function(p){return p.x}),ys=q.map(function(p){return p.y}),x0=Math.min.apply(0,xs),x1=Math.max.apply(0,xs),y0=Math.min.apply(0,ys),y1=Math.max.apply(0,ys);
+ var s=Math.min((W-2*PAD)/(x1-x0),(H-2*PAD)/(y1-y0));
+ return q.map(function(p){return {x:W/2+(p.x-(x0+x1)/2)*s,y:H/2-(p.y-(y0+y1)/2)*s}});
+}
+function rnd(seed){return function(){seed=(seed*16807)%2147483647;return seed/2147483647}}
+function build(name){
+ city=CITIES[name];var S=city.stops;pts=project(S);legs=[];svg.innerHTML='';pins.innerHTML='';list.innerHTML='';
+ var defs=el('defs',{});defs.innerHTML='<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><radialGradient id="fade"><stop offset="55%" stop-color="#fff"/><stop offset="100%" stop-color="#000"/></radialGradient><mask id="mk"><rect x="-80" y="-80" width="1160" height="960" fill="url(#fade)"/></mask>';svg.appendChild(defs);
+ var g=el('g',{mask:'url(#mk)'});svg.appendChild(g);
+ for(var i=-1;i<=11;i++){g.appendChild(el('line',{x1:i*100,y1:-80,x2:i*100,y2:880,stroke:'rgba(201,164,92,.09)','stroke-width':1}))}
+ for(i=-1;i<=9;i++){g.appendChild(el('line',{x1:-80,y1:i*100,x2:1080,y2:i*100,stroke:'rgba(201,164,92,.09)','stroke-width':1}))}
+ var r=rnd(name=='makkah'?7:19),hills=[];S.forEach(function(s,i){if(s.m)hills.push(pts[i])});
+ for(i=0;i<6;i++)hills.push({x:r()*1000,y:r()*800});
+ hills.forEach(function(h,j){var rx=50+r()*60,ry=rx*(.6+r()*.3),rot=r()*180;for(var c=1;c<=4;c++){g.appendChild(el('ellipse',{cx:h.x,cy:h.y,rx:rx*c/2.2,ry:ry*c/2.2,transform:'rotate('+rot+' '+h.x+' '+h.y+')',fill:'none',stroke:'rgba(201,164,92,'+(j<3?.2:.11)+')','stroke-width':1}))}});
+ var n=S.length;
+ for(i=0;i<n;i++){var a=pts[i],b=pts[(i+1)%n],mx=(a.x+b.x)/2,my=(a.y+b.y)/2,dx=b.x-a.x,dy=b.y-a.y,bend=(i%2?-1:1)*.14;
+  var d='M'+a.x+' '+a.y+' Q'+(mx-dy*bend)+' '+(my+dx*bend)+' '+b.x+' '+b.y;
+  svg.appendChild(el('path',{d:d,fill:'none',stroke:'rgba(244,239,228,.28)','stroke-width':2,'stroke-dasharray':'3 9','stroke-linecap':'round'}));
+  var p=el('path',{d:d,fill:'none',stroke:'#F0D48F','stroke-width':4,'stroke-linecap':'round',filter:'url(#glow)'});svg.appendChild(p);
+  var L=p.getTotalLength();p.setAttribute('stroke-dasharray',L);p.setAttribute('stroke-dashoffset',L);legs.push({p:p,L:L});}
+ bases=[];pts.forEach(function(p,i){var bc=el('circle',{cx:p.x,cy:p.y,r:2,fill:'none'});svg.appendChild(bc);bases.push(bc);svg.appendChild(el('circle',{cx:p.x,cy:p.y,r:13,fill:'rgba(10,22,40,.9)',stroke:'#C9A45C','stroke-width':2}));svg.appendChild(el('circle',{cx:p.x,cy:p.y,r:4.5,fill:'#C9A45C'}))});
+ car=el('g',{filter:'url(#glow)'});car.appendChild(el('circle',{r:17,fill:'rgba(246,222,160,.25)'}));car.appendChild(el('circle',{r:8,fill:'#FBE9B7'}));svg.appendChild(car);
+ S.forEach(function(s,i){
+  var pin=document.createElement('div');pin.className='rt-pin';
+  var tag=s.href?'a':'a';pin.innerHTML='<div class="rt-stand"><'+tag+(s.href?' href="'+s.href+'"':'')+'><span class="rt-chip"><span class="rt-num">'+(i?i:'★')+'</span><span class="rt-name">'+s.n+'</span></span><span class="rt-stem" style="height:'+s.h+'px"></span></'+tag+'></div>';pins.appendChild(pin);
+  var li=document.createElement('li');var inner='<span class="rt-n">'+(i?i:'★')+'</span><span class="rt-t">'+s.n+'<span class="rt-s">'+s.note+'</span></span><span class="rt-d">'+s.d+'</span>';
+  li.innerHTML=s.href?'<a href="'+s.href+'">'+inner+'</a>':'<div class="rt-row">'+inner+'</div>';list.appendChild(li);});
+ sumEl.innerHTML=city.sum+' The map is a sketch: directions are true, distances are eased for clarity, and drive times are approximate.';
+ document.querySelectorAll('.rt-tab').forEach(function(t){t.setAttribute('aria-selected',t.dataset.city==name?'true':'false')});
+ st={leg:0,phase:'dwell',t0:performance.now(),dur:1400};mark(0);place(0,0);
+ if(reduce){legs.forEach(function(l){l.p.setAttribute('stroke-dashoffset',0)});legEl.textContent='The full loop';}
+}
+function mark(j){var P=pins.children,Li=list.children;for(var i=0;i<P.length;i++){P[i].classList.toggle('on',i==j);Li[i].classList.toggle('on',i==j);if(i<=j||j==0&&st&&st.lap)P[i].classList.add('done')}}
+function place(k,f){var l=legs[k],pt=l.p.getPointAtLength(l.L*f);car.setAttribute('transform','translate('+pt.x+' '+pt.y+')')}
+function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+function tick(now){
+ var sway=reduce?-8:-8+4*Math.sin(now/3800);plane.style.setProperty('--rz',sway+'deg');
+ var sr=stage.getBoundingClientRect();for(var q=0;q<bases.length;q++){var br=bases[q].getBoundingClientRect(),pe=pins.children[q];if(pe)pe.style.transform='translate('+(br.left+br.width/2-sr.left).toFixed(1)+'px,'+(br.top+br.height/2-sr.top).toFixed(1)+'px)'}
+ if(playing&&!reduce&&st){var S=city.stops,n=S.length,t=(now-st.t0)/st.dur;
+  if(st.phase=='dwell'){ if(t>=1){ if(st.reset){legs.forEach(function(l){l.p.setAttribute('stroke-dashoffset',l.L)});for(var i=0;i<n;i++)pins.children[i].classList.remove('done');st.reset=false;st.leg=0;}
+     st.phase='drive';st.t0=now;st.dur=Math.max(1700,Math.min(4200,legs[st.leg].L*9));var nx=(st.leg+1)%n;legEl.textContent=nx?('Next: '+S[nx].n+' · '+S[nx].d):city.back;} }
+  else{var f=ease(Math.min(1,t)),l=legs[st.leg];l.p.setAttribute('stroke-dashoffset',l.L*(1-f));place(st.leg,f);
+     if(t>=1){var arr=(st.leg+1)%n;mark(arr);st.phase='dwell';st.t0=now;st.dur=arr?1500:2600;if(arr){st.leg=arr}else{st.reset=true;legEl.textContent='Returned · the loop begins again'}}}
+ }
+ requestAnimationFrame(tick);
+}
+document.querySelectorAll('.rt-tab').forEach(function(t){t.onclick=function(){build(t.dataset.city)}});
+playBtn.onclick=function(){playing=!playing;playBtn.textContent=playing?'Pause':'Play';if(playing&&st)st.t0=performance.now()-0};
+if(reduce)playBtn.style.display='none';
+build(location.hash=='#madinah'?'madinah':'makkah');requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
