@@ -24,6 +24,7 @@ em{font-style:italic}
 }
 .ghost{transition:all .35s ease}.ghost:hover{background:rgba(201,164,92,.14);color:#E6CE96;border-color:#E6CE96}
 html{scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;color-scheme:dark}
 
 /* ---------- phones ---------- */
 .opt:active{color:#FBE9B7!important;text-shadow:0 0 14px rgba(246,222,160,.95),0 0 46px rgba(201,164,92,.7)}
@@ -134,4 +135,13 @@ body.p-madinah{background:#06241E}body.p-makkah{background:#14100B}
   .jr-step h3{font-size:24px!important;text-align:left}
   .jr-step .jr-body{align-items:flex-start!important;text-align:left!important}
   .jr-step .jr-text{max-width:none!important}
+}
+
+/* wide phones and unfolded foldables: logo and menu share one row */
+@media (min-width:520px) and (max-width:700px){
+  #root header{flex-wrap:nowrap!important;align-items:center!important}
+  #root nav[aria-label="Primary"]{width:auto!important;margin-left:auto;justify-content:flex-end!important;gap:0 24px!important}
+  #root nav[aria-label="Primary"] a{font-size:14px!important}
+  .p-main #root header{align-items:flex-start!important}
+  .p-main #root nav[aria-label="Primary"]{gap:0 28px!important}
 }

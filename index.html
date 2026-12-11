@@ -15,8 +15,8 @@
 <meta property="og:image" content="https://7478i.github.io/rihlat-athar/images/mosque-night.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/emblem.png">
-<link rel="stylesheet" href="fonts/fonts.css?v=a1d91559">
-<link rel="stylesheet" href="site.css?v=a1d91559">
+<link rel="stylesheet" href="fonts/fonts.css?v=461ffd9a">
+<link rel="stylesheet" href="site.css?v=461ffd9a">
 </head>
 <body class="p-main">
 <div id="root"></div>
@@ -41,7 +41,7 @@
 </div>
 </section>
 </script>
-<script src="rt.js?v=a1d91559"></script>
+<script src="rt.js?v=461ffd9a"></script>
 <script>
 class Component extends DCLogic {
 componentDidMount() { this.tick = setInterval(() => this.forceUpdate(), 20000); }
@@ -50,7 +50,7 @@ renderVals() {
 const now = new Date();
 let time = '', hijri = '';
 try { time = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Riyadh', hour: 'numeric', minute: '2-digit' }).format(now); } catch (e) { time = '--:--'; }
-try { hijri = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { timeZone: 'Asia/Riyadh', day: 'numeric', month: 'long', year: 'numeric' }).format(now); } catch (e) { hijri = ''; }
+try { const hp = {}; new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { timeZone: 'Asia/Riyadh', day: 'numeric', month: 'long', year: 'numeric' }).formatToParts(now).forEach((x) => { hp[x.type] = x.value; }); hijri = (hp.month && hp.day && +hp.year > 1300 && +hp.year < 1600) ? hp.month + ' ' + hp.day + ', ' + hp.year + ' AH' : ''; } catch (e) { hijri = ''; }
 return { time: time, hijri: hijri };
 }
 }
