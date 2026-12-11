@@ -10,7 +10,7 @@
 <link rel="icon" href="images/emblem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Figtree:wght@300..700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=7c46360b">
+<link rel="stylesheet" href="site.css?v=fcf1b264">
 </head>
 <body class="p-long">
 <div id="root"></div>
@@ -167,7 +167,7 @@
 </footer>
 </div>
 </script>
-<script src="rt.js?v=7c46360b"></script>
+<script src="rt.js?v=fcf1b264"></script>
 <script>
 class Component extends DCLogic {
 constructor(props) { super(props); this.state = { tab: 'All Sites' }; }
@@ -180,6 +180,8 @@ return out;
 }
 }
 RT.mount(Component);
+/* fetch the route map pictures ahead of time so the route page opens with them ready */
+window.addEventListener('load',function(){setTimeout(function(){new Image().src="https://tiles.maps.eox.at/wms?service=WMS&version=1.1.1&request=GetMap&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&width=1280&height=1024&bbox=39.63155,21.22745,40.11155,21.58495";new Image().src="https://tiles.maps.eox.at/wms?service=WMS&version=1.1.1&request=GetMap&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&width=1280&height=1024&bbox=39.49239,24.39418,39.70381,24.54812";},1200)});
 </script>
 </body>
 </html>

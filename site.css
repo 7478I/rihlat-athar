@@ -42,7 +42,9 @@ html{scroll-behavior:smooth}
   .p-site div[style*="max-width: 740px"]>div{flex:0 1 46%!important;max-width:46%!important;gap:5px!important}
   .p-site div[style*="max-width: 740px"] span{font-size:13.5px!important;line-height:1.35!important}
   .p-site section>div:last-child{padding:0 14px calc(14px + env(safe-area-inset-bottom,0px))!important;gap:10px!important;align-items:flex-end!important}
-  .p-site section>div:last-child a{font-size:12px!important;gap:7px!important;max-width:46%}
+  .p-site section>div:last-child a{font-size:12.5px!important;gap:8px!important;max-width:47%}
+  .p-site section>div:last-child a span[aria-hidden]{width:34px!important;height:34px!important;font-size:20px!important}
+  .p-site header>div{gap:14px!important;margin-top:10px!important}.p-site header>div a.opt{font-size:13px!important;margin-top:0!important}
 
   /* services and fleet: let the page scroll, options as a tidy row */
   .p-one section{height:auto!important;min-height:100vh!important;min-height:100svh!important;overflow:visible!important}
@@ -94,3 +96,5 @@ html{scroll-behavior:smooth}
 /* city-feel: the glow on Madinah landmark pages follows their green accent */
 .p-madinah .opt:hover,.p-madinah .opt:focus-visible,.p-madinah .opt:active{color:#D9F3E5!important;text-shadow:0 0 14px rgba(168,226,196,.95),0 0 46px rgba(143,211,176,.7)}
 body.p-madinah{background:#06241E}body.p-makkah{background:#14100B}
+
+.p-site a.soft:hover span[aria-hidden],.p-site a.soft:active span[aria-hidden]{background:rgba(201,164,92,.28)!important}

@@ -10,7 +10,7 @@
 <link rel="icon" href="images/emblem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Figtree:wght@300..700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=7c46360b">
+<link rel="stylesheet" href="site.css?v=fcf1b264">
 <style>
 .rt{position:relative;background:#0A1628;color:#F4EFE4;font-family:Figtree,sans-serif;overflow:hidden}
 .rt-head{padding:clamp(18px,4vh,44px) 6vw 0;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 40px}
@@ -26,7 +26,7 @@
 .rt-plane svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .rt-ground{position:absolute;inset:-6%;border-radius:50%;background:radial-gradient(closest-side,rgba(36,58,92,.75) 0%,rgba(20,36,60,.55) 55%,rgba(10,22,40,0) 100%)}
 #pins{position:absolute;inset:0;z-index:3;pointer-events:none}
-.rt-sat{position:absolute;inset:-22.5%;background-size:100% 100%;background-position:center;opacity:0;transition:opacity 1.2s ease;filter:saturate(.7) brightness(.6) contrast(1.12);-webkit-mask-image:radial-gradient(closest-side,#000 52%,transparent 96%);mask-image:radial-gradient(closest-side,#000 52%,transparent 96%)}
+.rt-sat{position:absolute;inset:-22.5%;background-size:100% 100%;background-position:center;opacity:0;transition:opacity .5s ease;filter:saturate(.7) brightness(.6) contrast(1.12);-webkit-mask-image:radial-gradient(closest-side,#000 52%,transparent 96%);mask-image:radial-gradient(closest-side,#000 52%,transparent 96%)}
 .rt-sat::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,22,40,.5),rgba(16,30,54,.22))}
 .has-sat .rt-sketch{opacity:.0;transition:opacity 1s ease}
 .rt-credit{margin:6px 6vw 0;font-size:10.5px;line-height:1.5;color:rgba(244,239,228,.55)}.rt-credit a{color:rgba(230,206,150,.8)}
@@ -144,21 +144,16 @@ var CITIES={
 var NS='http://www.w3.org/2000/svg',W=1000,H=800,PAD=160;
 var plane=document.getElementById('plane'),svg=document.getElementById('map'),pins=document.getElementById('pins'),list=document.getElementById('stops'),
     legEl=document.getElementById('leg'),sumEl=document.getElementById('sum'),playBtn=document.getElementById('play');
-var geo,current,sat=document.getElementById('sat'),credit=document.getElementById('credit'),legs=[],pts=[],bases=[],stage=document.querySelector('.rt-stage'),city,st,playing=true,car,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var SAT={"makkah": {"cla": 21.4062, "clo": 39.87155, "dlon": 0.1655147058823512, "dlat": 0.12327751482060996, "url": "https://tiles.maps.eox.at/wms?service=WMS&version=1.1.1&request=GetMap&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&width=1280&height=1024&bbox=39.63155,21.22745,40.11155,21.58495"}, "madinah": {"cla": 24.47115, "clo": 39.5981, "dlon": 0.07290305022275706, "dlat": 0.05308333333333396, "url": "https://tiles.maps.eox.at/wms?service=WMS&version=1.1.1&request=GetMap&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&width=1280&height=1024&bbox=39.49239,24.39418,39.70381,24.54812"}},current,sat=document.getElementById('sat'),credit=document.getElementById('credit'),startAt=0,legs=[],pts=[],bases=[],stage=document.querySelector('.rt-stage'),city,st,playing=true,car,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e}
 function project(stops){
  // true scale: the plane is a north-up rectangle of real ground, so the satellite picture and the stops line up
- var la=stops.map(function(s){return s.lat}),lo=stops.map(function(s){return s.lon});
- var la0=Math.min.apply(0,la),la1=Math.max.apply(0,la),lo0=Math.min.apply(0,lo),lo1=Math.max.apply(0,lo),cla=(la0+la1)/2,clo=(lo0+lo1)/2,k=Math.cos(cla*Math.PI/180);
- var s=Math.min((W-2*PAD)/((lo1-lo0)*k),(H-2*PAD)/(la1-la0));
- geo={cla:cla,clo:clo,dlon:W/2/s/k,dlat:H/2/s};
- return stops.map(function(p){return {x:W/2+(p.lon-clo)*k*s,y:H/2-(p.lat-cla)*s}});
+ var g=SAT[current];return stops.map(function(p){return {x:W/2+(p.lon-g.clo)/g.dlon*(W/2),y:H/2-(p.lat-g.cla)/g.dlat*(H/2)}});
 }
-function satUrl(g){var m=1.45,px=1600;return 'https://tiles.maps.eox.at/wms?service=WMS&version=1.1.1&request=GetMap&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&width='+px+'&height='+Math.round(px*H/W)+'&bbox='+[(g.clo-g.dlon*m).toFixed(5),(g.cla-g.dlat*m).toFixed(5),(g.clo+g.dlon*m).toFixed(5),(g.cla+g.dlat*m).toFixed(5)].join(',')}
-function loadSat(name,g){sat.style.opacity=0;plane.classList.remove('has-sat');var u=satUrl(g),im=new Image();im.onload=function(){if(current!=name)return;sat.style.backgroundImage='url("'+u+'")';plane.classList.add('has-sat');sat.style.opacity=1;credit.style.display='block'};im.onerror=function(){if(current==name)credit.style.display='none'};im.src=u}
+function loadSat(name){sat.style.opacity=0;plane.classList.remove('has-sat');var u=SAT[name].url,im=new Image();im.onload=function(){if(current!=name)return;sat.style.backgroundImage='url("'+u+'")';plane.classList.add('has-sat');sat.style.opacity=1;credit.style.display='block'};im.onerror=function(){if(current==name)credit.style.display='none'};im.src=u}
 function rnd(seed){return function(){seed=(seed*16807)%2147483647;return seed/2147483647}}
 function build(name){
- city=CITIES[name];current=name;var AC=name=='madinah'?['#A8E2C4','#8FD3B0','rgba(143,211,176,.25)','#D9F3E5']:['#F0D48F','#C9A45C','rgba(246,222,160,.25)','#FBE9B7'];document.querySelector('.rt').setAttribute('data-city',name);var S=city.stops;pts=project(S);loadSat(name,geo);legs=[];svg.innerHTML='';pins.innerHTML='';list.innerHTML='';
+ city=CITIES[name];current=name;var AC=name=='madinah'?['#A8E2C4','#8FD3B0','rgba(143,211,176,.25)','#D9F3E5']:['#F0D48F','#C9A45C','rgba(246,222,160,.25)','#FBE9B7'];document.querySelector('.rt').setAttribute('data-city',name);var S=city.stops;pts=project(S);loadSat(name);legs=[];svg.innerHTML='';pins.innerHTML='';list.innerHTML='';
  var defs=el('defs',{});defs.innerHTML='<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><radialGradient id="fade"><stop offset="55%" stop-color="#fff"/><stop offset="100%" stop-color="#000"/></radialGradient><mask id="mk"><rect x="-80" y="-80" width="1160" height="960" fill="url(#fade)"/></mask>';svg.appendChild(defs);
  var g=el('g',{mask:'url(#mk)','class':'rt-sketch'});svg.appendChild(g);
  for(var i=-1;i<=11;i++){g.appendChild(el('line',{x1:i*100,y1:-80,x2:i*100,y2:880,stroke:'rgba(201,164,92,.09)','stroke-width':1}))}
@@ -176,12 +171,13 @@ function build(name){
  car=el('g',{filter:'url(#glow)'});car.appendChild(el('circle',{r:17,fill:AC[2]}));car.appendChild(el('circle',{r:8,fill:AC[3]}));svg.appendChild(car);
  S.forEach(function(s,i){
   var pin=document.createElement('div');pin.className='rt-pin';
-  var tag=s.href?'a':'a';pin.innerHTML='<div class="rt-stand"><'+tag+(s.href?' href="'+s.href+'"':'')+'><span class="rt-chip"><span class="rt-num">'+(i?i:'★')+'</span><span class="rt-name">'+s.n+'</span></span><span class="rt-stem" style="height:'+s.h+'px"></span></'+tag+'></div>';pins.appendChild(pin);
+  var tag=s.href?'a':'a';var link=s.href?s.href+'?from=route&city='+name+'&stop='+i:'';pin.innerHTML='<div class="rt-stand"><'+tag+(s.href?' href="'+link+'" data-stop="'+i+'"':'')+'><span class="rt-chip"><span class="rt-num">'+(i?i:'★')+'</span><span class="rt-name">'+s.n+'</span></span><span class="rt-stem" style="height:'+s.h+'px"></span></'+tag+'></div>';pins.appendChild(pin);
   var li=document.createElement('li');var inner='<span class="rt-n">'+(i?i:'★')+'</span><span class="rt-t">'+s.n+'<span class="rt-s">'+s.note+'</span></span><span class="rt-d">'+s.d+'</span>';
-  li.innerHTML=s.href?'<a href="'+s.href+'">'+inner+'</a>':'<div class="rt-row">'+inner+'</div>';list.appendChild(li);});
+  li.innerHTML=s.href?'<a href="'+link+'" data-stop="'+i+'">'+inner+'</a>':'<div class="rt-row">'+inner+'</div>';list.appendChild(li);});
  sumEl.innerHTML=city.sum+' Site positions and drive times are approximate.';
  document.querySelectorAll('.rt-tab').forEach(function(t){t.setAttribute('aria-selected',t.dataset.city==name?'true':'false')});
- st={leg:0,phase:'dwell',t0:performance.now(),dur:1400};mark(0);place(0,0);
+ var j=Math.max(0,Math.min(S.length-1,startAt||0));startAt=0;for(var z=0;z<j;z++)legs[z].p.setAttribute('stroke-dashoffset',0);
+ st={leg:j,phase:'dwell',t0:performance.now(),dur:j?2200:1400};mark(j);place(j,0);if(j)legEl.textContent='Welcome back · continuing from '+S[j].n;
  if(reduce){legs.forEach(function(l){l.p.setAttribute('stroke-dashoffset',0)});legEl.textContent='The full loop';}
 }
 function mark(j){var P=pins.children,Li=list.children;for(var i=0;i<P.length;i++){P[i].classList.toggle('on',i==j);Li[i].classList.toggle('on',i==j);if(i<=j||j==0&&st&&st.lap)P[i].classList.add('done')}}
@@ -198,10 +194,17 @@ function tick(now){
  }
  requestAnimationFrame(tick);
 }
-document.querySelectorAll('.rt-tab').forEach(function(t){t.onclick=function(){build(t.dataset.city)}});
+document.querySelectorAll('.rt-tab').forEach(function(t){t.onclick=function(){startAt=0;build(t.dataset.city)}});
 playBtn.onclick=function(){playing=!playing;playBtn.textContent=playing?'Pause':'Play';if(playing&&st)st.t0=performance.now()-0};
 if(reduce)playBtn.style.display='none';
-build(location.hash=='#madinah'?'madinah':'makkah');requestAnimationFrame(tick);
+// remember where the visitor left for a landmark page, and pick the route up again from that stop when they return
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-stop]');if(a){try{sessionStorage.setItem('ra-route',JSON.stringify({city:current,stop:+a.getAttribute('data-stop')}))}catch(x){}}});
+var q=new URLSearchParams(location.search),first=q.get('city'),saved=null;
+if(first){startAt=parseInt(q.get('stop'),10)||0}else{try{saved=JSON.parse(sessionStorage.getItem('ra-route')||'null')}catch(x){}if(saved&&CITIES[saved.city]){first=saved.city;startAt=saved.stop||0}}
+try{sessionStorage.removeItem('ra-route')}catch(x){}
+if(!CITIES[first])first=location.hash=='#madinah'?'madinah':'makkah';
+for(var cn in SAT){var pre=new Image();pre.src=SAT[cn].url}
+build(first);requestAnimationFrame(tick);
 })();
 </script>
 </body>
