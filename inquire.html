@@ -10,7 +10,7 @@
 <link rel="icon" href="images/emblem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Figtree:wght@300..700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=33eea090">
+<link rel="stylesheet" href="site.css?v=7c46360b">
 </head>
 <body class="p-long">
 <div id="root"></div>
@@ -66,14 +66,14 @@
 </footer>
 </div>
 </script>
-<script src="rt.js?v=33eea090"></script>
+<script src="rt.js?v=7c46360b"></script>
 <script>
 class Component extends DCLogic {
 constructor(props) { super(props); this.state = { dest: 'both', sites: {}, car: 'suv', start: '', end: '', guests: 2, party: 'suite', wheelchair: false, seats: false, lang: 'English', name: '', contact: '', done: false, ref: '', hint: '' }; }
 renderVals() {
 const st = this.state, set = (p) => this.setState(p);
 const DEST = [{"id": "both", "label": "Makkah & Madinah", "note": "The complete journey across both holy cities"}, {"id": "makkah", "label": "Makkah Umrah Sanctuary", "note": "Umrah with a private residence near the Haram"}, {"id": "madinah", "label": "Madinah Heritage Retreat", "note": "Unhurried days beside the Prophet's Mosque"}, {"id": "custom", "label": "Custom Ziyarah Itinerary", "note": "Built site by site with your scholar-guide"}];
-const SITES = [{"id": "nour", "name": "Jabal al-Nour", "city": "Makkah"}, {"id": "thawr", "name": "Jabal Thawr", "city": "Makkah"}, {"id": "mina", "name": "Mina & Arafat Valley", "city": "Makkah"}, {"id": "jin", "name": "Masjid al-Jinn", "city": "Makkah"}, {"id": "expo", "name": "Exhibition of the Two Holy Mosques Architecture", "city": "Makkah"}, {"id": "quba", "name": "Quba Mosque", "city": "Madinah"}, {"id": "uhud", "name": "Mount Uhud & Martyrs' Plaza", "city": "Madinah"}, {"id": "qiblatayn", "name": "Masjid al-Qiblatayn", "city": "Madinah"}, {"id": "khandaq", "name": "The Seven Mosques", "city": "Madinah"}, {"id": "baqi", "name": "Al-Baqi Sanctuary Perimeter", "city": "Madinah"}, {"id": "hejaz", "name": "Hejaz Railway Museum", "city": "Madinah"}];
+const SITES = [{"id": "nour", "name": "Jabal al-Nour", "city": "Makkah"}, {"id": "thawr", "name": "Jabal Thawr", "city": "Makkah"}, {"id": "mina", "name": "Mina & Arafat Valley", "city": "Makkah"}, {"id": "rahmah", "name": "Jabal al-Rahmah", "city": "Makkah"}, {"id": "jin", "name": "Masjid al-Jinn", "city": "Makkah"}, {"id": "expo", "name": "Exhibition of the Two Holy Mosques Architecture", "city": "Makkah"}, {"id": "quba", "name": "Quba Mosque", "city": "Madinah"}, {"id": "uhud", "name": "Mount Uhud & Martyrs' Plaza", "city": "Madinah"}, {"id": "qiblatayn", "name": "Masjid al-Qiblatayn", "city": "Madinah"}, {"id": "khandaq", "name": "The Seven Mosques", "city": "Madinah"}, {"id": "baqi", "name": "Al-Baqi Sanctuary Perimeter", "city": "Madinah"}, {"id": "hejaz", "name": "Hejaz Railway Museum", "city": "Madinah"}];
 const CARS = [{"id": "sedan", "label": "Toyota Camry", "note": "Up to 3 passengers · 3 suitcases"}, {"id": "suv", "label": "GMC Yukon", "note": "Up to 6 passengers · 5 suitcases"}, {"id": "mpv", "label": "Hyundai Staria", "note": "Up to 7 passengers · 6 suitcases"}, {"id": "van", "label": "Toyota Hiace", "note": "Up to 12 passengers · 10 suitcases"}];
 const PARTY = [{ id: 'suite', label: 'Private Suite', note: 'Ideal for two adults' }, { id: 'villa', label: 'Family Villa / Connecting Suites', note: 'For families travelling together' }, { id: 'vip', label: 'VIP Executive Delegation', note: 'Multiple suites on one floor' }];
 const sty = (on) => ({ on: on, bd: on ? '#C9A45C' : 'rgba(201,164,92,0.35)', bg: on ? 'rgba(201,164,92,0.14)' : 'transparent' });
