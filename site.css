@@ -36,17 +36,23 @@ html{scroll-behavior:smooth}
   .p-main nav[aria-label="Primary"]{width:auto;justify-content:flex-end!important;gap:0 16px!important}
   .p-main h1{font-size:clamp(32px,10vw,44px)!important}
   /* landmark pages */
+  .p-site section{min-height:640px!important}
   .p-site header>a.opt{font-size:14px!important;margin-top:10px!important}
-  .p-site section>div[style*="flex: 1 1 auto"]{padding:0 18px!important}
-  .p-site section>div[style*="flex: 1 1 auto"]>span:first-child{font-size:10.5px!important;letter-spacing:.24em!important}
-  .p-site h1{font-size:clamp(30px,9vw,40px)!important}
-  .p-site div[style*="max-width: 740px"]{gap:14px 4%!important}
-  .p-site div[style*="max-width: 740px"]>div{flex:0 1 46%!important;max-width:46%!important;gap:5px!important}
-  .p-site div[style*="max-width: 740px"] span{font-size:13.5px!important;line-height:1.35!important}
-  .p-site section>div:last-child{padding:0 14px calc(14px + env(safe-area-inset-bottom,0px))!important;gap:10px!important;align-items:flex-end!important}
-  .p-site section>div:last-child a{font-size:12.5px!important;gap:8px!important;max-width:47%}
-  .p-site section>div:last-child a span[aria-hidden]{width:34px!important;height:34px!important;font-size:20px!important}
   .p-site header>div{gap:14px!important;margin-top:10px!important}.p-site header>div a.opt{font-size:13px!important;margin-top:0!important}
+  .p-site .sd-top{margin-top:4px!important;padding:0 18px!important;gap:3px!important}
+  .p-site .sd-top>span:first-child{font-size:10.5px!important;letter-spacing:.24em!important}
+  .p-site .sd-top h1{font-size:clamp(30px,9vw,40px)!important}
+  .p-site .sd-panel{grid-template-columns:1fr!important;width:calc(100% - 28px)!important;padding:14px 16px 16px!important;gap:12px!important;margin-bottom:6px!important;border-radius:16px!important}
+  .p-site .sd-ref{gap:6px!important}
+  .p-site .sd-ref blockquote{font-size:clamp(16px,4.5vw,19px)!important;line-height:1.32!important}
+  .p-site .sd-ref figcaption{font-size:10.5px!important;letter-spacing:.14em!important}
+  .p-site .sd-facts{gap:9px 16px!important}
+  .p-site .sd-fact{padding-top:8px!important;gap:3px!important}
+  .p-site .sd-fact dt{font-size:9.5px!important;letter-spacing:.2em!important}
+  .p-site .sd-fact dd{font-size:13px!important;line-height:1.32!important}
+  .p-site section>div:last-child{padding:0 14px calc(12px + env(safe-area-inset-bottom,0px))!important;gap:10px!important;align-items:center!important}
+  .p-site section>div:last-child a{font-size:12.5px!important;gap:8px!important;max-width:47%;padding:6px 2px!important}
+  .p-site section>div:last-child a span[aria-hidden]{width:34px!important;height:34px!important;font-size:20px!important}
 
   /* services and fleet: let the page scroll, options as a tidy row */
   .p-one section{height:auto!important;min-height:100vh!important;min-height:100svh!important;overflow:visible!important}
@@ -100,3 +106,9 @@ html{scroll-behavior:smooth}
 body.p-madinah{background:#06241E}body.p-makkah{background:#14100B}
 
 .p-site a.soft:hover span[aria-hidden],.p-site a.soft:active span[aria-hidden]{background:rgba(201,164,92,.28)!important}
+
+/* comfortable tap areas in the footer and top menu on phones */
+@media (max-width:700px){
+  #root footer a{display:inline-block;padding:7px 0!important}
+  #root nav[aria-label="Primary"] a{padding:11px 2px!important}
+}
