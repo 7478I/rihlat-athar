@@ -105,7 +105,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;color-scheme:dark}
 @media (max-aspect-ratio:5/4){
   .p-main img.m-sky{height:68%!important;object-fit:cover;object-position:100% 0!important;transform:scale(1.9);transform-origin:100% 0;-webkit-mask-image:linear-gradient(180deg,#000 26%,transparent 50%);mask-image:linear-gradient(180deg,#000 26%,transparent 50%)}
   .p-main img.m-band{display:block!important;position:absolute;left:0;margin-left:calc((100vw - var(--bw)) * .44);bottom:calc(var(--bh) * 2 + 34px + env(safe-area-inset-bottom,0px));width:var(--bw);max-width:none;height:auto;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 86%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 86%,transparent 100%)}
-  .p-main section>div[aria-hidden="true"]{background:linear-gradient(180deg,rgba(7,17,32,.35) 0%,rgba(7,17,32,0) 30%,rgba(7,17,32,0) 80%,rgba(7,17,32,.55) 100%)!important}
+  .p-main section>div[aria-hidden="true"]:not(.m-stars):not(.m-skywrap){background:linear-gradient(180deg,rgba(7,17,32,.35) 0%,rgba(7,17,32,0) 30%,rgba(7,17,32,0) 80%,rgba(7,17,32,.55) 100%)!important}
 }
 @media (max-width:340px){
   #root nav[aria-label="Primary"]{flex-wrap:wrap!important;justify-content:flex-end!important;gap:0 12px!important}
@@ -153,3 +153,13 @@ body.p-madinah{background:#06241E}body.p-makkah{background:#14100B}
 @keyframes ra-sky{to{transform:rotate(360deg)}}
 @keyframes ra-twinkle{from{opacity:.45}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.m-stars i{animation:none!important}}
+
+/* landing: the sky is its own picture and drifts slowly behind the still mosque and mountains */
+.m-skywrap{position:absolute;inset:0;overflow:hidden}
+.p-main img.m-sky{scale:1.12;animation:ra-drift 70s ease-in-out infinite alternate;will-change:translate}
+@keyframes ra-drift{from{translate:4.5% 1.2%}to{translate:-4.5% -1.2%}}
+@keyframes ra-drift-b{from{translate:0 0}to{translate:7% 0}}
+.m-stars i{animation-duration:700s}
+.m-stars i+i{animation-duration:1100s,7s}
+@media (max-aspect-ratio:5/4){.p-main img.m-sky{animation-name:ra-drift-b}.p-main img.m-fore{display:none!important}}
+@media (prefers-reduced-motion:reduce){.p-main img.m-sky{animation:none!important}}
