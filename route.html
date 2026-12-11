@@ -10,7 +10,7 @@
 <link rel="icon" href="images/emblem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Figtree:wght@300..700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=f8f264aa">
+<link rel="stylesheet" href="site.css?v=33eea090">
 <style>
 .rt{position:relative;background:#0A1628;color:#F4EFE4;font-family:Figtree,sans-serif;overflow:hidden}
 .rt-head{padding:clamp(18px,4vh,44px) 6vw 0;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 40px}
@@ -57,6 +57,21 @@
 .rt-sum b{font-weight:500;color:#E6CE96}
 .rt-btn{display:inline-block;padding:15px 30px;border-radius:14px;background:#C9A45C;border:1px solid #C9A45C;color:#0A1628;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;line-height:1.35}
 .rt-ghost{padding:11px 20px;border-radius:14px;border:1px solid rgba(201,164,92,.6);background:rgba(10,22,40,.6);color:#E6CE96;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;min-height:42px}
+/* Madinah: deep green and pearl; Makkah keeps warm gold */
+.rt{transition:background 1s ease}
+.rt[data-city="makkah"]{background:linear-gradient(180deg,#0A1628 0%,#15110D 100%)}
+.rt[data-city="madinah"]{background:linear-gradient(180deg,#0A1628 0%,#07261F 100%)}
+.rt[data-city="madinah"] .rt-eyebrow,.rt[data-city="madinah"] .rt-list .rt-n,.rt[data-city="madinah"] .rt-list .rt-d{color:#8FD3B0}
+.rt[data-city="madinah"] h1{color:#EAF4EC}
+.rt[data-city="madinah"] .rt-chip{border-color:rgba(143,211,176,.5)}
+.rt[data-city="madinah"] .rt-num{border-color:#8FD3B0;color:#8FD3B0}
+.rt[data-city="madinah"] .rt-stem{background:linear-gradient(180deg,#8FD3B0,rgba(143,211,176,.15))}
+.rt[data-city="madinah"] .rt-pin.on .rt-chip{background:#8FD3B0;border-color:#D9F3E5;color:#06241E;box-shadow:0 0 22px rgba(168,226,196,.75)}
+.rt[data-city="madinah"] .rt-pin.on .rt-num{border-color:#06241E;color:#06241E}
+.rt[data-city="madinah"] .rt-list li{border-color:rgba(143,211,176,.2)}
+.rt[data-city="madinah"] .rt-list li.on a,.rt[data-city="madinah"] .rt-list li.on .rt-row{background:rgba(143,211,176,.16)}
+.rt[data-city="madinah"] .rt-sat::after{background:linear-gradient(180deg,rgba(6,36,30,.5),rgba(8,44,36,.25))}
+.rt[data-city="makkah"] .rt-sat::after{background:linear-gradient(180deg,rgba(20,15,10,.45),rgba(26,20,12,.2))}
 @media (max-width:900px){
   .rt-head{padding:14px 20px 0}
   .rt-body{grid-template-columns:1fr;padding:0 20px}
@@ -143,7 +158,7 @@ function satUrl(g){var m=1.45,px=1600;return 'https://tiles.maps.eox.at/wms?serv
 function loadSat(name,g){sat.style.opacity=0;plane.classList.remove('has-sat');var u=satUrl(g),im=new Image();im.onload=function(){if(current!=name)return;sat.style.backgroundImage='url("'+u+'")';plane.classList.add('has-sat');sat.style.opacity=1;credit.style.display='block'};im.onerror=function(){if(current==name)credit.style.display='none'};im.src=u}
 function rnd(seed){return function(){seed=(seed*16807)%2147483647;return seed/2147483647}}
 function build(name){
- city=CITIES[name];current=name;var S=city.stops;pts=project(S);loadSat(name,geo);legs=[];svg.innerHTML='';pins.innerHTML='';list.innerHTML='';
+ city=CITIES[name];current=name;var AC=name=='madinah'?['#A8E2C4','#8FD3B0','rgba(143,211,176,.25)','#D9F3E5']:['#F0D48F','#C9A45C','rgba(246,222,160,.25)','#FBE9B7'];document.querySelector('.rt').setAttribute('data-city',name);var S=city.stops;pts=project(S);loadSat(name,geo);legs=[];svg.innerHTML='';pins.innerHTML='';list.innerHTML='';
  var defs=el('defs',{});defs.innerHTML='<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><radialGradient id="fade"><stop offset="55%" stop-color="#fff"/><stop offset="100%" stop-color="#000"/></radialGradient><mask id="mk"><rect x="-80" y="-80" width="1160" height="960" fill="url(#fade)"/></mask>';svg.appendChild(defs);
  var g=el('g',{mask:'url(#mk)','class':'rt-sketch'});svg.appendChild(g);
  for(var i=-1;i<=11;i++){g.appendChild(el('line',{x1:i*100,y1:-80,x2:i*100,y2:880,stroke:'rgba(201,164,92,.09)','stroke-width':1}))}
@@ -155,10 +170,10 @@ function build(name){
  for(i=0;i<n;i++){var a=pts[i],b=pts[(i+1)%n],mx=(a.x+b.x)/2,my=(a.y+b.y)/2,dx=b.x-a.x,dy=b.y-a.y,bend=(i%2?-1:1)*.14;
   var d='M'+a.x+' '+a.y+' Q'+(mx-dy*bend)+' '+(my+dx*bend)+' '+b.x+' '+b.y;
   svg.appendChild(el('path',{d:d,fill:'none',stroke:'rgba(244,239,228,.5)','stroke-width':2,'stroke-dasharray':'3 9','stroke-linecap':'round'}));
-  var p=el('path',{d:d,fill:'none',stroke:'#F0D48F','stroke-width':4,'stroke-linecap':'round',filter:'url(#glow)'});svg.appendChild(p);
+  var p=el('path',{d:d,fill:'none',stroke:AC[0],'stroke-width':4,'stroke-linecap':'round',filter:'url(#glow)'});svg.appendChild(p);
   var L=p.getTotalLength();p.setAttribute('stroke-dasharray',L);p.setAttribute('stroke-dashoffset',L);legs.push({p:p,L:L});}
- bases=[];pts.forEach(function(p,i){var bc=el('circle',{cx:p.x,cy:p.y,r:2,fill:'none'});svg.appendChild(bc);bases.push(bc);svg.appendChild(el('circle',{cx:p.x,cy:p.y,r:13,fill:'rgba(10,22,40,.9)',stroke:'#C9A45C','stroke-width':2}));svg.appendChild(el('circle',{cx:p.x,cy:p.y,r:4.5,fill:'#C9A45C'}))});
- car=el('g',{filter:'url(#glow)'});car.appendChild(el('circle',{r:17,fill:'rgba(246,222,160,.25)'}));car.appendChild(el('circle',{r:8,fill:'#FBE9B7'}));svg.appendChild(car);
+ bases=[];pts.forEach(function(p,i){var bc=el('circle',{cx:p.x,cy:p.y,r:2,fill:'none'});svg.appendChild(bc);bases.push(bc);svg.appendChild(el('circle',{cx:p.x,cy:p.y,r:13,fill:'rgba(10,22,40,.9)',stroke:AC[1],'stroke-width':2}));svg.appendChild(el('circle',{cx:p.x,cy:p.y,r:4.5,fill:AC[1]}))});
+ car=el('g',{filter:'url(#glow)'});car.appendChild(el('circle',{r:17,fill:AC[2]}));car.appendChild(el('circle',{r:8,fill:AC[3]}));svg.appendChild(car);
  S.forEach(function(s,i){
   var pin=document.createElement('div');pin.className='rt-pin';
   var tag=s.href?'a':'a';pin.innerHTML='<div class="rt-stand"><'+tag+(s.href?' href="'+s.href+'"':'')+'><span class="rt-chip"><span class="rt-num">'+(i?i:'★')+'</span><span class="rt-name">'+s.n+'</span></span><span class="rt-stem" style="height:'+s.h+'px"></span></'+tag+'></div>';pins.appendChild(pin);

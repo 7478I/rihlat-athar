@@ -90,3 +90,7 @@ html{scroll-behavior:smooth}
   #root nav[aria-label="Primary"] a{font-size:12px!important;padding:6px 0!important}
   .p-main header a[aria-label="Rihlat Athar home"] img{height:78px!important}
 }
+
+/* city-feel: the glow on Madinah landmark pages follows their green accent */
+.p-madinah .opt:hover,.p-madinah .opt:focus-visible,.p-madinah .opt:active{color:#D9F3E5!important;text-shadow:0 0 14px rgba(168,226,196,.95),0 0 46px rgba(143,211,176,.7)}
+body.p-madinah{background:#06241E}body.p-makkah{background:#14100B}
