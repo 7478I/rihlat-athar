@@ -44,7 +44,8 @@ html{scroll-behavior:smooth}
   .p-site .sd-top h1{font-size:clamp(30px,9vw,40px)!important}
   .p-site .sd-panel{grid-template-columns:1fr!important;width:calc(100% - 28px)!important;padding:14px 16px 16px!important;gap:12px!important;margin-bottom:6px!important;border-radius:16px!important}
   .p-site .sd-ref{gap:6px!important}
-  .p-site .sd-ref blockquote{font-size:clamp(16px,4.5vw,19px)!important;line-height:1.32!important}
+  .p-site .sd-ref blockquote{font-size:clamp(21px,6vw,27px)!important;line-height:1.16!important}
+  .p-site .sd-facts{grid-template-columns:1fr 1fr!important}
   .p-site .sd-ref figcaption{font-size:10.5px!important;letter-spacing:.14em!important}
   .p-site .sd-facts{gap:9px 16px!important}
   .p-site .sd-fact{padding-top:8px!important;gap:3px!important}
