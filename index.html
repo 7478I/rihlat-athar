@@ -15,8 +15,8 @@
 <meta property="og:image" content="https://7478i.github.io/rihlat-athar/images/mosque-night.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/emblem.png">
-<link rel="stylesheet" href="fonts/fonts.css?v=a0c0afaf">
-<link rel="stylesheet" href="site.css?v=a0c0afaf">
+<link rel="stylesheet" href="fonts/fonts.css?v=8723232d">
+<link rel="stylesheet" href="site.css?v=8723232d">
 </head>
 <body class="p-main">
 <div id="root"></div>
@@ -41,7 +41,7 @@
 </div>
 </section>
 </script>
-<script src="rt.js?v=a0c0afaf"></script>
+<script src="rt.js?v=8723232d"></script>
 <script>
 class Component extends DCLogic {
 componentDidMount() { this.tick = setInterval(() => this.forceUpdate(), 20000); }
@@ -60,7 +60,7 @@ var rv=Component.prototype.renderVals;Component.prototype.renderVals=function(){
 function get(){fetch('https://api.open-meteo.com/v1/forecast?latitude=21.4225&longitude=39.8262&current=temperature_2m,weather_code&timezone=Asia%2FRiyadh').then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.current||typeof d.current.temperature_2m!='number')return;var c=d.current;window.__wx=Math.round(c.temperature_2m)+'\u00b0 '+(L[c.weather_code]||'');if(window.RT)RT.render()}).catch(function(){})}
 get();setInterval(get,15*60*1000);})();
 /* fetch the route map pictures ahead of time so the route page opens with them ready */
-window.addEventListener('load',function(){setTimeout(function(){new Image().src="https://tiles.maps.eox.at/wms?service=WMS&version=1.1.1&request=GetMap&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&width=1280&height=1024&bbox=39.63155,21.22745,40.11155,21.58495";new Image().src="https://tiles.maps.eox.at/wms?service=WMS&version=1.1.1&request=GetMap&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&width=1280&height=1024&bbox=39.49239,24.39418,39.70381,24.54812";},1200)});
+window.addEventListener('load',function(){setTimeout(function(){new Image().src="https://tiles.maps.eox.at/wms?service=WMS&version=1.1.1&request=GetMap&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&width=1280&height=1024&bbox=39.63155,21.22745,40.11155,21.58495";new Image().src="https://tiles.maps.eox.at/wms?service=WMS&version=1.1.1&request=GetMap&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&width=1280&height=1024&bbox=39.46944,24.37390,39.70056,24.54210";},1200)});
 RT.mount(Component);
 </script>
 </body>

@@ -15,8 +15,8 @@
 <meta property="og:image" content="https://7478i.github.io/rihlat-athar/images/mosque-night.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/emblem.png">
-<link rel="stylesheet" href="fonts/fonts.css?v=a0c0afaf">
-<link rel="stylesheet" href="site.css?v=a0c0afaf">
+<link rel="stylesheet" href="fonts/fonts.css?v=8723232d">
+<link rel="stylesheet" href="site.css?v=8723232d">
 </head>
 <body class="p-site p-makkah">
 <div id="root"></div>
@@ -29,7 +29,7 @@
 <a class="opt" href="index.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #F4EFE4; padding: 12px 0; margin-top: 6px">Home</a>
 </header>
 <div class="sd-top" style="position: relative; pointer-events: none; display: flex; flex-direction: column; align-items: center; gap: clamp(4px, 1vh, 10px); text-align: center; padding: 0 6vw; margin-top: clamp(-70px, -7vh, -20px); text-shadow: 0 1px 18px rgba(14,10,6,0.9), 0 0 4px rgba(14,10,6,0.6)">
-<span style="font-family: Figtree, sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.34em; text-transform: uppercase; color: #C9A45C">Makkah · Cave of the Hijrah</span>
+<span style="font-family: Figtree, sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.34em; text-transform: uppercase; color: #C9A45C">Makkah · The Cave of Thawr</span>
 <span lang="ar" dir="rtl" style="font-family: Amiri, serif; font-size: clamp(24px, 3.8vh, 36px); line-height: 1.3; color: #C9A45C">جبل ثور</span>
 <h1 style="margin: 0; font-family: Newsreader, serif; font-weight: 300; font-size: clamp(36px, min(4.8vw, 8.4vh), 76px); line-height: 1.04; color: #E6CE96; max-width: 1100px">Jabal Thawr</h1>
 <span aria-hidden="true" style="display: flex; align-items: center; gap: 12px; margin-top: 4px"><i style="display: block; width: 64px; height: 1px; background: linear-gradient(90deg, rgba(201,164,92,0), #C9A45C)"></i><i style="display: block; width: 7px; height: 7px; transform: rotate(45deg); border: 1px solid #C9A45C"></i><i style="display: block; width: 64px; height: 1px; background: linear-gradient(90deg, #C9A45C, rgba(201,164,92,0))"></i></span>
@@ -45,11 +45,11 @@
 </div>
 <div style="position: relative; z-index: 3; box-sizing: border-box; width: 100%; padding: 0 5vw 22px; display: flex; justify-content: space-between; align-items: center; gap: 20px">
 <a class="soft" href="site-nour.html" aria-label="Previous site: Jabal al-Nour" style="display: flex; align-items: center; gap: 12px; padding: 12px 4px; color: #F4EFE4; font-family: Figtree, sans-serif; opacity: 0.92; font-weight: 500; font-size: 15px; letter-spacing: 0.04em; text-shadow: 0 1px 12px rgba(14,10,6,0.9)"><span aria-hidden="true" style="flex: none; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 42px; height: 42px; padding-bottom: 3px; border-radius: 50%; border: 1px solid rgba(201,164,92,0.75); background: rgba(14,10,6,0.45); color: #E6CE96; font-size: 24px; line-height: 1">‹</span><span>Jabal al-Nour</span></a>
-<a class="soft" href="site-mina.html" aria-label="Next site: Mina &amp; Arafat Valley" style="display: flex; align-items: center; gap: 12px; padding: 12px 4px; color: #F4EFE4; font-family: Figtree, sans-serif; opacity: 0.92; font-weight: 500; font-size: 15px; letter-spacing: 0.04em; text-shadow: 0 1px 12px rgba(14,10,6,0.9); text-align: right"><span>Mina &amp; Arafat Valley</span><span aria-hidden="true" style="flex: none; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 42px; height: 42px; padding-bottom: 3px; border-radius: 50%; border: 1px solid rgba(201,164,92,0.75); background: rgba(14,10,6,0.45); color: #E6CE96; font-size: 24px; line-height: 1">›</span></a>
+<a class="soft" href="site-mualla.html" aria-label="Next site: Jannat al-Muʿalla" style="display: flex; align-items: center; gap: 12px; padding: 12px 4px; color: #F4EFE4; font-family: Figtree, sans-serif; opacity: 0.92; font-weight: 500; font-size: 15px; letter-spacing: 0.04em; text-shadow: 0 1px 12px rgba(14,10,6,0.9); text-align: right"><span>Jannat al-Muʿalla</span><span aria-hidden="true" style="flex: none; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 42px; height: 42px; padding-bottom: 3px; border-radius: 50%; border: 1px solid rgba(201,164,92,0.75); background: rgba(14,10,6,0.45); color: #E6CE96; font-size: 24px; line-height: 1">›</span></a>
 </div>
 </section>
 </script>
-<script src="rt.js?v=a0c0afaf"></script>
+<script src="rt.js?v=8723232d"></script>
 <script>
 class Component extends DCLogic {
 renderVals() {
@@ -58,7 +58,7 @@ return {};
 }
 RT.mount(Component);
 /* arriving from the route page: offer the way back, and let previous / next follow the route order */
-(function(){var q=new URLSearchParams(location.search);if(q.get('from')!='route')return;var ORDER={"makkah": [["jin", 1, "Masjid al-Jinn"], ["nour", 2, "Jabal al-Nour"], ["mina", 3, "Mina & Arafat Valley"], ["rahmah", 4, "Jabal al-Rahmah"], ["thawr", 5, "Jabal Thawr"], ["expo", 6, "Two Holy Mosques Exhibition"]], "madinah": [["baqi", 1, "Al-Baqi"], ["quba", 2, "Quba Mosque"], ["hejaz", 3, "Hejaz Railway Museum"], ["khandaq", 4, "The Seven Mosques"], ["qiblatayn", 5, "Masjid al-Qiblatayn"], ["uhud", 6, "Mount Uhud"]]},city=q.get('city'),L=ORDER[city];if(!L)return;
+(function(){var q=new URLSearchParams(location.search);if(q.get('from')!='route')return;var ORDER={"makkah": [["jin", 1, "Masjid al-Jinn"], ["mualla", 2, "Jannat al-Mu\u02bfalla"], ["nour", 3, "Jabal al-Nour"], ["mina", 4, "Mina"], ["muzdalifah", 5, "Muzdalifah"], ["nimrah", 6, "Masjid Nimrah"], ["rahmah", 7, "Arafat & Jabal al-Rahmah"], ["zubaida", 8, "Canal of Zubaida"], ["thawr", 9, "Jabal Thawr"], ["aisha", 10, "Masjid \u02bfA\u02beishah"]], "madinah": [["baqi", 1, "Al-Baqi"], ["jumuah", 2, "Masjid al-Jumu\u02bfah"], ["quba", 3, "Quba Mosque"], ["miqat", 4, "Miqat Mosque"], ["hejaz", 5, "Hejaz Railway Museum"], ["khandaq", 6, "The Seven Mosques"], ["qiblatayn", 7, "Masjid al-Qiblatayn"], ["uthman", 8, "Well of \u02bfUthman"], ["uhud", 9, "Mount Uhud"]]},city=q.get('city'),L=ORDER[city];if(!L)return;
 var me=(location.pathname.split('/').pop()||'').replace('site-','').replace('.html',''),i=-1;for(var k=0;k<L.length;k++)if(L[k][0]==me)i=k;if(i<0)return;
 var root=document.getElementById('root'),back='route.html?city='+city+'&stop='+L[i][1];
 function site(e){return 'site-'+e[0]+'.html?from=route&city='+city+'&stop='+e[1]}
