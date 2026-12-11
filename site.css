@@ -163,3 +163,17 @@ body.p-madinah{background:#06241E}body.p-makkah{background:#14100B}
 .m-stars i+i{animation-duration:1100s,7s}
 @media (max-aspect-ratio:5/4){.p-main img.m-sky{animation-name:ra-drift-b}.p-main img.m-fore{display:none!important}}
 @media (prefers-reduced-motion:reduce){.p-main img.m-sky{animation:none!important}}
+
+/* one header on every page, matching the landing page: same logo size and place, menu to its right */
+@media (max-width:700px){
+  #root header{flex-wrap:nowrap!important;align-items:flex-start!important}
+  #root header a[aria-label="Rihlat Athar home"] img{height:100px!important}
+  #root nav[aria-label="Primary"]{width:auto!important;margin-left:auto;flex-wrap:wrap!important;justify-content:flex-end!important;gap:0 16px!important;padding-top:22px!important}
+  body:not(.p-main) #root nav[aria-label="Primary"]{max-width:262px}
+  .p-main #root nav[aria-label="Primary"]{padding-top:0!important}
+  .p-site header>a.opt,.p-site header>div{margin-top:22px!important}
+}
+@media (max-width:380px){
+  #root header a[aria-label="Rihlat Athar home"] img,.p-main #root header a[aria-label="Rihlat Athar home"] img{height:78px!important}
+  #root nav[aria-label="Primary"]{gap:0 12px!important}
+}
