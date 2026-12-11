@@ -15,8 +15,8 @@
 <meta property="og:image" content="https://7478i.github.io/rihlat-athar/images/mosque-night.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/emblem.png">
-<link rel="stylesheet" href="fonts/fonts.css?v=683dc65b">
-<link rel="stylesheet" href="site.css?v=683dc65b">
+<link rel="stylesheet" href="fonts/fonts.css?v=01097131">
+<link rel="stylesheet" href="site.css?v=01097131">
 <style>
 .rt{position:relative;background:#0A1628;color:#F4EFE4;font-family:Figtree,sans-serif;overflow:hidden}
 .rt-head{padding:clamp(18px,4vh,44px) 6vw 0;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 40px}
@@ -63,6 +63,18 @@
 .rt-sum b{font-weight:500;color:#E6CE96}
 .rt-btn{display:inline-block;padding:15px 30px;border-radius:14px;background:#C9A45C;border:1px solid #C9A45C;color:#0A1628;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;line-height:1.35}
 .rt-ghost{padding:11px 20px;border-radius:14px;border:1px solid rgba(201,164,92,.6);background:rgba(110,31,46,.6);color:#E6CE96;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;min-height:42px}
+/* build-your-own mode */
+.rt-switch{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.rt-mode{padding:10px 18px;border-radius:14px;border:1px solid rgba(201,164,92,.45);background:transparent;color:#F4EFE4;font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;min-height:40px;transition:all .35s ease}
+.rt-mode[aria-selected="true"]{background:rgba(110,31,46,.8);border-color:#E6CE96;color:#E6CE96}
+.rt-pin.off .rt-chip{opacity:.72;border-style:dashed}
+.rt-pin a[data-toggle]{cursor:pointer}
+.rt-list .rt-pick{width:100%;border:0;background:transparent;text-align:left;font:inherit;cursor:pointer;color:#F4EFE4}
+.rt-list li.off .rt-t,.rt-list li.off .rt-n{opacity:.6}
+.rt-list li.off .rt-d{color:#F4EFE4;opacity:.85}
+.rt-list .rt-pick:hover{background:rgba(110,31,46,.45)}
+.rt[data-mode="custom"] .rt-list li:not(.off) .rt-pick{background:rgba(201,164,92,.1)}
+.rt[data-mode="custom"][data-city="madinah"] .rt-list li:not(.off) .rt-pick{background:rgba(143,211,176,.1)}
 /* Madinah: deep green and pearl; Makkah keeps warm gold */
 .rt{transition:background 1s ease}
 .rt[data-city="makkah"]{background:linear-gradient(180deg,#0A1628 0%,#15110D 100%)}
@@ -87,6 +99,8 @@
   .rt-name{display:none}.rt-pin.on .rt-name{display:inline;padding:0 8px 0 7px}
   .rt-ctl{left:20px}
   .rt-tab{padding:11px 20px}
+  .rt-switch{align-items:flex-start;width:100%}
+  .rt-pin.off .rt-name{display:none}
   .rt-credit{margin:6px 20px 0}
   .rt-foot{padding:20px 20px calc(34px + env(safe-area-inset-bottom,0px))}
   .rt-btn{width:100%;box-sizing:border-box;text-align:center}
@@ -103,8 +117,8 @@
 <div class="rt-head">
 <div><span class="rt-eyebrow">The Route</span>
 <h1>How your ziyarah unfolds</h1>
-<p class="rt-lede">From your hotel lobby and back, in one unhurried loop. Follow the light from stop to stop, or select any stop to read why it matters.</p></div>
-<div class="rt-tabs" role="tablist" aria-label="City"><button type="button" class="rt-tab" role="tab" data-city="makkah" aria-selected="true">Makkah</button><button type="button" class="rt-tab" role="tab" data-city="madinah" aria-selected="false">Madinah</button></div>
+<p class="rt-lede" id="lede">From your hotel lobby and back, in one unhurried loop. Follow the light from stop to stop, or select any stop to read why it matters.</p></div>
+<div class="rt-switch"><div class="rt-tabs" role="tablist" aria-label="City"><button type="button" class="rt-tab" role="tab" data-city="makkah" aria-selected="true">Makkah</button><button type="button" class="rt-tab" role="tab" data-city="madinah" aria-selected="false">Madinah</button></div><div class="rt-tabs" role="tablist" aria-label="Route"><button type="button" class="rt-mode" role="tab" data-mode="ours" aria-selected="true">Our route</button><button type="button" class="rt-mode" role="tab" data-mode="custom" aria-selected="false">Build your own</button></div></div>
 </div>
 <div class="rt-body">
 <div class="rt-stage"><div class="rt-plane" id="plane"><div class="rt-ground"></div><div class="rt-sat" id="sat"></div><svg id="map" viewBox="0 0 1000 800" role="img" aria-label="Animated map of the ziyarah route"></svg></div><div id="pins"></div>
@@ -112,7 +126,7 @@
 <ol class="rt-list" id="stops"></ol>
 </div>
 <p class="rt-credit" id="credit" style="display:none">Satellite view: <a href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless – https://s2maps.eu</a> by <a href="https://eox.at" target="_blank" rel="noopener">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2016 &amp; 2017)</p>
-<div class="rt-foot"><p class="rt-sum" id="sum"></p><a class="rt-btn btn" href="inquire.html">Compose Your Journey</a></div>
+<div class="rt-foot"><p class="rt-sum" id="sum"></p><a class="rt-btn btn" id="cta" href="inquire.html">Compose Your Journey</a></div>
 </section>
 <footer style="box-sizing: border-box; width: 100%; background: linear-gradient(180deg, #050D19 0%, #2B0F18 100%); border-top: 1px solid #C9A45C; font-family: Figtree, sans-serif; color: #F4EFE4">
 <div style="padding: 72px 6vw 56px; display: flex; flex-wrap: wrap; gap: 56px 80px; align-items: flex-start">
@@ -158,8 +172,16 @@ function project(stops){
 }
 function loadSat(name){sat.style.opacity=0;plane.classList.remove('has-sat');var u=SAT[name].url,im=new Image();im.onload=function(){if(current!=name)return;sat.style.backgroundImage='url("'+u+'")';plane.classList.add('has-sat');sat.style.opacity=1;credit.style.display='block'};im.onerror=function(){if(current==name)credit.style.display='none'};im.src=u}
 function rnd(seed){return function(){seed=(seed*16807)%2147483647;return seed/2147483647}}
+var mode='ours',sel={makkah:[],madinah:[]},act=[],mins=[],ALL=[];
+try{var sv=JSON.parse(sessionStorage.getItem('ra-custom')||'null');if(sv&&sv.sel){mode=sv.mode=='custom'?'custom':'ours';sel={makkah:sv.sel.makkah||[],madinah:sv.sel.madinah||[]}}}catch(x){}
+function save(){try{sessionStorage.setItem('ra-custom',JSON.stringify({mode:mode,sel:sel}))}catch(x){}}
+function drive(a,b){var R=6371,r=Math.PI/180,dl=(b.lat-a.lat)*r,dn=(b.lon-a.lon)*r,x=Math.pow(Math.sin(dl/2),2)+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.pow(Math.sin(dn/2),2),km=2*R*Math.asin(Math.sqrt(x));return Math.max(5,Math.round(km*1.35/30*60/5)*5)}
+function dur(m){var h=Math.floor(m/60),r=m%60;return 'about '+(h?h+' h':'')+(h&&r?' ':'')+(r?r+' min':'')}
+function sid(s){return s.href?s.href.replace('site-','').replace('.html',''):''}
 function build(name){
- city=CITIES[name];current=name;var AC=name=='madinah'?['#A8E2C4','#8FD3B0','rgba(143,211,176,.25)','#D9F3E5']:['#F0D48F','#C9A45C','rgba(246,222,160,.25)','#FBE9B7'];document.querySelector('.rt').setAttribute('data-city',name);var S=city.stops;pts=project(S);loadSat(name);legs=[];svg.innerHTML='';pins.innerHTML='';list.innerHTML='';
+ city=CITIES[name];current=name;var custom=mode=='custom';var AC=name=='madinah'?['#A8E2C4','#8FD3B0','rgba(143,211,176,.25)','#D9F3E5']:['#F0D48F','#C9A45C','rgba(246,222,160,.25)','#FBE9B7'];var root=document.querySelector('.rt');root.setAttribute('data-city',name);root.setAttribute('data-mode',mode);
+ ALL=city.stops;var S=ALL;pts=project(S);loadSat(name);legs=[];mins=[];svg.innerHTML='';pins.innerHTML='';list.innerHTML='';
+ act=custom?[0].concat(sel[name].filter(function(i){return i>0&&i<S.length}).sort(function(x,y){return x-y})):S.map(function(_,i){return i});
  var defs=el('defs',{});defs.innerHTML='<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><radialGradient id="fade"><stop offset="55%" stop-color="#fff"/><stop offset="100%" stop-color="#000"/></radialGradient><mask id="mk"><rect x="-80" y="-80" width="1160" height="960" fill="url(#fade)"/></mask>';svg.appendChild(defs);
  var g=el('g',{mask:'url(#mk)','class':'rt-sketch'});svg.appendChild(g);
  for(var i=-1;i<=11;i++){g.appendChild(el('line',{x1:i*100,y1:-80,x2:i*100,y2:880,stroke:'rgba(201,164,92,.09)','stroke-width':1}))}
@@ -167,40 +189,59 @@ function build(name){
  var r=rnd(name=='makkah'?7:19),hills=[];S.forEach(function(s,i){if(s.m)hills.push(pts[i])});
  for(i=0;i<6;i++)hills.push({x:r()*1000,y:r()*800});
  hills.forEach(function(h,j){var rx=50+r()*60,ry=rx*(.6+r()*.3),rot=r()*180;for(var c=1;c<=4;c++){g.appendChild(el('ellipse',{cx:h.x,cy:h.y,rx:rx*c/2.2,ry:ry*c/2.2,transform:'rotate('+rot+' '+h.x+' '+h.y+')',fill:'none',stroke:'rgba(201,164,92,'+(j<3?.2:.11)+')','stroke-width':1}))}});
- var n=S.length;
- for(i=0;i<n;i++){var a=pts[i],b=pts[(i+1)%n],mx=(a.x+b.x)/2,my=(a.y+b.y)/2,dx=b.x-a.x,dy=b.y-a.y,bend=(i%2?-1:1)*.14;
+ var n=act.length;
+ if(n>1)for(i=0;i<n;i++){var a=pts[act[i]],b=pts[act[(i+1)%n]],mx=(a.x+b.x)/2,my=(a.y+b.y)/2,dx=b.x-a.x,dy=b.y-a.y,bend=(i%2?-1:1)*.14;
   var d='M'+a.x+' '+a.y+' Q'+(mx-dy*bend)+' '+(my+dx*bend)+' '+b.x+' '+b.y;
   svg.appendChild(el('path',{d:d,fill:'none',stroke:'rgba(244,239,228,.5)','stroke-width':2,'stroke-dasharray':'3 9','stroke-linecap':'round'}));
   var p=el('path',{d:d,fill:'none',stroke:AC[0],'stroke-width':4,'stroke-linecap':'round',filter:'url(#glow)'});svg.appendChild(p);
-  var L=p.getTotalLength();p.setAttribute('stroke-dasharray',L);p.setAttribute('stroke-dashoffset',L);legs.push({p:p,L:L});}
- bases=[];pts.forEach(function(p,i){var bc=el('circle',{cx:p.x,cy:p.y,r:2,fill:'none'});svg.appendChild(bc);bases.push(bc);svg.appendChild(el('circle',{cx:p.x,cy:p.y,r:13,fill:'rgba(10,22,40,.9)',stroke:AC[1],'stroke-width':2}));svg.appendChild(el('circle',{cx:p.x,cy:p.y,r:4.5,fill:AC[1]}))});
+  var L=p.getTotalLength();p.setAttribute('stroke-dasharray',L);p.setAttribute('stroke-dashoffset',L);legs.push({p:p,L:L});mins.push(drive(S[act[i]],S[act[(i+1)%n]]));}
+ bases=[];pts.forEach(function(p,i){var on=act.indexOf(i)>=0,bc=el('circle',{cx:p.x,cy:p.y,r:2,fill:'none'});svg.appendChild(bc);bases.push(bc);svg.appendChild(el('circle',{cx:p.x,cy:p.y,r:13,fill:'rgba(10,22,40,.9)',stroke:AC[1],'stroke-width':2,opacity:on?1:.5}));svg.appendChild(el('circle',{cx:p.x,cy:p.y,r:4.5,fill:AC[1],opacity:on?1:.4}))});
  car=el('g',{filter:'url(#glow)'});car.appendChild(el('circle',{r:17,fill:AC[2]}));car.appendChild(el('circle',{r:8,fill:AC[3]}));svg.appendChild(car);
  S.forEach(function(s,i){
-  var pin=document.createElement('div');pin.className='rt-pin';
-  var tag=s.href?'a':'a';var link=s.href?s.href+'?from=route&city='+name+'&stop='+i:'';pin.innerHTML='<div class="rt-stand"><'+tag+(s.href?' href="'+link+'" data-stop="'+i+'"':'')+'><span class="rt-chip"><span class="rt-num">'+(i?i:'★')+'</span><span class="rt-name">'+s.n+'</span></span><span class="rt-stem" style="height:'+s.h+'px"></span></'+tag+'></div>';pins.appendChild(pin);
-  var li=document.createElement('li');var inner='<span class="rt-n">'+(i?i:'★')+'</span><span class="rt-t">'+s.n+'<span class="rt-s">'+s.note+'</span></span><span class="rt-d">'+s.d+'</span>';
-  li.innerHTML=s.href?'<a href="'+link+'" data-stop="'+i+'">'+inner+'</a>':'<div class="rt-row">'+inner+'</div>';list.appendChild(li);});
- sumEl.innerHTML=city.sum+' Site positions and drive times are approximate.';
+  var pos=act.indexOf(i),on=pos>=0,num=i?(custom?(on?pos:'+'):i):'★';
+  var pin=document.createElement('div');pin.className='rt-pin'+(on?'':' off');
+  var link=s.href?s.href+'?from=route&city='+name+'&stop='+i:'';
+  var open_=custom?(i?'<a role="button" tabindex="0" data-toggle="'+i+'" aria-pressed="'+on+'">':'<a>'):(s.href?'<a href="'+link+'" data-stop="'+i+'">':'<a>');
+  pin.innerHTML='<div class="rt-stand">'+open_+'<span class="rt-chip"><span class="rt-num">'+num+'</span><span class="rt-name">'+s.n+'</span></span><span class="rt-stem" style="height:'+s.h+'px"></span></a></div>';pins.appendChild(pin);
+  var li=document.createElement('li');if(!on)li.className='off';
+  var right=custom?(i?(on?mins[pos-1]+' min drive':'＋ Add'):'Start'):s.d;
+  var inner='<span class="rt-n">'+num+'</span><span class="rt-t">'+s.n+'<span class="rt-s">'+s.note+'</span></span><span class="rt-d">'+right+'</span>';
+  li.innerHTML=custom?(i?'<button type="button" class="rt-row rt-pick" data-toggle="'+i+'" aria-pressed="'+on+'">'+inner+'</button>':'<div class="rt-row">'+inner+'</div>'):(s.href?'<a href="'+link+'" data-stop="'+i+'">'+inner+'</a>':'<div class="rt-row">'+inner+'</div>');list.appendChild(li);});
+ var cta=document.getElementById('cta'),lede=document.getElementById('lede');
+ if(custom){var k=n-1,total=mins.reduce(function(x,y){return x+y},0)+30*k;
+  lede.textContent='Tap the sites you wish to visit, on the map or in the list. Your own route is drawn from your hotel lobby and back.';
+  sumEl.innerHTML=k?('<b>Your route · '+k+(k>1?' sites':' site')+' · '+dur(total)+'.</b> From your hotel lobby and back, allowing about 30 minutes at each site. Times are estimates.'):'<b>Build your own route.</b> Choose one site or several; the order follows the most direct loop from your hotel.';
+  cta.textContent=k?'Request This Route':'Compose Your Journey';cta.href=k?('inquire.html?city='+name+'&sites='+act.slice(1).map(function(i){return sid(S[i])}).join(',')):'inquire.html';
+ }else{lede.textContent='From your hotel lobby and back, in one unhurried loop. Follow the light from stop to stop, or select any stop to read why it matters.';
+  sumEl.innerHTML=city.sum+' Site positions and drive times are approximate.';cta.textContent='Compose Your Journey';cta.href='inquire.html';}
  document.querySelectorAll('.rt-tab').forEach(function(t){t.setAttribute('aria-selected',t.dataset.city==name?'true':'false')});
- var j=Math.max(0,Math.min(S.length-1,startAt||0));startAt=0;for(var z=0;z<j;z++)legs[z].p.setAttribute('stroke-dashoffset',0);
- st={leg:j,phase:'dwell',t0:performance.now(),dur:j?2200:1400};mark(j);place(j,0);if(j)legEl.textContent='Welcome back · continuing from '+S[j].n;
- if(reduce){legs.forEach(function(l){l.p.setAttribute('stroke-dashoffset',0)});legEl.textContent='The full loop';}
+ document.querySelectorAll('.rt-mode').forEach(function(t){t.setAttribute('aria-selected',t.dataset.mode==mode?'true':'false')});
+ var j=Math.max(0,act.indexOf(startAt||0));startAt=0;
+ if(!legs.length){st=null;car.setAttribute('transform','translate('+pts[0].x+' '+pts[0].y+')');mark(0);legEl.textContent=custom?'Tap a site to begin your route':'';return}
+ for(var z=0;z<j;z++)legs[z].p.setAttribute('stroke-dashoffset',0);
+ st={leg:j,phase:'dwell',t0:performance.now(),dur:j?2200:1400};mark(j);place(j,0);if(j)legEl.textContent='Welcome back · continuing from '+S[act[j]].n;
+ if(reduce){legs.forEach(function(l){l.p.setAttribute('stroke-dashoffset',0)});legEl.textContent=custom?'Your route':'The full loop';}
 }
-function mark(j){var P=pins.children,Li=list.children;for(var i=0;i<P.length;i++){P[i].classList.toggle('on',i==j);Li[i].classList.toggle('on',i==j);if(i<=j||j==0&&st&&st.lap)P[i].classList.add('done')}}
+function mark(pos){var P=pins.children,Li=list.children,cur=act[pos];for(var i=0;i<P.length;i++){var ap=act.indexOf(i);P[i].classList.toggle('on',i==cur);Li[i].classList.toggle('on',i==cur);if(ap>=0&&ap<=pos)P[i].classList.add('done')}}
 function place(k,f){var l=legs[k],pt=l.p.getPointAtLength(l.L*f);car.setAttribute('transform','translate('+pt.x+' '+pt.y+')')}
 function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
 function tick(now){
  var sway=reduce?-8:-8+4*Math.sin(now/3800);plane.style.setProperty('--rz',sway+'deg');
  var sr=stage.getBoundingClientRect();for(var q=0;q<bases.length;q++){var br=bases[q].getBoundingClientRect(),pe=pins.children[q];if(pe)pe.style.transform='translate('+(br.left+br.width/2-sr.left).toFixed(1)+'px,'+(br.top+br.height/2-sr.top).toFixed(1)+'px)'}
- if(playing&&!reduce&&st){var S=city.stops,n=S.length,t=(now-st.t0)/st.dur;
-  if(st.phase=='dwell'){ if(t>=1){ if(st.reset){legs.forEach(function(l){l.p.setAttribute('stroke-dashoffset',l.L)});for(var i=0;i<n;i++)pins.children[i].classList.remove('done');st.reset=false;st.leg=0;}
-     st.phase='drive';st.t0=now;st.dur=Math.max(1700,Math.min(4200,legs[st.leg].L*9));var nx=(st.leg+1)%n;legEl.textContent=nx?('Next: '+S[nx].n+' · '+S[nx].d):city.back;} }
+ if(playing&&!reduce&&st&&legs.length){var S=ALL,n=act.length,custom=mode=='custom',t=(now-st.t0)/st.dur;
+  if(st.phase=='dwell'){ if(t>=1){ if(st.reset){legs.forEach(function(l){l.p.setAttribute('stroke-dashoffset',l.L)});for(var i=0;i<pins.children.length;i++)pins.children[i].classList.remove('done');st.reset=false;st.leg=0;}
+     st.phase='drive';st.t0=now;st.dur=Math.max(1700,Math.min(4200,legs[st.leg].L*9));var nx=(st.leg+1)%n;
+     legEl.textContent=nx?('Next: '+S[act[nx]].n+' · '+(custom?mins[st.leg]+' min drive':S[act[nx]].d)):(custom?mins[st.leg]+' min return to your hotel lobby':city.back);} }
   else{var f=ease(Math.min(1,t)),l=legs[st.leg];l.p.setAttribute('stroke-dashoffset',l.L*(1-f));place(st.leg,f);
      if(t>=1){var arr=(st.leg+1)%n;mark(arr);st.phase='dwell';st.t0=now;st.dur=arr?1500:2600;if(arr){st.leg=arr}else{st.reset=true;legEl.textContent='Returned · the loop begins again'}}}
  }
  requestAnimationFrame(tick);
 }
 document.querySelectorAll('.rt-tab').forEach(function(t){t.onclick=function(){startAt=0;build(t.dataset.city)}});
+document.querySelectorAll('.rt-mode').forEach(function(t){t.onclick=function(){mode=t.dataset.mode;save();startAt=0;build(current)}});
+function toggle(i){if(mode!='custom'||!i)return;var L=sel[current],k=L.indexOf(i);if(k>=0)L.splice(k,1);else L.push(i);save();startAt=0;build(current)}
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-toggle]');if(t){e.preventDefault();toggle(+t.getAttribute('data-toggle'))}});
+document.addEventListener('keydown',function(e){if((e.key=='Enter'||e.key==' ')&&e.target.matches&&e.target.matches('a[data-toggle]')){e.preventDefault();toggle(+e.target.getAttribute('data-toggle'))}});
 playBtn.onclick=function(){playing=!playing;playBtn.textContent=playing?'Pause':'Play';if(playing&&st)st.t0=performance.now()-0};
 if(reduce)playBtn.style.display='none';
 // remember where the visitor left for a landmark page, and pick the route up again from that stop when they return

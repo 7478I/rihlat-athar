@@ -15,8 +15,8 @@
 <meta property="og:image" content="https://7478i.github.io/rihlat-athar/images/mosque-night.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/emblem.png">
-<link rel="stylesheet" href="fonts/fonts.css?v=683dc65b">
-<link rel="stylesheet" href="site.css?v=683dc65b">
+<link rel="stylesheet" href="fonts/fonts.css?v=01097131">
+<link rel="stylesheet" href="site.css?v=01097131">
 </head>
 <body class="p-long">
 <div id="root"></div>
@@ -73,7 +73,7 @@
 </footer>
 </div>
 </script>
-<script src="rt.js?v=683dc65b"></script>
+<script src="rt.js?v=01097131"></script>
 <script>
 class Component extends DCLogic {
 constructor(props) { super(props); this.state = { dest: 'both', sites: {}, car: 'suv', start: '', end: '', guests: 2, party: 'suite', wheelchair: false, seats: false, lang: 'English', name: '', contact: '', hotel: '', done: false, ref: '', hint: '' }; }
@@ -111,6 +111,9 @@ reset: () => set({ done: false })
 };
 }
 }
+/* arriving from a custom-built route: the chosen city and sites are already selected */
+(function(){var q=new URLSearchParams(location.search),s=(q.get('sites')||'').split(',').filter(Boolean),c=q.get('city');if(!s.length&&!c)return;var Base=Component;
+Component=class extends Base{constructor(p){super(p);if(s.length){var o={};s.forEach(function(k){o[k]=true});this.state.sites=o}if(c==='makkah'||c==='madinah')this.state.dest=c}};})();
 RT.mount(Component);
 </script>
 </body>
