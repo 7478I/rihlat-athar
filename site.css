@@ -177,3 +177,21 @@ body.p-madinah{background:#06241E}body.p-makkah{background:#14100B}
   #root header a[aria-label="Rihlat Athar home"] img,.p-main #root header a[aria-label="Rihlat Athar home"] img{height:78px!important}
   #root nav[aria-label="Primary"]{gap:0 12px!important}
 }
+
+/* site pages: the longer story section beneath the first screen */
+html{scroll-behavior:smooth}
+@media (max-width:900px){
+  .sd-more{padding:44px 20px 40px!important}
+  .sd-more-grid{grid-template-columns:1fr!important;gap:34px!important}
+  .sd-more p{font-size:16px!important}
+}
+@media (max-width:700px){
+  .p-site section:first-of-type>div:last-child a.sd-cue{font-size:9px!important;letter-spacing:.14em!important;padding:4px 2px!important;max-width:none!important;white-space:nowrap;gap:0!important}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.p-site section.sd-more{height:auto!important;min-height:0!important}
+@media (max-width:700px){
+  .p-site section.sd-more>.sd-more-grid{padding:0!important;align-items:start!important;gap:38px!important}
+  .p-site section.sd-more>.sd-more-grid a{max-width:none!important;font-size:13px!important;padding:15px 20px!important;gap:0!important}
+  .p-site section:first-of-type>div:last-child a.soft:not(.sd-cue){max-width:35%!important}
+}
