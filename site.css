@@ -169,7 +169,7 @@ body.p-madinah{background:#06241E}body.p-makkah{background:#14100B}
   #root header{flex-wrap:nowrap!important;align-items:flex-start!important}
   #root header a[aria-label="Rihlat Athar home"] img{height:100px!important}
   #root nav[aria-label="Primary"]{width:auto!important;margin-left:auto;flex-wrap:wrap!important;justify-content:flex-end!important;gap:0 16px!important;padding-top:22px!important}
-  body:not(.p-main) #root nav[aria-label="Primary"]{max-width:262px}
+  body:not(.p-main) #root nav[aria-label="Primary"]{max-width:262px;gap:0 14px!important}
   .p-main #root nav[aria-label="Primary"]{padding-top:0!important}
   .p-site header>a.opt,.p-site header>div{margin-top:22px!important}
 }
@@ -215,4 +215,18 @@ html{scroll-behavior:smooth}
 @media (min-aspect-ratio:9/10){
   .p-site img.sd-small{left:50%!important;right:auto!important;transform:translateX(-50%);width:min(100%,calc(var(--nw) * 1.5px))!important;
     -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%)}
+}
+
+/* fleet photographs on upright screens: the whole vehicle as a band across the width, under the title */
+@media (max-aspect-ratio:9/10){
+  .p-one img.fl-photo{top:23%!important;bottom:auto!important;height:auto!important;aspect-ratio:var(--ar);max-height:36%;object-position:50% 50%!important;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 86%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 86%,transparent 100%)}
+}
+/* fleet and services: a stronger veil at the top and bottom so the title and menu stay readable over a photograph */
+.p-one section>div[aria-hidden="true"]:not([style*="flex: 1 1 0"]){background:linear-gradient(180deg,rgba(7,17,32,.95) 0%,rgba(7,17,32,.78) 22%,rgba(7,17,32,.3) 42%,rgba(7,17,32,.12) 54%,rgba(7,17,32,.5) 76%,rgba(7,17,32,.88) 100%)!important}
+.p-one .sd-top{text-shadow:0 2px 22px rgba(7,17,32,.95),0 0 6px rgba(7,17,32,.85)}
+@media (min-aspect-ratio:9/10){
+  /* wide screens: the whole vehicle, centred beneath the title, with soft edges */
+  .p-one img.fl-photo{inset:auto!important;left:50%!important;top:17%!important;transform:translateX(-50%);width:auto!important;height:66%!important;max-width:92%;aspect-ratio:var(--ar);object-fit:cover!important;border-radius:22px;
+    -webkit-mask-image:radial-gradient(ellipse 72% 78% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 72% 78% at 50% 50%,#000 62%,transparent 100%)}
 }
