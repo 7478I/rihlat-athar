@@ -15,8 +15,8 @@
 <meta property="og:image" content="https://7478i.github.io/rihlat-athar/images/mosque-night.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/emblem.png">
-<link rel="stylesheet" href="fonts/fonts.css?v=0e2c33b9">
-<link rel="stylesheet" href="site.css?v=0e2c33b9">
+<link rel="stylesheet" href="fonts/fonts.css?v=2b7de6e3">
+<link rel="stylesheet" href="site.css?v=2b7de6e3">
 </head>
 <body class="p-site p-makkah">
 <div id="root"></div>
@@ -70,7 +70,7 @@
 <div class="sd-pn" style="box-sizing: border-box; width: 100%; max-width: 1180px; margin: clamp(40px, 6vh, 64px) auto 0; padding-top: 30px; border-top: 1px solid rgba(201,164,92,0.28); display: flex; justify-content: space-between; align-items: center; gap: 20px"><a class="soft" href="site-nour.html" data-nav="prev" aria-label="Previous site: Jabal al-Nour" style="display: flex; align-items: center; gap: 12px; padding: 12px 4px; color: #F4EFE4; font-family: Figtree, sans-serif; opacity: 0.92; font-weight: 500; font-size: 15px; letter-spacing: 0.04em; text-shadow: 0 1px 12px rgba(14,10,6,0.9)"><span aria-hidden="true" style="flex: none; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 42px; height: 42px; padding-bottom: 3px; border-radius: 50%; border: 1px solid rgba(201,164,92,0.75); background: rgba(14,10,6,0.45); color: #E6CE96; font-size: 24px; line-height: 1">‹</span><span>Jabal al-Nour</span></a><a class="soft" href="site-mualla.html" data-nav="next" aria-label="Next site: Jannat al-Muʿalla" style="display: flex; align-items: center; gap: 12px; padding: 12px 4px; color: #F4EFE4; font-family: Figtree, sans-serif; opacity: 0.92; font-weight: 500; font-size: 15px; letter-spacing: 0.04em; text-shadow: 0 1px 12px rgba(14,10,6,0.9); text-align: right"><span>Jannat al-Muʿalla</span><span aria-hidden="true" style="flex: none; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 42px; height: 42px; padding-bottom: 3px; border-radius: 50%; border: 1px solid rgba(201,164,92,0.75); background: rgba(14,10,6,0.45); color: #E6CE96; font-size: 24px; line-height: 1">›</span></a></div>
 </section>
 </script>
-<script src="rt.js?v=0e2c33b9"></script>
+<script src="rt.js?v=2b7de6e3"></script>
 <script>
 class Component extends DCLogic {
 renderVals() {
@@ -79,7 +79,7 @@ return {};
 }
 RT.mount(Component);
 /* arriving from the route page: offer the way back, and let previous / next follow the route order */
-(function(){var q=new URLSearchParams(location.search);if(q.get('from')!='route')return;var ORDER={"makkah": [["jin", 1, "Masjid al-Jinn"], ["mualla", 2, "Jannat al-Mu\u02bfalla"], ["nour", 3, "Jabal al-Nour"], ["mina", 4, "Mina"], ["muzdalifah", 5, "Muzdalifah"], ["nimrah", 6, "Masjid Nimrah"], ["rahmah", 7, "Arafat & Jabal al-Rahmah"], ["zubaida", 8, "Canal of Zubaida"], ["thawr", 9, "Jabal Thawr"], ["aisha", 10, "Masjid \u02bfA\u02beishah"]], "madinah": [["baqi", 1, "Al-Baqi"], ["jumuah", 2, "Masjid al-Jumu\u02bfah"], ["quba", 3, "Quba Mosque"], ["miqat", 4, "Miqat Mosque"], ["hejaz", 5, "Hejaz Railway Museum"], ["khandaq", 6, "The Seven Mosques"], ["qiblatayn", 7, "Masjid al-Qiblatayn"], ["uthman", 8, "Well of \u02bfUthman"], ["uhud", 9, "Mount Uhud"]]},city=q.get('city'),L=ORDER[city];if(!L)return;
+(function(){var q=new URLSearchParams(location.search);if(q.get('from')!='route')return;var ORDER={"makkah": [["jin", 1, "Masjid al-Jinn"], ["mualla", 2, "Jannat al-Mu\u02bfalla"], ["nour", 3, "Jabal al-Nour"], ["mina", 4, "Mina"], ["muzdalifah", 5, "Muzdalifah"], ["nimrah", 6, "Masjid Nimrah"], ["rahmah", 7, "Arafat & Jabal al-Rahmah"], ["zubaida", 8, "Canal of Zubaida"], ["thawr", 9, "Jabal Thawr"], ["aisha", 10, "Masjid Aisha"]], "madinah": [["baqi", 1, "Al-Baqi"], ["jumuah", 2, "Masjid al-Jumu\u02bfah"], ["quba", 3, "Quba Mosque"], ["miqat", 4, "Miqat Mosque"], ["hejaz", 5, "Hejaz Railway Museum"], ["khandaq", 6, "The Seven Mosques"], ["qiblatayn", 7, "Masjid al-Qiblatayn"], ["uthman", 8, "Well of \u02bfUthman"], ["uhud", 9, "Mount Uhud"]]},city=q.get('city'),L=ORDER[city];if(!L)return;
 var me=(location.pathname.split('/').pop()||'').replace('site-','').replace('.html',''),i=-1;for(var k=0;k<L.length;k++)if(L[k][0]==me)i=k;if(i<0)return;
 var root=document.getElementById('root'),back='route.html?city='+city+'&stop='+L[i][1];
 function site(e){return 'site-'+e[0]+'.html?from=route&city='+city+'&stop='+e[1]}

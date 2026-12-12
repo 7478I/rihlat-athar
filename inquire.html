@@ -15,8 +15,8 @@
 <meta property="og:image" content="https://7478i.github.io/rihlat-athar/images/mosque-night.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/emblem.png">
-<link rel="stylesheet" href="fonts/fonts.css?v=0e2c33b9">
-<link rel="stylesheet" href="site.css?v=0e2c33b9">
+<link rel="stylesheet" href="fonts/fonts.css?v=2b7de6e3">
+<link rel="stylesheet" href="site.css?v=2b7de6e3">
 </head>
 <body class="p-long">
 <div id="root"></div>
@@ -73,14 +73,14 @@
 </footer>
 </div>
 </script>
-<script src="rt.js?v=0e2c33b9"></script>
+<script src="rt.js?v=2b7de6e3"></script>
 <script>
 class Component extends DCLogic {
 constructor(props) { super(props); this.state = { dest: 'both', sites: {}, car: 'suv', start: '', end: '', guests: 2, party: 'suite', wheelchair: false, seats: false, lang: 'English', name: '', contact: '', hotel: '', done: false, ref: '', hint: '' }; }
 renderVals() {
 const st = this.state, set = (p) => this.setState(p);
 const DEST = [{"id": "both", "label": "Makkah & Madinah", "note": "Guided ziyarah in both holy cities"}, {"id": "makkah", "label": "Makkah Ziyarah", "note": "The sacred sites of Makkah, from your hotel"}, {"id": "madinah", "label": "Madinah Ziyarah", "note": "The sacred sites of Madinah, from your hotel"}, {"id": "custom", "label": "Custom Itinerary", "note": "Built site by site, at your pace"}];
-const SITES = [{"id": "nour", "name": "Jabal al-Nour", "city": "Makkah"}, {"id": "thawr", "name": "Jabal Thawr", "city": "Makkah"}, {"id": "mualla", "name": "Jannat al-Muʿalla", "city": "Makkah"}, {"id": "mina", "name": "Mina", "city": "Makkah"}, {"id": "muzdalifah", "name": "Muzdalifah", "city": "Makkah"}, {"id": "rahmah", "name": "Arafat & Jabal al-Rahmah", "city": "Makkah"}, {"id": "nimrah", "name": "Masjid Nimrah", "city": "Makkah"}, {"id": "jin", "name": "Masjid al-Jinn", "city": "Makkah"}, {"id": "aisha", "name": "Masjid ʿAʾishah", "city": "Makkah"}, {"id": "zubaida", "name": "Canal of Zubaida", "city": "Makkah"}, {"id": "quba", "name": "Quba Mosque", "city": "Madinah"}, {"id": "uhud", "name": "Mount Uhud & Martyrs' Square", "city": "Madinah"}, {"id": "qiblatayn", "name": "Masjid al-Qiblatayn", "city": "Madinah"}, {"id": "khandaq", "name": "The Seven Mosques", "city": "Madinah"}, {"id": "baqi", "name": "Al-Baqi Sanctuary Perimeter", "city": "Madinah"}, {"id": "hejaz", "name": "Hejaz Railway Museum", "city": "Madinah"}, {"id": "jumuah", "name": "Masjid al-Jumuʿah", "city": "Madinah"}, {"id": "miqat", "name": "Miqat Mosque", "city": "Madinah"}, {"id": "uthman", "name": "Well of ʿUthman", "city": "Madinah"}];
+const SITES = [{"id": "nour", "name": "Jabal al-Nour", "city": "Makkah"}, {"id": "thawr", "name": "Jabal Thawr", "city": "Makkah"}, {"id": "mualla", "name": "Jannat al-Muʿalla", "city": "Makkah"}, {"id": "mina", "name": "Mina", "city": "Makkah"}, {"id": "muzdalifah", "name": "Muzdalifah", "city": "Makkah"}, {"id": "rahmah", "name": "Arafat & Jabal al-Rahmah", "city": "Makkah"}, {"id": "nimrah", "name": "Masjid Nimrah", "city": "Makkah"}, {"id": "jin", "name": "Masjid al-Jinn", "city": "Makkah"}, {"id": "aisha", "name": "Masjid Aisha", "city": "Makkah"}, {"id": "zubaida", "name": "Canal of Zubaida", "city": "Makkah"}, {"id": "quba", "name": "Quba Mosque", "city": "Madinah"}, {"id": "uhud", "name": "Mount Uhud & Martyrs' Square", "city": "Madinah"}, {"id": "qiblatayn", "name": "Masjid al-Qiblatayn", "city": "Madinah"}, {"id": "khandaq", "name": "The Seven Mosques", "city": "Madinah"}, {"id": "baqi", "name": "Al-Baqi Sanctuary Perimeter", "city": "Madinah"}, {"id": "hejaz", "name": "Hejaz Railway Museum", "city": "Madinah"}, {"id": "jumuah", "name": "Masjid al-Jumuʿah", "city": "Madinah"}, {"id": "miqat", "name": "Miqat Mosque", "city": "Madinah"}, {"id": "uthman", "name": "Well of ʿUthman", "city": "Madinah"}];
 const CARS = [{"id": "sedan", "label": "Toyota Camry", "note": "Up to 3 passengers"}, {"id": "suv", "label": "GMC Yukon", "note": "Up to 6 passengers"}, {"id": "mpv", "label": "Hyundai Staria", "note": "Up to 7 passengers"}, {"id": "van", "label": "Toyota Hiace", "note": "Up to 12 passengers"}];
 const PARTY = [{ id: 'suite', label: 'Couple or Solo', note: 'One or two guests' }, { id: 'villa', label: 'Family', note: 'Travelling together in one vehicle' }, { id: 'vip', label: 'Big Group', note: 'Toyota Hiace vans for the whole group' }];
 const sty = (on) => ({ on: on, bd: on ? '#C9A45C' : 'rgba(201,164,92,0.35)', bg: on ? 'rgba(110,31,46,0.7)' : 'transparent' });
