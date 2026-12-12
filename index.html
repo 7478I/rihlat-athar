@@ -15,8 +15,8 @@
 <meta property="og:image" content="https://7478i.github.io/rihlat-athar/images/mosque-night.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/emblem.png">
-<link rel="stylesheet" href="fonts/fonts.css?v=26465688">
-<link rel="stylesheet" href="site.css?v=26465688">
+<link rel="stylesheet" href="fonts/fonts.css?v=48e68ec1">
+<link rel="stylesheet" href="site.css?v=48e68ec1">
 </head>
 <body class="p-main">
 <div id="root"></div>
@@ -24,7 +24,7 @@
 <section id="top" style="position: relative; box-sizing: border-box; width: 100%; height: 100vh; min-height: 600px; background-color: #0A1628; color: #F4EFE4; font-family: Figtree, sans-serif; display: flex; flex-direction: column; overflow: hidden">
 <div class="m-skywrap" aria-hidden="true"><img class="m-sky" src="images/mosque-sky.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%"></div>
 <img class="m-band" src="images/mosque-night.jpg" alt="" aria-hidden="true" style="display:none">
-<div class="m-stars" aria-hidden="true"><i></i><i></i></div>
+<canvas class="m-stars" aria-hidden="true"></canvas>
 <img class="m-fore" src="images/mosque-fore.webp" alt="A sandstone mosque lit at night beneath a starry sky and crescent moon, a lone pilgrim walking toward its entrance" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%">
 <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(7,17,32,0.4) 0%, rgba(7,17,32,0) 28%, rgba(7,17,32,0) 62%, rgba(7,17,32,0.72) 100%)"></div>
 <header style="position: relative; padding: 34px 6vw 0; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px 40px">
@@ -43,7 +43,7 @@
 </div>
 </section>
 </script>
-<script src="rt.js?v=26465688"></script>
+<script src="rt.js?v=48e68ec1"></script>
 <script>
 class Component extends DCLogic {
 componentDidMount() { this.tick = setInterval(() => this.forceUpdate(), 20000); }
@@ -61,6 +61,19 @@ return { time: time, hijri: hijri };
 var rv=Component.prototype.renderVals;Component.prototype.renderVals=function(){var v=rv.call(this)||{};v.wx=window.__wx||'';return v};
 function get(){fetch('https://api.open-meteo.com/v1/forecast?latitude=21.4225&longitude=39.8262&current=temperature_2m,weather_code&timezone=Asia%2FRiyadh').then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.current||typeof d.current.temperature_2m!='number')return;var c=d.current;window.__wx=Math.round(c.temperature_2m)+'\u00b0 '+(L[c.weather_code]||'');if(window.RT)RT.render()}).catch(function(){})}
 get();setInterval(get,15*60*1000);})();
+
+/* landing: the photograph stays still; a scatter of small stars drifts slowly, each in its own direction, and twinkles */
+(function go(){var c=document.querySelector('canvas.m-stars');if(!c){setTimeout(go,200);return}if(!c.getContext)return;var x=c.getContext('2d'),W=0,H=0,D=1,S=[],still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function size(){var r=c.getBoundingClientRect();D=Math.min(window.devicePixelRatio||1,2);W=Math.max(1,r.width);H=Math.max(1,r.height);c.width=Math.round(W*D);c.height=Math.round(H*D);
+ var n=Math.round(Math.min(150,Math.max(55,W*H/5200)));S=[];for(var i=0;i<n;i++){var a=Math.random()*6.283,v=4+Math.random()*9,big=Math.random()<.14;S.push({x:Math.random()*W,y:Math.random()*H,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:big?1.5+Math.random()*.7:.7+Math.random()*.6,p:Math.random()*6.283,s:.5+Math.random()*1.3,t:Math.random()*20,b:big})}}
+var last=0;function frame(now){var dt=Math.min(.05,(now-last)/1000||0);last=now;x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);
+ for(var i=0;i<S.length;i++){var s=S[i];s.t-=dt;if(s.t<0){var a=Math.random()*6.283,v=4+Math.random()*9;s.ax=Math.cos(a)*v;s.ay=Math.sin(a)*v;s.t=6+Math.random()*14}
+  if(s.ax!==undefined){s.vx+=(s.ax-s.vx)*dt*.35;s.vy+=(s.ay-s.vy)*dt*.35}
+  s.x+=s.vx*dt;s.y+=s.vy*dt;if(s.x<-4)s.x=W+4;else if(s.x>W+4)s.x=-4;if(s.y<-4)s.y=H+4;else if(s.y>H+4)s.y=-4;
+  var o=.55+.45*Math.sin(s.p+now/1000*s.s);x.globalAlpha=o;x.fillStyle='#FFF8E6';x.beginPath();x.arc(s.x,s.y,s.r,0,6.283);x.fill();
+  if(s.b){x.globalAlpha=o*.12;x.beginPath();x.arc(s.x,s.y,s.r*2.4,0,6.283);x.fill()}}
+ if(!still)requestAnimationFrame(frame)}
+size();var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(size,150)});requestAnimationFrame(frame)})();
 /* fetch the route map pictures ahead of time so the route page opens with them ready */
 window.addEventListener('load',function(){setTimeout(function(){new Image().src="https://tiles.maps.eox.at/wms?service=WMS&version=1.1.1&request=GetMap&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&width=1280&height=1024&bbox=39.63155,21.22745,40.11155,21.58495";new Image().src="https://tiles.maps.eox.at/wms?service=WMS&version=1.1.1&request=GetMap&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&width=1280&height=1024&bbox=39.46944,24.37390,39.70056,24.54210";},1200)});
 RT.mount(Component);
