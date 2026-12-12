@@ -199,3 +199,16 @@ html{scroll-behavior:smooth}
 @media (max-width:700px){
   .p-site section.sd-more>.sd-pn{margin-top:34px!important;padding:24px 0 calc(6px + env(safe-area-inset-bottom,0px))!important}
 }
+
+/* site photographs adjust to the screen.
+   Upright screens: the whole picture sits as a band across the width, between the title and the verse,
+   with soft edges, instead of being enlarged to fill the full height. */
+@media (max-aspect-ratio:9/10){
+  .p-site img.sd-photo{top:27%!important;bottom:auto!important;height:min(50%,calc(100vw / var(--ar) * 1.12))!important;object-position:50% 50%!important;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 78%,transparent 100%)}
+}
+/* wide screens: a small photograph is not enlarged beyond 1.5 times its size; it sits centred with soft sides */
+@media (min-aspect-ratio:9/10){
+  .p-site img.sd-small{left:50%!important;right:auto!important;transform:translateX(-50%);width:min(100%,calc(var(--nw) * 1.5px))!important;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%)}
+}
