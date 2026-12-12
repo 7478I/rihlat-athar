@@ -201,11 +201,15 @@ html{scroll-behavior:smooth}
 }
 
 /* site photographs adjust to the screen.
-   Upright screens: the whole picture sits as a band across the width, between the title and the verse,
-   with soft edges, instead of being enlarged to fill the full height. */
+   Upright screens: the whole picture is shown at full width between the title and the verse panel,
+   and the panel sits below it, so nothing covers the picture. The first screen may run a little longer. */
+.p-site section:first-of-type{isolation:isolate}
+.p-site img.sd-photo{z-index:-1}
 @media (max-aspect-ratio:9/10){
-  .p-site img.sd-photo{top:27%!important;bottom:auto!important;height:min(50%,calc(100vw / var(--ar) * 1.12))!important;object-position:50% 50%!important;
-    -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 78%,transparent 100%)}
+  .p-site section:first-of-type{height:auto!important;min-height:100vh!important;min-height:100svh!important;overflow:visible!important}
+  .p-site .sd-spacer{flex:0 0 auto!important;margin:6px 0 14px}
+  .p-site img.sd-photo{position:relative!important;inset:auto!important;display:block;width:100%!important;height:auto!important;aspect-ratio:var(--ar);max-height:62vh;object-position:50% 50%!important;z-index:0;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 93%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 93%,transparent 100%)}
 }
 /* wide screens: a small photograph is not enlarged beyond 1.5 times its size; it sits centred with soft sides */
 @media (min-aspect-ratio:9/10){
