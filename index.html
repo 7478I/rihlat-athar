@@ -15,11 +15,22 @@
 <meta property="og:image" content="https://7478i.github.io/rihlat-athar/images/mosque-night.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/emblem.png">
-<link rel="stylesheet" href="fonts/fonts.css?v=48e68ec1">
-<link rel="stylesheet" href="site.css?v=48e68ec1">
+<link rel="stylesheet" href="fonts/fonts.css?v=01445884">
+<link rel="stylesheet" href="site.css?v=01445884">
 </head>
 <body class="p-main">
 <div id="root"></div>
+<nav class="m-side" id="side" aria-label="Explore">
+<div class="m-side-in">
+<button type="button" class="m-side-tog" aria-expanded="true" aria-controls="side-list"><span class="m-side-ic" aria-hidden="true"><i></i><i></i><i></i></span><span class="m-side-lb">Explore</span><svg class="m-side-ch" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="m-side-body" id="side-list"><div class="m-side-wrap"><ul>
+<li><a class="opt" href="about.html"><span class="m-dot" aria-hidden="true"></span>About Us</a></li>
+<li><a class="opt" href="route.html"><span class="m-dot" aria-hidden="true"></span>The Route</a></li>
+<li><a class="opt" href="services.html"><span class="m-dot" aria-hidden="true"></span>Our Services</a></li>
+<li><a class="opt" href="fleet.html"><span class="m-dot" aria-hidden="true"></span>The Private Fleet</a></li>
+</ul><a class="m-side-cta" href="inquire.html">Begin Your Journey</a></div></div>
+</div>
+</nav>
 <script type="text/x-template" id="tpl">
 <section id="top" style="position: relative; box-sizing: border-box; width: 100%; height: 100vh; min-height: 600px; background-color: #0A1628; color: #F4EFE4; font-family: Figtree, sans-serif; display: flex; flex-direction: column; overflow: hidden">
 <div class="m-skywrap" aria-hidden="true"><img class="m-sky" src="images/mosque-sky.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%"></div>
@@ -31,19 +42,16 @@
 <a href="index.html" aria-label="Rihlat Athar home"><img src="images/logo-en.png" alt="Rihlat Athar" style="display: block; height: clamp(104px, 21vh, 200px); width: auto"></a>
 <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px">
 <div aria-label="Makkah now" style="display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 4px 12px; font-family: Figtree, sans-serif; font-weight: 400; font-size: 12px; letter-spacing: 0.1em; color: rgba(244,239,228,0.8)"><span style="font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: #C9A45C">Makkah</span><span>{{ time }}</span><sc-if value="{{ wx }}"><span aria-hidden="true" style="color: rgba(201,164,92,0.7)">·</span><span>{{ wx }}</span></sc-if><span aria-hidden="true" style="color: rgba(201,164,92,0.7)">·</span><span>{{ hijri }}</span></div>
-<nav aria-label="Primary" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 44px; padding-top: 0"><a class="opt" href="experience.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #F4EFE4; padding: 12px 0">The Experience</a><a class="opt" href="sites.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #F4EFE4; padding: 12px 0">Sacred Sites</a><a class="opt" href="inquire.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #F4EFE4; padding: 12px 0">Inquire</a></nav>
+<nav aria-label="Primary" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 44px; padding-top: 0"><a class="opt" href="index.html" aria-current="page" style="font-family: Figtree, sans-serif; font-size: 17px; color: #E6CE96; padding: 12px 0; border-bottom: 1px solid #C9A45C">Home</a><a class="opt" href="experience.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #F4EFE4; padding: 12px 0">The Experience</a><a class="opt" href="sites.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #F4EFE4; padding: 12px 0">Sacred Sites</a><a class="opt" href="about.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #F4EFE4; padding: 12px 0">About Us</a><a class="opt" href="inquire.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #F4EFE4; padding: 12px 0">Inquire</a></nav>
 </div>
 </header>
 <div style="position: relative; flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 22px; text-align: center; padding: clamp(10px, 2vw, 40px) 6vw 40px">
 <h1 style="margin: 0; font-family: Newsreader, serif; font-size: clamp(40px, min(6.6vw, 12vh), 100px); line-height: 1.06; text-wrap: balance; color: #e6ce96; max-width: 980px; text-shadow: 0 2px 34px rgba(7,17,32,0.6); font-weight: 300">A Journey of Serenity <em>&amp;</em> Devotion</h1>
 </div>
-<div style="position: relative; padding: 0 6vw 60px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 40px 60px">
-<nav aria-label="Explore" style="flex: 0 0 auto; min-width: 300px; white-space: nowrap; display: flex; flex-direction: column; gap: 14px"><a class="opt" href="route.html" style="display: block; color: #F4EFE4; padding: 12px 26px; border: 1px solid rgba(201,164,92,0.6); border-radius: 14px; background: rgba(94,24,38,0.55); text-align: center; font-family: Newsreader, serif; font-weight: 300; font-size: clamp(26px, 2.3vw, 34px); line-height: 1.15">The Route</a><a class="opt" href="services.html" style="display: block; color: #F4EFE4; padding: 12px 26px; border: 1px solid rgba(201,164,92,0.6); border-radius: 14px; background: rgba(94,24,38,0.55); text-align: center; font-family: Newsreader, serif; font-weight: 300; font-size: clamp(26px, 2.3vw, 34px); line-height: 1.15">Our Services</a></nav>
-<nav aria-label="Travel" style="flex: 0 0 auto; min-width: 300px; white-space: nowrap; display: flex; flex-direction: column; gap: 14px; align-items: stretch"><a class="opt" href="fleet.html" style="display: block; color: #F4EFE4; padding: 12px 26px; border: 1px solid rgba(201,164,92,0.6); border-radius: 14px; background: rgba(94,24,38,0.55); text-align: center; font-family: Newsreader, serif; font-weight: 300; font-size: clamp(26px, 2.3vw, 34px); line-height: 1.15">The Private Fleet</a><a class="opt" href="inquire.html" style="display: block; color: #F4EFE4; padding: 12px 26px; border: 1px solid rgba(201,164,92,0.6); border-radius: 14px; background: rgba(94,24,38,0.55); text-align: center; font-family: Newsreader, serif; font-weight: 300; font-size: clamp(26px, 2.3vw, 34px); line-height: 1.15">Begin Your Journey</a></nav>
-</div>
+<p class="m-cap"><span class="m-cap-en">Masjid Sayyid al-Shuhada · At the foot of Mount Uhud, Madinah, Saudi Arabia</span><span class="m-cap-ar" lang="ar" dir="rtl">مسجد سيد الشهداء</span></p>
 </section>
 </script>
-<script src="rt.js?v=48e68ec1"></script>
+<script src="rt.js?v=01445884"></script>
 <script>
 class Component extends DCLogic {
 componentDidMount() { this.tick = setInterval(() => this.forceUpdate(), 20000); }
@@ -76,6 +84,12 @@ var last=0;function frame(now){var dt=Math.min(.05,(now-last)/1000||0);last=now;
 size();var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(size,150)});requestAnimationFrame(frame)})();
 /* fetch the route map pictures ahead of time so the route page opens with them ready */
 window.addEventListener('load',function(){setTimeout(function(){new Image().src="https://tiles.maps.eox.at/wms?service=WMS&version=1.1.1&request=GetMap&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&width=1280&height=1024&bbox=39.63155,21.22745,40.11155,21.58495";new Image().src="https://tiles.maps.eox.at/wms?service=WMS&version=1.1.1&request=GetMap&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&width=1280&height=1024&bbox=39.46944,24.37390,39.70056,24.54210";},1200)});
+/* left navigation: expand and collapse; remembered while the tab is open, closed by default on phones */
+(function(){var n=document.getElementById('side'),b=n.querySelector('.m-side-tog'),k='ra-side',o=null;try{o=sessionStorage.getItem(k)}catch(e){}
+var open=o?o==='1':!matchMedia('(max-width:700px)').matches;function set(v,anim){open=v;n.classList.toggle('closed',!v);b.setAttribute('aria-expanded',v?'true':'false');b.setAttribute('aria-label',v?'Collapse navigation':'Expand navigation')}
+n.classList.add('no-anim');set(open);requestAnimationFrame(function(){requestAnimationFrame(function(){n.classList.remove('no-anim')})});
+b.onclick=function(){set(!open);try{sessionStorage.setItem(k,open?'1':'0')}catch(e){}};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&open&&matchMedia('(max-width:700px)').matches){set(false);b.focus()}})})();
 RT.mount(Component);
 </script>
 </body>
