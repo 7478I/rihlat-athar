@@ -72,7 +72,7 @@
 
 /* pick-up */
 .pk-time{top:6%;left:5%}
-.pk-card{left:5%;bottom:6%;max-width:62%}
+.pk-card{right:5%;top:15%;max-width:62%}
 .icons{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .icons span{font-size:11px;color:var(--mute);padding:4px 10px;border:1px solid rgba(201,164,92,.3);border-radius:999px}
 
@@ -126,7 +126,7 @@
  .card{padding:12px 14px}.card b{font-size:18px}
  .vc{width:80%}.vc p{font-size:13px}.wave{height:24px;margin:6px 0}.langs{display:none}
  .vid{width:74%;top:6%}.vid-cap b{font-size:16px}
- .pk-card{max-width:80%;bottom:auto;top:17%;right:4%;left:auto}
+ .pk-card{max-width:80%;top:17%;right:4%}
 }
 @media (prefers-reduced-motion:reduce){
  .ex-ch,.chip,.card,.vid,.row,.tab-btn span{transition:none!important}
@@ -309,12 +309,12 @@
      <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A2231"/><stop offset="1" stop-color="#070B12"/></linearGradient>
      <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE3A8" stop-opacity=".55"/><stop offset="1" stop-color="#FBE3A8" stop-opacity="0"/></linearGradient>
      <radialGradient id="pool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F6D18A" stop-opacity=".55"/><stop offset="1" stop-color="#F6D18A" stop-opacity="0"/></radialGradient>
+     <radialGradient id="brk" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FF5A4A" stop-opacity=".9"/><stop offset="1" stop-color="#FF2A2A" stop-opacity="0"/></radialGradient>
      <radialGradient id="hl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset=".25" stop-color="#FFF6DC" stop-opacity=".9"/><stop offset="1" stop-color="#FBE9B7" stop-opacity="0"/></radialGradient>
      <linearGradient id="beam" x1="1" y1="0" x2="0" y2=".35"><stop offset="0" stop-color="#FFF4D6" stop-opacity=".5"/><stop offset="1" stop-color="#FFF4D6" stop-opacity="0"/></linearGradient>
      <linearGradient id="rfl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".32"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
      <mask id="rflm" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#rfl)"/></mask>
      <filter id="soft" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="10"/></filter>
-     <filter id="carTone"><feColorMatrix type="matrix" values=".78 0 0 0 0  0 .8 0 0 .005  0 0 .88 0 .02  0 0 0 1 0"/></filter>
      <g id="world">
       <rect width="1000" height="760" fill="url(#skyN)"/>
       <rect class="w-dawn" width="1000" height="560" fill="url(#skyD)"/>
@@ -342,15 +342,55 @@
       <rect x="34" y="488" width="16" height="160" fill="#1A2232"/><rect x="34" y="488" width="4" height="160" fill="rgba(240,212,143,.35)"/>
       <rect x="770" y="488" width="16" height="140" fill="#1A2232"/><rect x="770" y="488" width="4" height="140" fill="rgba(240,212,143,.35)"/>
      </g>
+     <linearGradient id="suvBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A4A66"/><stop offset=".18" stop-color="#1B2638"/><stop offset=".5" stop-color="#0E1522"/><stop offset="1" stop-color="#05080E"/></linearGradient>
+     <linearGradient id="suvWarm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3CF86" stop-opacity=".28"/><stop offset=".5" stop-color="#F3CF86" stop-opacity="0"/></linearGradient>
+     <linearGradient id="suvSheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff" stop-opacity=".16"/><stop offset=".55" stop-color="#fff" stop-opacity=".04"/><stop offset=".8" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+     <linearGradient id="suvGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A3B57"/><stop offset=".55" stop-color="#0D1422"/><stop offset="1" stop-color="#070B12"/></linearGradient>
+     <linearGradient id="suvGlassRef" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6D896" stop-opacity="0"/><stop offset=".45" stop-color="#F6D896" stop-opacity=".22"/><stop offset=".6" stop-color="#F6D896" stop-opacity="0"/></linearGradient>
+     <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#B9C1CC"/><stop offset=".55" stop-color="#6B7482"/><stop offset="1" stop-color="#D5DAE1"/></linearGradient>
+     <radialGradient id="rim" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#F2F4F7"/><stop offset=".6" stop-color="#A9B1BD"/><stop offset="1" stop-color="#59616D"/></radialGradient>
+     <radialGradient id="tyre" cx=".5" cy=".5" r=".5"><stop offset=".72" stop-color="#14181F"/><stop offset=".9" stop-color="#262B34"/><stop offset="1" stop-color="#07090C"/></radialGradient>
+     <g id="wheel">
+      <circle r="62" fill="url(#tyre)"/>
+      <circle r="46" fill="#0A0D12"/>
+      <g class="spokes"><circle r="44" fill="none" stroke="url(#rim)" stroke-width="5"/>
+       <g fill="url(#rim)"><path id="spk" d="M-3 -10 L-7 -41 Q0 -44 7 -41 L3 -10Z"/><use href="#spk" transform="rotate(36)"/><use href="#spk" transform="rotate(72)"/><use href="#spk" transform="rotate(108)"/><use href="#spk" transform="rotate(144)"/><use href="#spk" transform="rotate(180)"/><use href="#spk" transform="rotate(216)"/><use href="#spk" transform="rotate(252)"/><use href="#spk" transform="rotate(288)"/><use href="#spk" transform="rotate(324)"/></g>
+       <circle r="13" fill="url(#rim)" stroke="#59616D" stroke-width="1.5"/><circle r="5" fill="#2A2F38"/></g>
+     </g>
+     <g id="suv">
+      <circle cx="190" cy="266" r="82" fill="#03050A"/><circle cx="790" cy="266" r="82" fill="#03050A"/>
+      <path class="suv-shell" d="M20 250 L18 212 Q18 194 30 188 L40 152 Q44 137 62 135 L300 122 L372 40 Q378 32 394 31 L928 34 Q952 35 958 50 L978 120 Q984 130 984 150 L986 240 Q986 258 970 260 L872 262 A82 82 0 0 0 708 262 L272 262 A82 82 0 0 0 108 262 L40 262 Q20 262 20 250Z" fill="url(#suvBody)"/>
+      <path d="M20 250 L18 212 Q18 194 30 188 L40 152 Q44 137 62 135 L300 122 L372 40 Q378 32 394 31 L928 34 Q952 35 958 50 L978 120 Q984 130 984 150 L986 240 Q986 258 970 260 L872 262 A82 82 0 0 0 708 262 L272 262 A82 82 0 0 0 108 262 L40 262 Q20 262 20 250Z" fill="url(#suvWarm)"/>
+      <path d="M44 150 L300 132 L980 136 L982 186 L40 188Z" fill="url(#suvSheen)"/>
+      <path d="M404 52 L928 52 Q940 52 944 62 L958 128 L336 128Z" fill="url(#suvGlass)"/>
+      <path d="M404 52 L928 52 Q940 52 944 62 L958 128 L336 128Z" fill="url(#suvGlassRef)"/>
+      <g fill="#05080E"><path d="M556 50 H580 V130 H556Z"/><path d="M738 50 H760 V130 H738Z"/><path d="M336 128 L404 52 L414 52 L352 128Z"/></g>
+      <path d="M404 52 L928 52 Q940 52 944 62 L958 128 L336 128Z" fill="none" stroke="url(#chrome)" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M420 27 H900" stroke="url(#chrome)" stroke-width="4" stroke-linecap="round"/><path d="M440 27 V33 M880 27 V34" stroke="#8A929E" stroke-width="3"/>
+      <path d="M40 178 Q500 168 982 174" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="2"/>
+      <g fill="none" stroke="#03050A" stroke-width="2.2"><path d="M332 132 Q326 196 330 252"/><path d="M566 132 V252"/><path d="M750 132 Q754 196 748 244"/><path d="M300 124 Q296 160 286 182"/></g>
+      <g fill="url(#chrome)"><rect x="506" y="146" width="34" height="7" rx="3.5"/><rect x="694" y="146" width="34" height="7" rx="3.5"/></g>
+      <path d="M352 118 Q350 98 372 96 L392 98 L388 122 Z" fill="#0B111C" stroke="url(#chrome)" stroke-width="1.5"/>
+      <path d="M272 248 H708 V258 H272Z" fill="#0A0E16"/><path d="M276 249 H704" stroke="url(#chrome)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M22 160 Q24 152 30 150 L30 236 Q22 232 22 222Z" fill="url(#chrome)"/>
+      <path class="suv-head" d="M34 156 L96 150 Q102 150 100 158 L98 172 L36 178 Q32 170 34 156Z" fill="#FFF8E6"/>
+      <path d="M40 182 L96 178" stroke="#FBE9B7" stroke-width="3" stroke-linecap="round"/>
+      <path d="M18 214 L40 216 L42 236 L20 238Z" fill="#0A0E16" stroke="rgba(185,193,204,.5)"/>
+      <path class="suv-tail" d="M972 72 L980 120 Q984 130 984 150 L976 150 L966 76Z" fill="#7A0F18"/>
+      <path class="suv-brake" d="M972 72 L980 120 Q984 130 984 150 L976 150 L966 76Z" fill="#FF3B3B" opacity="0"/>
+      <g class="suv-wf" transform="translate(190 268)"><use href="#wheel"/></g>
+      <g class="suv-wr" transform="translate(790 268)"><use href="#wheel"/></g>
+     </g>
      <g id="palm" fill="#060A12"><path d="M0 0 C8 -80 2 -160 14 -240 L22 -240 C12 -160 18 -80 12 0 Z"/><path d="M18 -240 C-40 -260 -90 -240 -120 -200 C-70 -236 -30 -240 18 -236Z M18 -240 C70 -270 120 -250 150 -205 C100 -240 60 -246 18 -236Z M18 -240 C0 -300 -50 -320 -90 -310 C-40 -296 -10 -280 18 -238Z M18 -240 C50 -300 100 -310 130 -295 C90 -290 50 -276 18 -238Z M18 -240 C-20 -230 -60 -190 -70 -150 C-40 -196 -10 -222 18 -236Z M18 -240 C60 -230 90 -190 96 -150 C70 -196 40 -222 18 -236Z"/></g>
     </defs>
     <use href="#world"/>
     <g class="pk-car">
-     <ellipse cx="520" cy="492" rx="480" ry="40" fill="#000" opacity=".75" filter="url(#soft)"/>
-     <g mask="url(#rflm)"><image href="images/car-yukon.webp" width="1000" height="498" transform="translate(0 990) scale(1 -1)" filter="url(#carTone)" opacity=".55"/></g>
-     <image href="images/car-yukon.webp" width="1000" height="498" filter="url(#carTone)"/>
-     <g class="pk-beams"><path d="M372 230 L-900 520 L-900 760 Z" fill="url(#beam)"/><path d="M78 214 L-1100 430 L-1100 640 Z" fill="url(#beam)" opacity=".7"/></g>
-     <g class="pk-lights"><circle cx="385" cy="224" r="70" fill="url(#hl)"/><circle cx="76" cy="214" r="44" fill="url(#hl)"/></g>
+     <ellipse cx="500" cy="334" rx="520" ry="22" fill="#000" opacity=".7" filter="url(#soft)"/>
+     <g mask="url(#rflm)" opacity=".45"><use href="#suv" transform="translate(0 664) scale(1 -1)"/></g>
+     <g class="pk-beams"><path d="M38 166 L-900 120 L-900 420 Z" fill="url(#beam)"/></g>
+     <g class="pk-body"><use href="#suv"/></g>
+     <g class="pk-lights"><circle cx="66" cy="164" r="60" fill="url(#hl)"/></g>
+     <g class="pk-brake" opacity="0"><circle cx="980" cy="112" r="46" fill="url(#brk)"/></g>
     </g>
     <use href="#palm" transform="translate(955 760) scale(1.15)"/>
     <use href="#palm" transform="translate(-30 760) scale(1.25) scale(-1 1)"/>
@@ -400,7 +440,7 @@
      <path id="spark" d="M0 -10 C1 -2 2 -1 10 0 C2 1 1 2 0 10 C-1 2 -2 1 -10 0 C-2 -1 -1 -2 0 -10Z"/>
     </defs>
     <use href="#world"/>
-    <image href="images/car-yukon.webp" width="1000" height="498" transform="translate(360 473) scale(.48)" filter="url(#carTone)"/>
+    <use href="#suv" transform="translate(250 485) scale(.5)"/>
     <rect width="1000" height="760" fill="rgba(8,14,26,.5)"/>
     <g class="gf">
      <circle class="gf-glow" cx="520" cy="470" r="300" fill="url(#gl)"/>
@@ -553,12 +593,15 @@ function book(t){
 var wg=$('.w-win'),seed=5,rr=function(){seed=(seed*16807)%2147483647;return seed/2147483647};
 var WC=['#F5CF85','#F2E2B8','#E9B66A','#FBE9C8'];for(var r=0;r<13;r++){el('rect',{x:40,y:64+r*28+22,width:560,height:3,fill:'rgba(255,255,255,.05)'},wg);for(var c=0;c<16;c++){var lit=rr()<.46,x0=50+c*34.5,y0=66+r*28;el('rect',{x:x0,y:y0,width:24,height:18,fill:lit?WC[Math.floor(rr()*4)]:'#0B111D',opacity:lit?(.28+rr()*.6).toFixed(2):1},wg);if(lit&&rr()<.4)el('rect',{x:x0+(rr()<.5?0:12),y:y0,width:12,height:18,fill:'#0B111D',opacity:.55},wg)}}for(c=1;c<16;c++)el('rect',{x:46+c*34.5,y:60,width:1.5,height:376,fill:'rgba(255,255,255,.06)'},wg);
 for(r=0;r<11;r++)for(c=0;c<3;c++){var lit2=rr()<.5;el('path',{d:'M'+(612+c*30)+' '+(98+r*33+c*14)+'l18 8v20l-18 -8z',fill:lit2?'#E8BF73':'#0A0F1A',opacity:lit2?.5:1},wg)}
-var car=$('.pk-car'),beams=$('.pk-beams'),lights=$('.pk-lights'),dawn=$$('.w-dawn'),stars=$$('.w-stars'),pkT=$('.pk-time'),pkC=$('.pk-card'),dl=$('.sc-pick .w-dl'),dr=$('.sc-pick .w-dr');
+var car=$('.pk-car'),body=$('.pk-body'),wf=$('#suv .suv-wf'),wr=$('#suv .suv-wr'),brakeG=$('.pk-brake'),brakeP=$('#suv .suv-brake'),beams=$('.pk-beams'),lights=$('.pk-lights'),dawn=$$('.w-dawn'),stars=$$('.w-stars'),pkT=$('.pk-time'),pkC=$('.pk-card'),dl=$('.sc-pick .w-dl'),dr=$('.sc-pick .w-dr');
 function pick(t){
- var m=eOut(cl(t/.58)),w=110+(480-110)*m,x=905+(360-905)*m,yb=598+(712-598)*m,bob=(m<1?Math.sin(t*60)*1.2*(1-m):0);
- car.setAttribute('transform','translate('+x+' '+(yb-w*.498+bob)+') scale('+(w/1000)+')');
- var stop=ss(.5,.62,t);beams.setAttribute('opacity',1-.65*stop);lights.setAttribute('opacity',1-.35*stop);
- dawn.forEach(function(d){d.setAttribute('opacity',ss(0,.95,t))});stars.forEach(function(s){s.setAttribute('opacity',1-.8*ss(.15,.9,t))});
+ var m=eOut(cl(t/.58)),x=1080+(250-1080)*m,s=.5,dist=(1080-x)/s;
+ var dip=Math.sin(cl((t-.5)/.12)*Math.PI)*.9;
+ car.setAttribute('transform','translate('+x+' '+(650-330*s)+') scale('+s+')');
+ body.setAttribute('transform','rotate('+(-dip)+' 190 268)');
+ var ang=(-dist/62*180/Math.PI)%360;wf.setAttribute('transform','translate(190 268) rotate('+ang+')');wr.setAttribute('transform','translate(790 268) rotate('+ang+')');
+ var stop=ss(.5,.62,t),brk=ss(.4,.5,t)*(1-ss(.66,.78,t));beams.setAttribute('opacity',1-.6*stop);lights.setAttribute('opacity',1-.3*stop);brakeG.setAttribute('opacity',brk);brakeP.setAttribute('opacity',brk);
+ dawn.forEach(function(d){d.setAttribute('opacity',ss(0,.95,t))});stars.forEach(function(s2){s2.setAttribute('opacity',1-.8*ss(.15,.9,t))});
  var op=ss(.58,.75,t);dl.setAttribute('transform','translate('+(-40*op)+' 0)');dr.setAttribute('transform','translate('+(40*op)+' 0)');
  pkT.classList.toggle('on',t>.5);pkC.classList.toggle('on',t>.64);
 }
