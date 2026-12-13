@@ -17,78 +17,305 @@
 <link rel="icon" href="images/emblem.png">
 <link rel="stylesheet" href="fonts/fonts.css?v=01445884">
 <link rel="stylesheet" href="site.css?v=01445884">
+<style>
+/* ---------- The Experience: scroll-told journey ---------- */
+.p-exp{--gold:#C9A45C;--gold2:#E6CE96;--glow:#FBE9B7;--ink:#0A1628;--cream:#F4EFE4;--mute:#A9B4C4;--wine:#5E1826;--rail:clamp(176px,15vw,236px);--text:min(34vw,500px)}
+.p-exp #root{background:#0A1628;color:var(--cream);font-family:Figtree,sans-serif;overflow-x:clip}
+.ex-hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
+.ex-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.ex-hero-veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,17,32,.5) 0%,rgba(7,17,32,.25) 40%,rgba(7,17,32,.7) 78%,#0A1628 100%);pointer-events:none}
+.ex-hero header{position:relative;z-index:3}
+.ex-hero-in{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:20px 6vw 70px}
+.ex-eyebrow{margin:0;font-size:12px;font-weight:500;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+.ex-hero h1{margin:0;font-family:Newsreader,serif;font-weight:300;font-size:clamp(42px,6vw,92px);line-height:1.06;color:var(--gold2);max-width:1000px;text-wrap:balance;text-shadow:0 2px 34px rgba(7,17,32,.6)}
+.ex-hero h1 em{color:var(--cream)}
+.ex-lede{margin:0;font-weight:300;font-size:18px;line-height:1.7;max-width:600px;text-shadow:0 1px 18px rgba(7,17,32,.7)}
+.ex-cue{margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--gold2);text-decoration:none;font-size:11px;letter-spacing:.3em;text-transform:uppercase}
+.ex-cue i{position:relative;display:block;width:1px;height:64px;background:linear-gradient(180deg,var(--gold),rgba(201,164,92,0))}
+.ex-cue i::after{content:"";position:absolute;left:-4px;top:0;width:8px;height:8px;border:1px solid var(--gold);background:#0A1628;transform:rotate(45deg);animation:cue 2.4s ease-in-out infinite}
+@keyframes cue{0%{top:0;opacity:0}20%{opacity:1}100%{top:56px;opacity:0}}
+
+.ex-story{position:relative}
+.ex-sticky{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:var(--rail) var(--text) minmax(0,1fr);align-items:center;padding-right:4vw;box-sizing:border-box}
+.ex-steps{position:relative;margin-top:-100vh;margin-top:-100svh;margin-left:var(--rail);width:var(--text);padding:0 3vw 18vh 0;box-sizing:border-box}
+.ex-ch{min-height:115vh;display:flex;flex-direction:column;justify-content:center;opacity:.16;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.ex-ch.on{opacity:1;transform:none}
+.ex-n{font-size:11px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+.ex-ch h2{margin:14px 0 16px;font-family:Newsreader,serif;font-weight:300;font-size:clamp(32px,3.3vw,50px);line-height:1.1;color:var(--cream);text-wrap:balance}
+.ex-ch p{margin:0;font-weight:300;font-size:17px;line-height:1.75;color:#D9DCE2}
+.ex-ch ul{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ex-ch li{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mute)}
+.ex-ch li::before{content:"";flex:0 0 auto;width:6px;height:6px;border:1px solid var(--gold);transform:rotate(45deg)}
+
+.ex-rail{position:relative;list-style:none;margin:0;padding:0 0 0 3.2vw;display:flex;flex-direction:column;gap:30px}
+.ex-rail li{position:relative;z-index:1;display:flex;align-items:center;gap:12px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(244,239,228,.38);transition:color .5s}
+.ex-rail b{flex:0 0 auto;width:42px;height:42px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(201,164,92,.35);border-radius:50%;background:#0A1628;font-family:Newsreader,serif;font-weight:300;font-size:19px;letter-spacing:0;color:rgba(244,239,228,.5);transition:all .5s}
+.ex-rail li.done b{border-color:var(--gold);color:var(--gold)}
+.ex-rail li.on b{border-color:var(--gold);background:var(--gold);color:var(--ink);box-shadow:0 0 22px rgba(240,212,143,.55)}
+.ex-rail li.on{color:var(--gold2)}
+.ex-rail-line{position:absolute;left:calc(3.2vw + 21px);top:21px;bottom:21px;width:1px;background:rgba(201,164,92,.22)}
+.ex-rail-fill{position:absolute;left:0;top:0;width:1px;height:0;background:var(--gold);box-shadow:0 0 8px var(--glow)}
+
+.ex-stage{grid-column:3;height:min(80vh,740px)}
+.ex-stage-in{position:relative;height:100%;border:1px solid rgba(201,164,92,.45);border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#13284A 0%,#0A1628 72%);box-shadow:0 30px 90px rgba(3,8,16,.55)}
+.sc{position:absolute;inset:0;opacity:0;pointer-events:none}
+.sc>svg{position:absolute;inset:0;width:100%;height:100%}
+
+.chip{position:absolute;display:inline-flex;align-items:center;gap:10px;padding:9px 16px;border:1px solid rgba(201,164,92,.55);border-radius:999px;background:rgba(10,22,40,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-size:12px;letter-spacing:.1em;color:var(--cream);opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s;white-space:nowrap}
+.dot{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--glow);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.card{position:absolute;box-sizing:border-box;background:rgba(10,22,40,.8);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(201,164,92,.55);border-radius:16px;padding:16px 20px;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s;box-shadow:0 18px 50px rgba(3,8,16,.5)}
+.card .k{font-size:10px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.card b{display:block;margin-top:5px;font-family:Newsreader,serif;font-weight:300;font-size:24px;line-height:1.2;color:var(--cream)}
+.chip.on,.card.on{opacity:1;transform:none}
+
+/* booking */
+.tab{position:absolute;left:50%;top:50%;width:86%;aspect-ratio:4/3;box-sizing:border-box;transform:translate(-50%,-50%);padding:14px;border-radius:28px;background:#050D19;border:1px solid rgba(201,164,92,.55);box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.04)}
+.tab-scr{height:100%;display:flex;flex-direction:column;overflow:hidden;border-radius:14px;background:#0A1628}
+.tab-top{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid rgba(201,164,92,.22);font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.tab-top img{height:26px;width:auto}
+.tab-top em{margin-left:auto;font-style:normal;padding:4px 10px;border-radius:999px;background:var(--gold);color:var(--ink);letter-spacing:.2em}
+.tab-body{flex:1;min-height:0;display:grid;grid-template-columns:1.15fr 1fr}
+.tab-map{width:100%;height:100%}
+.tab-sum{display:flex;flex-direction:column;padding:10px 16px 14px;border-left:1px solid rgba(201,164,92,.18)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px solid rgba(201,164,92,.16);opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.row.on{opacity:1;transform:none}
+.row span{font-size:8.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.row b{font-weight:400;font-size:12px;color:var(--cream);text-align:right}
+.tab-btn{position:relative;margin-top:auto;height:38px}
+.tab-btn span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;font-size:9.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;transition:opacity .45s}
+.b-req{background:var(--gold);color:var(--ink)}
+.b-ok{opacity:0;background:rgba(110,31,46,.75);border:1px solid var(--gold);color:var(--gold2)}
+.b-ok i{width:8px;height:8px;border:1px solid var(--gold2);transform:rotate(45deg)}
+.tab-btn.done .b-req{opacity:0}.tab-btn.done .b-ok{opacity:1}
+
+/* pick-up */
+.pk-time{top:6%;left:5%}
+.pk-card{right:5%;bottom:6%;max-width:66%}
+.icons{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.icons span{font-size:11px;color:var(--mute);padding:4px 10px;border:1px solid rgba(201,164,92,.3);border-radius:999px}
+
+/* map, voice, film */
+.mp-next{top:5%;left:5%}
+.mp-label{font-family:Figtree,sans-serif;font-size:17px;fill:var(--cream);paint-order:stroke;stroke:#0A1628;stroke-width:5px;stroke-linejoin:round}
+.fence{fill:rgba(201,164,92,.05);stroke:rgba(240,212,143,.55);stroke-width:1.5;stroke-dasharray:5 6;transition:fill .5s}
+.fence.in{fill:rgba(240,212,143,.16);stroke:#F0D48F}
+.vc{left:5%;bottom:5%;width:min(380px,64%)}
+.vc-head{display:flex;align-items:center;gap:10px;color:var(--gold)}
+.vc-head svg{width:20px;height:20px}
+.vc .live{margin-left:auto;font-size:9px;letter-spacing:.2em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid rgba(201,164,92,.5);color:var(--gold2)}
+.wave{display:flex;align-items:center;gap:3px;height:34px;margin:10px 0 8px}
+.wave i{flex:1;height:18%;border-radius:2px;background:var(--gold)}
+.vc.play .wave i{animation:wv .9s ease-in-out infinite alternate}
+.wave i:nth-child(3n){animation-delay:-.3s}.wave i:nth-child(3n+1){animation-delay:-.6s}.wave i:nth-child(4n){animation-duration:.7s}.wave i:nth-child(5n){animation-duration:1.1s}
+@keyframes wv{0%{height:16%}100%{height:100%}}
+.vc p{margin:0;font-family:Newsreader,serif;font-style:italic;font-weight:300;font-size:16px;line-height:1.45;color:var(--gold2)}
+.langs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.langs span{font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid rgba(201,164,92,.3);color:var(--mute);transition:all .4s}
+.langs span.on{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.vid{position:absolute;right:5%;top:8%;width:min(390px,60%);opacity:0;transform:translateY(14px) scale(.97);transition:opacity .5s,transform .5s}
+.vid.on{opacity:1;transform:none}
+.vid-scr{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:14px;border:8px solid #050D19;outline:1px solid rgba(201,164,92,.55);box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.vid-scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1));transition:transform .2s linear}
+.vid-veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,17,32,.35) 0%,rgba(7,17,32,0) 35%,rgba(7,17,32,.8) 100%)}
+.vid-tag{position:absolute;top:10px;left:10px;display:flex;align-items:center;gap:8px;padding:5px 10px;border-radius:999px;background:rgba(10,22,40,.7);font-size:10px;letter-spacing:.14em;color:var(--cream)}
+.vid-cap{position:absolute;left:14px;bottom:16px;display:flex;flex-direction:column;gap:2px}
+.vid-cap b{font-family:Newsreader,serif;font-weight:300;font-size:21px;color:var(--cream)}
+.vid-cap span{font-size:12px;color:var(--gold2)}
+.vid-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(244,239,228,.2)}
+.vid-bar i{display:block;height:100%;width:var(--p,0%);background:var(--gold)}
+
+/* drop-off */
+.dp-chip{top:6%;left:5%}
+
+/* phones and upright screens: the stage sits on top, the story scrolls beneath it */
+@media (max-width:900px),(max-aspect-ratio:4/5){
+ .ex-sticky{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:start;align-items:start;gap:10px;padding:12px 12px 0}
+ .ex-rail{flex-direction:row;justify-content:space-between;gap:0;padding:0 4px}
+ .ex-rail li span{display:none}
+ .ex-rail b{width:34px;height:34px;font-size:16px}
+ .ex-rail-line{left:21px;right:21px;top:50%;bottom:auto;width:auto;height:1px}
+ .ex-rail-fill{height:1px;width:0}
+ .ex-stage{grid-column:1;height:50svh;height:50vh}
+ .ex-steps{margin-left:0;width:auto;padding:0 14px 10vh}
+ .ex-ch{min-height:100svh;min-height:100vh;justify-content:flex-end;padding-bottom:5vh;opacity:0}
+ .ex-in{background:rgba(10,22,40,.9);border:1px solid rgba(201,164,92,.3);border-radius:16px;padding:18px 20px}
+ .ex-ch h2{font-size:28px;margin:10px 0 10px}
+ .ex-ch p{font-size:15px;line-height:1.6}
+ .ex-ch ul{margin-top:14px;gap:6px}
+ .ex-ch li{font-size:13px}
+ .tab{width:94%;padding:9px;border-radius:20px}
+ .tab-top{padding:7px 10px;font-size:7.5px}.tab-top img{height:18px}
+ .tab-sum{padding:4px 10px 8px}.row{padding:5px 0}.row span{font-size:6.5px}.row b{font-size:9.5px}
+ .tab-btn{height:28px}.tab-btn span{font-size:7.5px}
+ .chip{font-size:10.5px;padding:7px 12px}
+ .card{padding:12px 14px}.card b{font-size:18px}
+ .vc{width:80%}.vc p{font-size:13px}.wave{height:24px;margin:6px 0}.langs{display:none}
+ .vid{width:74%;top:6%}.vid-cap b{font-size:16px}
+ .mp-label{font-size:22px}
+ .pk-card{max-width:80%;bottom:auto;top:17%;right:4%}
+}
+@media (prefers-reduced-motion:reduce){
+ .ex-ch,.chip,.card,.vid,.row,.tab-btn span{transition:none!important}
+ .wave i,.dot,.ex-cue i::after{animation:none!important}
+}
+</style>
 </head>
-<body class="p-long">
-<div id="root"></div>
-<script type="text/x-template" id="tpl">
-<div style="width: 100%; background-color: #0A1628; color: #F4EFE4; font-family: Figtree, sans-serif; overflow-x: hidden">
-<section style="position: relative; box-sizing: border-box; width: 100%; height: 100vh; min-height: 620px; overflow: hidden; background-color: #0A1628; display: flex; flex-direction: column">
-<img src="images/mosque-night.jpg" alt="A sandstone mosque lit at night beneath a starry sky" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%">
-<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(10,22,40,0.7) 0%, rgba(10,22,40,0.3) 22%, rgba(10,22,40,0) 42%, rgba(10,22,40,0.25) 68%, rgba(10,22,40,0.75) 100%)"></div>
+<body class="p-exp">
+<div id="root">
+<section class="ex-hero">
+<img src="images/mosque-night.jpg" alt="" aria-hidden="true" class="ex-hero-img">
+<div class="ex-hero-veil" aria-hidden="true"></div>
 <header style="position: relative; z-index: 3; pointer-events: auto; box-sizing: border-box; width: 100%; padding: 34px 6vw 0; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 40px">
 <a href="index.html" aria-label="Rihlat Athar home"><img src="images/logo-en.png" alt="Rihlat Athar" style="display: block; height: clamp(104px, 21vh, 200px); width: auto"></a>
 <nav aria-label="Primary" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 40px; padding-top: 20px"><a class="opt" href="experience.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #E6CE96; padding: 12px 0; border-bottom: 1px solid #C9A45C">The Experience</a><a class="opt" href="sites.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #F4EFE4; padding: 12px 0; border-bottom: 1px solid transparent">Sacred Sites</a><a class="opt" href="route.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #F4EFE4; padding: 12px 0; border-bottom: 1px solid transparent">Route</a><a class="opt" href="services.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #F4EFE4; padding: 12px 0; border-bottom: 1px solid transparent">Services</a><a class="opt" href="fleet.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #F4EFE4; padding: 12px 0; border-bottom: 1px solid transparent">Fleet</a><a class="opt" href="inquire.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #F4EFE4; padding: 12px 0; border-bottom: 1px solid transparent">Inquire</a></nav>
 </header>
-<div class="sd-top" style="position: relative; display: flex; flex-direction: column; align-items: center; gap: clamp(4px, 1vh, 10px); text-align: center; padding: 0 6vw; text-shadow: 0 1px 18px rgba(7,17,32,0.9), 0 0 4px rgba(7,17,32,0.6)">
-<span style="font-family: Figtree, sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.34em; text-transform: uppercase; color: #C9A45C">The Experience</span>
-<h1 style="margin: 0; font-family: Newsreader, serif; font-weight: 300; font-size: clamp(36px, min(4.8vw, 8.4vh), 76px); line-height: 1.04; color: #E6CE96; max-width: 1100px; text-wrap: balance">Stillness, arranged with <em>care</em></h1>
-<span aria-hidden="true" style="display: flex; align-items: center; gap: 12px; margin-top: 4px"><i style="display: block; width: 64px; height: 1px; background: linear-gradient(90deg, rgba(201,164,92,0), #C9A45C)"></i><i style="display: block; width: 7px; height: 7px; transform: rotate(45deg); border: 1px solid #C9A45C"></i><i style="display: block; width: 64px; height: 1px; background: linear-gradient(90deg, #C9A45C, rgba(201,164,92,0))"></i></span>
-</div>
-<div aria-hidden="true" style="flex: 1 1 0; min-height: 0"></div>
-<div class="sd-panel" style="text-shadow: 0 1px 10px rgba(7,17,32,0.95), 0 0 3px rgba(7,17,32,0.8); position: relative; z-index: 2; box-sizing: border-box; width: calc(100% - 10vw); max-width: 1180px; margin: 0 auto clamp(26px, 5vh, 54px); padding: clamp(16px, 2.8vh, 30px) clamp(18px, 2.8vw, 44px); display: flex; flex-direction: column; align-items: center; gap: clamp(12px, 2.2vh, 22px); border-radius: 18px; border: 1px solid rgba(201,164,92,0.4); background: rgba(7,17,32,0.3); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); box-shadow: 0 18px 44px rgba(7,17,32,0.28)">
-<figure class="sd-ref" style="margin: 0 auto; max-width: 900px; display: flex; flex-direction: column; align-items: center; gap: clamp(5px, 1vh, 10px); text-align: center">
-<span lang="ar" dir="rtl" style="font-family: Amiri, serif; font-size: clamp(22px, 3.4vh, 32px); line-height: 1.3; color: #C9A45C">رحلة أثر</span>
-<blockquote style="margin: 0; font-family: 'Cormorant Garamond', 'Newsreader', serif; font-style: italic; font-weight: 600; font-size: clamp(26px, 2.55vw, 40px); line-height: 1.18; letter-spacing: 0.01em; color: #E6CE96; text-wrap: balance; text-shadow: 0 1px 12px rgba(7,17,32,0.98), 0 0 4px rgba(7,17,32,0.9), 0 0 26px rgba(201,164,92,0.3)">A journey that leaves its mark.</blockquote>
-</figure>
-<dl class="sd-facts" style="margin: 0 auto; width: 100%; max-width: 860px; text-align: center; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.8vh, 18px) clamp(16px, 2.2vw, 36px)"><div class="sd-fact" style="display: flex; flex-direction: column; align-items: center; gap: 5px; padding-top: 12px; border-top: 1px solid rgba(201,164,92,0.3)"><dt style="margin: 0; font-family: Figtree, sans-serif; font-size: 10.5px; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; color: #C9A45C">Serenity</dt><dd style="margin: 0; font-family: Figtree, sans-serif; font-weight: 400; font-size: clamp(14px, 1.08vw, 16px); line-height: 1.4; color: #F4EFE4">Timed around the prayers</dd></div><div class="sd-fact" style="display: flex; flex-direction: column; align-items: center; gap: 5px; padding-top: 12px; border-top: 1px solid rgba(201,164,92,0.3)"><dt style="margin: 0; font-family: Figtree, sans-serif; font-size: 10.5px; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; color: #C9A45C">Scholarship</dt><dd style="margin: 0; font-family: Figtree, sans-serif; font-weight: 400; font-size: clamp(14px, 1.08vw, 16px); line-height: 1.4; color: #F4EFE4">The story of every site</dd></div><div class="sd-fact" style="display: flex; flex-direction: column; align-items: center; gap: 5px; padding-top: 12px; border-top: 1px solid rgba(201,164,92,0.3)"><dt style="margin: 0; font-family: Figtree, sans-serif; font-size: 10.5px; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; color: #C9A45C">Privacy</dt><dd style="margin: 0; font-family: Figtree, sans-serif; font-weight: 400; font-size: clamp(14px, 1.08vw, 16px); line-height: 1.4; color: #F4EFE4">A vehicle for your party alone</dd></div></dl>
+<div class="ex-hero-in">
+<p class="ex-eyebrow">The Experience</p>
+<h1>From the first tap <em>to the final farewell</em></h1>
+<p class="ex-lede">Scroll slowly. Your ziyarah unfolds moment by moment, from booking to the gift we hand you at your door.</p>
+<a class="ex-cue" href="#story"><span>Begin the journey</span><i aria-hidden="true"></i></a>
 </div>
 </section>
-<section style="position: relative; box-sizing: border-box; width: 100%; background-color: #0A1628; display: flex; flex-direction: column">
-<div style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: clamp(34px, 6vh, 64px) 6vw clamp(22px, 4vh, 40px)">
-<span style="font-family: Figtree, sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.34em; text-transform: uppercase; color: #C9A45C">How it unfolds</span>
-<h2 style="margin: 0; font-family: Newsreader, serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 52px); line-height: 1.1; color: #E6CE96">Four unhurried movements</h2>
+
+<section class="ex-story" id="story">
+<div class="ex-sticky" aria-hidden="true">
+ <ol class="ex-rail">
+  <li data-i="0"><b>01</b><span>Booking</span></li>
+  <li data-i="1"><b>02</b><span>Pick-up</span></li>
+  <li data-i="2"><b>03</b><span>The journey</span></li>
+  <li data-i="3"><b>04</b><span>Voice guidance</span></li>
+  <li data-i="4"><b>05</b><span>On-board film</span></li>
+  <li data-i="5"><b>06</b><span>Drop-off &amp; gift</span></li>
+  <i class="ex-rail-line"><i class="ex-rail-fill"></i></i>
+ </ol>
+ <div class="ex-stage">
+  <div class="ex-stage-in">
+
+  <!-- 1 · booking: the tablet -->
+  <div class="sc sc-book">
+   <div class="tab">
+    <div class="tab-scr">
+     <div class="tab-top"><img src="images/emblem.png" alt=""><span>Compose your journey</span><em>Makkah</em></div>
+     <div class="tab-body">
+      <svg class="tab-map" viewBox="0 0 400 300">
+       <g stroke="rgba(201,164,92,.10)" fill="none"><path d="M0 60H400M0 120H400M0 180H400M0 240H400M80 0V300M160 0V300M240 0V300M320 0V300"/></g>
+       <g stroke="rgba(201,164,92,.16)" fill="none"><ellipse cx="150" cy="80" rx="60" ry="34"/><ellipse cx="150" cy="80" rx="34" ry="18"/><ellipse cx="300" cy="210" rx="70" ry="40"/><ellipse cx="300" cy="210" rx="40" ry="22"/></g>
+       <path class="tm-base" d="M70 150 Q110 110 150 80 Q220 100 230 160 Q300 170 320 220 Q220 270 130 230 Q80 200 70 150" fill="none" stroke="rgba(244,239,228,.35)" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>
+       <path class="tm-line" d="M70 150 Q110 110 150 80 Q220 100 230 160 Q300 170 320 220 Q220 270 130 230 Q80 200 70 150" fill="none" stroke="#F0D48F" stroke-width="3" stroke-linecap="round"/>
+       <g class="tm-pins"></g>
+       <circle class="tm-tap" r="16" fill="none" stroke="#FBE9B7" stroke-width="2"/>
+      </svg>
+      <div class="tab-sum">
+       <div class="row" data-at=".18"><span>Journey</span><b>Makkah Ziyarah</b></div>
+       <div class="row" data-at=".3"><span>Ziyarah</span><b class="tm-count">0 sites</b></div>
+       <div class="row" data-at=".5"><span>Vehicle</span><b>GMC Yukon</b></div>
+       <div class="row" data-at=".6"><span>Pick-up</span><b>Hotel lobby · after Fajr</b></div>
+       <div class="row" data-at=".68"><span>Guests</span><b>2 · Couple</b></div>
+       <div class="tab-btn"><span class="b-req">Request itinerary</span><span class="b-ok"><i></i>Confirmed by your Murafiq</span></div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <!-- 2 · pick-up: the hotel entrance at first light -->
+  <div class="sc sc-pick">
+   <svg viewBox="0 0 1000 760" preserveAspectRatio="xMidYMid slice">
+    <defs>
+     <linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A1628" stop-opacity="0"/><stop offset=".75" stop-color="#5E1826" stop-opacity=".55"/><stop offset="1" stop-color="#C9A45C" stop-opacity=".55"/></linearGradient>
+     <radialGradient id="door" cx=".5" cy=".7" r=".7"><stop offset="0" stop-color="#FBE9B7" stop-opacity=".9"/><stop offset="1" stop-color="#C9A45C" stop-opacity="0"/></radialGradient>
+     <radialGradient id="beam" cx="0" cy=".5" r="1"><stop offset="0" stop-color="#FBE9B7" stop-opacity=".55"/><stop offset="1" stop-color="#FBE9B7" stop-opacity="0"/></radialGradient>
+     <g id="hotel">
+      <rect x="120" y="150" width="760" height="460" fill="#0F2038" stroke="rgba(201,164,92,.6)" stroke-width="1.5"/>
+      <path d="M120 150 L500 96 L880 150" fill="none" stroke="rgba(201,164,92,.6)" stroke-width="1.5"/>
+      <g fill="rgba(240,212,143,.16)" stroke="rgba(201,164,92,.45)" stroke-width="1.2" id="wins"></g>
+      <rect x="300" y="430" width="400" height="16" rx="3" fill="#13284A" stroke="#C9A45C" stroke-width="1.5"/>
+      <g fill="#FBE9B7"><circle cx="340" cy="452" r="3"/><circle cx="420" cy="452" r="3"/><circle cx="500" cy="452" r="3"/><circle cx="580" cy="452" r="3"/><circle cx="660" cy="452" r="3"/></g>
+      <path d="M312 446V610M688 446V610" stroke="#C9A45C" stroke-width="2"/>
+      <path d="M430 610V510 A70 70 0 0 1 570 510 V610" fill="url(#door)" stroke="#C9A45C" stroke-width="1.5"/>
+      <path d="M0 612H1000" stroke="rgba(201,164,92,.5)" stroke-width="1.5"/>
+      <path d="M0 640H1000" stroke="rgba(201,164,92,.18)" stroke-width="1" stroke-dasharray="26 18"/>
+     </g>
+     <g id="car">
+      <path d="M10 80 L10 58 Q12 50 24 48 L70 44 L100 16 Q104 12 112 12 L250 12 Q262 12 266 20 L284 46 Q292 48 292 58 L292 80 Q292 86 286 86 L262 86 A24 24 0 0 0 214 86 L92 86 A24 24 0 0 0 44 86 L16 86 Q10 86 10 80 Z" fill="#13284A" stroke="#E6CE96" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M106 22 L168 22 L168 44 L86 44 Z M176 22 L248 22 Q256 22 259 28 L268 44 L176 44 Z" fill="rgba(240,212,143,.22)" stroke="#C9A45C" stroke-width="1.4"/>
+      <path d="M24 62 H290" stroke="rgba(201,164,92,.5)" stroke-width="1"/>
+      <g fill="#0A1628" stroke="#E6CE96" stroke-width="2.2"><circle cx="68" cy="86" r="19"/><circle cx="238" cy="86" r="19"/></g>
+      <g fill="#C9A45C"><circle cx="68" cy="86" r="6"/><circle cx="238" cy="86" r="6"/></g>
+      <rect x="11" y="54" width="10" height="7" rx="2" fill="#FBE9B7"/>
+     </g>
+    </defs>
+    <rect class="pk-dawn" width="1000" height="760" fill="url(#dawn)"/>
+    <g class="pk-stars" fill="#FFF8E6"><circle cx="90" cy="60" r="1.4"/><circle cx="230" cy="110" r="1"/><circle cx="380" cy="40" r="1.2"/><circle cx="640" cy="70" r="1"/><circle cx="790" cy="40" r="1.5"/><circle cx="930" cy="100" r="1"/><circle cx="520" cy="30" r="1"/></g>
+    <use href="#hotel"/>
+    <g class="pk-car"><ellipse class="pk-beam" cx="-10" cy="60" rx="160" ry="30" fill="url(#beam)" transform="scale(-1 1)"/><use href="#car"/></g>
+   </svg>
+   <div class="chip pk-time"><i class="dot"></i>5:40 AM · after Fajr</div>
+   <div class="card pk-card"><span class="k">Your chauffeur</span><b>Waiting for you in the lobby</b><div class="icons"><span>Zamzam</span><span>Wi-Fi</span><span>Arabic coffee</span></div></div>
+  </div>
+
+  <!-- 3–5 · the drive, voice guidance and the on-board film: one live map -->
+  <div class="sc sc-map">
+   <svg class="mp" viewBox="0 0 1000 760" preserveAspectRatio="xMidYMid meet">
+    <defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+    <g class="mp-sketch"></g><g class="mp-fence"></g><g class="mp-route"></g><g class="mp-pins"></g><g class="mp-car" filter="url(#glow)"><circle r="17" fill="rgba(246,222,160,.25)"/><circle r="8" fill="#FBE9B7"/></g>
+   </svg>
+   <div class="chip mp-next"><i class="dot"></i><span class="t">Leaving your hotel lobby</span></div>
+   <div class="card vc">
+    <div class="vc-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="13" width="4" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="17" y="13" width="4" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="k">Voice guidance · GPS</span><span class="live">Live</span></div>
+    <b>Now arriving · Jabal al-Nour</b>
+    <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p>“The mountain of the first revelation. High on its slope lies the cave of Hira…”</p>
+    <div class="langs"><span class="on">English</span><span lang="ar">العربية</span><span lang="ur">اردو</span><span>Türkçe</span><span>Melayu</span><span>Français</span></div>
+   </div>
+   <div class="vid">
+    <div class="vid-scr"><img src="images/jabal-al-rahmah.jpg" alt=""><div class="vid-veil"></div><span class="vid-tag"><i class="dot"></i>Playing as you arrive</span><div class="vid-cap"><b>Arafat &amp; Jabal al-Rahmah</b><span>The Mount of Mercy</span></div><div class="vid-bar"><i></i></div></div>
+   </div>
+  </div>
+
+  <!-- 6 · drop-off and the gift -->
+  <div class="sc sc-drop">
+   <svg viewBox="0 0 1000 760" preserveAspectRatio="xMidYMid slice">
+    <defs><radialGradient id="gl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FBE9B7" stop-opacity=".75"/><stop offset="1" stop-color="#C9A45C" stop-opacity="0"/></radialGradient>
+    <linearGradient id="day" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A1420" stop-opacity=".0"/><stop offset="1" stop-color="#C9A45C" stop-opacity=".35"/></linearGradient></defs>
+    <rect width="1000" height="760" fill="url(#day)"/>
+    <g opacity=".55"><use href="#hotel"/><use href="#car" transform="translate(140 520) scale(1.15)"/></g>
+    <rect x="0" y="0" width="1000" height="760" fill="rgba(10,22,40,.35)"/>
+    <g class="gf">
+     <circle class="gf-glow" cx="500" cy="470" r="230" fill="url(#gl)"/>
+     <g class="gf-rays" stroke="rgba(251,233,183,.55)" stroke-width="1.5" stroke-linecap="round"></g>
+     <g class="gf-card"><rect x="410" y="300" width="180" height="120" rx="6" fill="#F4EFE4"/><rect x="418" y="308" width="164" height="104" rx="3" fill="none" stroke="#C9A45C"/><image href="images/emblem.png" x="476" y="318" width="48" height="48"/><text x="500" y="392" text-anchor="middle" font-family="Newsreader, serif" font-size="15" fill="#0A1628">A keepsake of your ziyarah</text></g>
+     <g class="gf-box">
+      <rect x="380" y="470" width="240" height="170" rx="6" fill="#13284A" stroke="#E6CE96" stroke-width="2"/>
+      <rect x="485" y="470" width="30" height="170" fill="#C9A45C"/>
+      <g transform="translate(445 555)" fill="none" stroke="rgba(230,206,150,.7)" stroke-width="1.4"><rect x="-22" y="-22" width="44" height="44"/><rect x="-22" y="-22" width="44" height="44" transform="rotate(45)"/></g>
+      <g transform="translate(555 555)" fill="none" stroke="rgba(230,206,150,.7)" stroke-width="1.4"><rect x="-22" y="-22" width="44" height="44"/><rect x="-22" y="-22" width="44" height="44" transform="rotate(45)"/></g>
+     </g>
+     <g class="gf-lid">
+      <rect x="366" y="436" width="268" height="40" rx="6" fill="#1A3358" stroke="#E6CE96" stroke-width="2"/>
+      <rect x="485" y="436" width="30" height="40" fill="#C9A45C"/>
+      <path d="M500 436 C470 400 440 404 446 424 C450 436 480 436 500 436 C520 436 550 436 554 424 C560 404 530 400 500 436 Z" fill="#C9A45C" stroke="#E6CE96" stroke-width="1.5"/>
+     </g>
+    </g>
+   </svg>
+   <div class="chip dp-chip"><i class="dot"></i>Back at your hotel lobby</div>
+  </div>
+
+  </div>
+ </div>
 </div>
-<div class="jr" style="position: relative; height: clamp(440px, 68vh, 720px); border-top: 1px solid rgba(201,164,92,0.25)">
-<div class="jr-line" aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 58px; height: 1px; z-index: 1; background: linear-gradient(90deg, rgba(201,164,92,0), #C9A45C 12%, #C9A45C 88%, rgba(201,164,92,0))"></div>
-<article class="jr-step" style="position: relative; min-width: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; border-left: 0">
-<img src="images/mosque-night.jpg" alt="A sandstone mosque lit at night" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 22% 68%">
-<div class="jr-veil" aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,22,40,0.6) 0%, rgba(10,22,40,0.1) 32%, rgba(10,22,40,0.16) 50%, rgba(10,22,40,0.8) 76%, rgba(10,22,40,0.95) 100%)"></div>
-<div class="jr-rail" aria-hidden="true" style="display: none; position: absolute; left: 47px; top: 0; bottom: 0; width: 1px; background: linear-gradient(180deg, rgba(201,164,92,0.7), rgba(201,164,92,0.25))"></div>
-<span class="jr-node" style="position: absolute; left: 50%; top: 58px; transform: translate(-50%, -50%); z-index: 2; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #C9A45C; background: rgba(110,31,46,0.85); color: #E6CE96; font-family: Figtree, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.08em">01</span>
-<div class="jr-body" style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 0 clamp(16px, 2vw, 34px) clamp(26px, 5vh, 54px); text-shadow: 0 1px 14px rgba(7,17,32,0.95), 0 0 4px rgba(7,17,32,0.8)">
-<h3 style="margin: 0; font-family: Newsreader, serif; font-weight: 300; font-size: clamp(24px, 2.2vw, 36px); line-height: 1.1; color: #E6CE96; text-wrap: balance">Plan your ziyarah</h3>
-<p class="jr-text" style="margin: 0; font-family: Figtree, sans-serif; font-weight: 400; font-size: clamp(14px, 1.08vw, 16px); line-height: 1.5; color: #F4EFE4; max-width: 300px; text-wrap: balance">Choose your sites, your day and your pace.</p>
-</div>
-</article><article class="jr-step" style="position: relative; min-width: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; border-left: 1px solid rgba(201,164,92,0.25)">
-<img src="images/jabal-al-nour.jpg" alt="The mountains of Makkah at first light" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%">
-<div class="jr-veil" aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,22,40,0.6) 0%, rgba(10,22,40,0.1) 32%, rgba(10,22,40,0.16) 50%, rgba(10,22,40,0.8) 76%, rgba(10,22,40,0.95) 100%)"></div>
-<div class="jr-rail" aria-hidden="true" style="display: none; position: absolute; left: 47px; top: 0; bottom: 0; width: 1px; background: linear-gradient(180deg, rgba(201,164,92,0.7), rgba(201,164,92,0.25))"></div>
-<span class="jr-node" style="position: absolute; left: 50%; top: 58px; transform: translate(-50%, -50%); z-index: 2; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #C9A45C; background: rgba(110,31,46,0.85); color: #E6CE96; font-family: Figtree, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.08em">02</span>
-<div class="jr-body" style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 0 clamp(16px, 2vw, 34px) clamp(26px, 5vh, 54px); text-shadow: 0 1px 14px rgba(7,17,32,0.95), 0 0 4px rgba(7,17,32,0.8)">
-<h3 style="margin: 0; font-family: Newsreader, serif; font-weight: 300; font-size: clamp(24px, 2.2vw, 36px); line-height: 1.1; color: #E6CE96; text-wrap: balance">A welcome in your hotel lobby</h3>
-<p class="jr-text" style="margin: 0; font-family: Figtree, sans-serif; font-weight: 400; font-size: clamp(14px, 1.08vw, 16px); line-height: 1.5; color: #F4EFE4; max-width: 300px; text-wrap: balance">Your chauffeur awaits you at your hotel.</p>
-</div>
-</article><article class="jr-step" style="position: relative; min-width: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; border-left: 1px solid rgba(201,164,92,0.25)">
-<img src="images/quba.jpg" alt="Quba Mosque" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 38% 60%">
-<div class="jr-veil" aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,22,40,0.6) 0%, rgba(10,22,40,0.1) 32%, rgba(10,22,40,0.16) 50%, rgba(10,22,40,0.8) 76%, rgba(10,22,40,0.95) 100%)"></div>
-<div class="jr-rail" aria-hidden="true" style="display: none; position: absolute; left: 47px; top: 0; bottom: 0; width: 1px; background: linear-gradient(180deg, rgba(201,164,92,0.7), rgba(201,164,92,0.25))"></div>
-<span class="jr-node" style="position: absolute; left: 50%; top: 58px; transform: translate(-50%, -50%); z-index: 2; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #C9A45C; background: rgba(110,31,46,0.85); color: #E6CE96; font-family: Figtree, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.08em">03</span>
-<div class="jr-body" style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 0 clamp(16px, 2vw, 34px) clamp(26px, 5vh, 54px); text-shadow: 0 1px 14px rgba(7,17,32,0.95), 0 0 4px rgba(7,17,32,0.8)">
-<h3 style="margin: 0; font-family: Newsreader, serif; font-weight: 300; font-size: clamp(24px, 2.2vw, 36px); line-height: 1.1; color: #E6CE96; text-wrap: balance">The holy sites</h3>
-<p class="jr-text" style="margin: 0; font-family: Figtree, sans-serif; font-weight: 400; font-size: clamp(14px, 1.08vw, 16px); line-height: 1.5; color: #F4EFE4; max-width: 300px; text-wrap: balance">Site by site, with time for prayer and reflection.</p>
-</div>
-</article><article class="jr-step" style="position: relative; min-width: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; border-left: 1px solid rgba(201,164,92,0.25)">
-<img src="images/jabal-al-rahmah.jpg" alt="Jabal al-Rahmah at sunset" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%">
-<div class="jr-veil" aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,22,40,0.6) 0%, rgba(10,22,40,0.1) 32%, rgba(10,22,40,0.16) 50%, rgba(10,22,40,0.8) 76%, rgba(10,22,40,0.95) 100%)"></div>
-<div class="jr-rail" aria-hidden="true" style="display: none; position: absolute; left: 47px; top: 0; bottom: 0; width: 1px; background: linear-gradient(180deg, rgba(201,164,92,0.7), rgba(201,164,92,0.25))"></div>
-<span class="jr-node" style="position: absolute; left: 50%; top: 58px; transform: translate(-50%, -50%); z-index: 2; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #C9A45C; background: rgba(110,31,46,0.85); color: #E6CE96; font-family: Figtree, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.08em">04</span>
-<div class="jr-body" style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 0 clamp(16px, 2vw, 34px) clamp(26px, 5vh, 54px); text-shadow: 0 1px 14px rgba(7,17,32,0.95), 0 0 4px rgba(7,17,32,0.8)">
-<h3 style="margin: 0; font-family: Newsreader, serif; font-weight: 300; font-size: clamp(24px, 2.2vw, 36px); line-height: 1.1; color: #E6CE96; text-wrap: balance">Returned to your hotel</h3>
-<p class="jr-text" style="margin: 0; font-family: Figtree, sans-serif; font-weight: 400; font-size: clamp(14px, 1.08vw, 16px); line-height: 1.5; color: #F4EFE4; max-width: 300px; text-wrap: balance">Brought back to the same lobby, unhurried.</p>
-</div>
-</article>
+
+<div class="ex-steps">
+ <article class="ex-ch" data-i="0"><span class="ex-n">01 · Booking</span><h2>Compose your journey in a few calm taps</h2><p>Choose Makkah, Madinah or both, then the sites that matter to you, your vehicle and your day. A personal Murafiq replies with a written itinerary.</p><ul><li>Sites, vehicle and date in one place</li><li>Your plan confirmed in writing</li></ul></article>
+ <article class="ex-ch" data-i="1"><span class="ex-n">02 · Pick-up</span><h2>Welcomed in your hotel lobby</h2><p>After Fajr, your chauffeur waits for you inside the lobby, not at the kerb. Zamzam, Wi-Fi and Arabic coffee are ready on board.</p><ul><li>A vehicle for your party alone</li><li>Timed around the prayers</li></ul></article>
+ <article class="ex-ch" data-i="2"><span class="ex-n">03 · The journey</span><h2>One unhurried loop, followed in gold</h2><p>Your private vehicle moves from site to site on a route planned around the prayers. The drives are short; the time is for the places themselves.</p><ul><li>Makkah: nine sites in about 4 to 5 hours</li><li>Or a shorter route of your own</li></ul></article>
+ <article class="ex-ch" data-i="3"><span class="ex-n">04 · Voice guidance</span><h2>The story begins as you arrive</h2><p>GPS follows the journey. As you approach each site, voice guidance in your chosen language tells you where you are and why it matters, at the moment it matters.</p><ul><li>English, Arabic, Urdu, Turkish, Malay and French</li><li>Started by your location, not a button</li></ul></article>
+ <article class="ex-ch" data-i="4"><span class="ex-n">05 · On-board film</span><h2>The right film at the right moment</h2><p>On the screen before you, a short film of each site plays as it comes into view: what happened here, and what pilgrims have sought here ever since.</p><ul><li>Plays on arrival at each site</li><li>Pictures, history and the verses connected to it</li></ul></article>
+ <article class="ex-ch" data-i="5"><span class="ex-n">06 · Drop-off &amp; gift</span><h2>Returned to your door, with a keepsake</h2><p>Your chauffeur brings you back to the same lobby. Before you part, a small gift to remember the day by.</p><ul><li>The same lobby you left from</li><li>A keepsake of your ziyarah</li></ul></article>
 </div>
 </section>
+
 <section style="position: relative; overflow: hidden; background: linear-gradient(180deg, #0A1628 0%, #071120 34%, #3A1420 100%); padding: 110px 6vw">
 <div aria-hidden="true" class="pat" style="position: absolute; inset: 0; pointer-events: none; opacity: 0.5; -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.9) 32%, rgba(0,0,0,0.9) 68%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.9) 32%, rgba(0,0,0,0.9) 68%, transparent 100%)"></div>
 <div aria-hidden="true" style="position: absolute; inset: 0 0 auto 0; height: 50%; background: linear-gradient(180deg, #0A1628 0%, rgba(10,22,40,0.6) 35%, rgba(10,22,40,0) 100%); pointer-events: none"></div><div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 26px; text-align: center">
@@ -107,15 +334,135 @@
 <div style="border-top: 1px solid rgba(201,164,92,0.28); padding: 12px 6vw; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 11px; letter-spacing: 0.1em; color: #A9B4C4">© 2026 Rihlat Athar. All rights reserved. · <a href="credits.html" style="color: inherit; text-decoration: underline; text-underline-offset: 3px">Credits</a></span><span lang="ar" dir="rtl" style="font-family: Amiri, serif; font-size: 17px; color: #C9A45C">رحلة أثر</span></div>
 </footer>
 </div>
-</script>
-<script src="rt.js?v=01445884"></script>
 <script>
-class Component extends DCLogic {
-renderVals() {
-return {};
+/* The Experience: each scroll step plays one moment of the journey on the stage */
+(function(){
+var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+var NS='http://www.w3.org/2000/svg';
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+var cl=function(v,a,b){a=a==null?0:a;b=b==null?1:b;return Math.max(a,Math.min(b,v))};
+var ss=function(a,b,v){var t=cl((v-a)/(b-a));return t*t*(3-2*t)};
+var ease=function(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2};
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var mob=function(){return matchMedia('(max-width:900px),(max-aspect-ratio:4/5)').matches};
+var chs=$$('.ex-ch'),rail=$$('.ex-rail li'),fill=$('.ex-rail-fill');
+var SC={book:$('.sc-book'),pick:$('.sc-pick'),map:$('.sc-map'),drop:$('.sc-drop')};
+// wrap each chapter's text so phones can show it as a card
+chs.forEach(function(c){var w=document.createElement('div');w.className='ex-in';while(c.firstChild)w.appendChild(c.firstChild);c.appendChild(w)});
+
+/* ---- 1 · booking ---- */
+var tl=$('.tm-line'),tL=tl.getTotalLength(),pinsG=$('.tm-pins'),tap=$('.tm-tap'),PF=[0,.2,.4,.6,.8],pins=[];
+tl.style.strokeDasharray=tL;
+PF.forEach(function(f,i){var p=tl.getPointAtLength(tL*f),g=el('g',{transform:'translate('+p.x+' '+p.y+')'},pinsG);
+ el('circle',{r:i?9:11,fill:'#0A1628',stroke:'#C9A45C','stroke-width':1.6},g);var d=el('circle',{r:i?3.5:4.5,fill:'#C9A45C',opacity:.35},g);pins.push({g:g,d:d,p:p})});
+var rows=$$('.sc-book .row'),btn=$('.tab-btn'),cnt=$('.tm-count');
+function book(t){
+ tl.style.strokeDashoffset=tL*(1-ss(.06,.66,t));
+ var n=0;pins.forEach(function(p,i){var on=t>.1+i*.12;p.d.setAttribute('opacity',on?1:.35);p.d.setAttribute('fill',on?'#FBE9B7':'#C9A45C');if(on&&i)n++});
+ cnt.textContent=n+(n==1?' site':' sites');
+ var cur=-1;pins.forEach(function(p,i){if(t>.1+i*.12)cur=i});
+ if(cur>=0){var lt=(t-(.1+cur*.12))/.12,P=pins[cur].p;tap.setAttribute('cx',P.x);tap.setAttribute('cy',P.y);tap.setAttribute('r',10+cl(lt)*16);tap.setAttribute('opacity',cur==pins.length-1&&t>.72?0:1-cl(lt))}else tap.setAttribute('opacity',0);
+ rows.forEach(function(r){r.classList.toggle('on',t>+r.getAttribute('data-at'))});
+ btn.classList.toggle('done',t>.8);
 }
+
+/* ---- 2 · pick-up ---- */
+var wins=document.getElementById('wins');
+for(var r=0;r<3;r++)for(var c=0;c<9;c++){var x=160+c*80,y=190+r*78;if(r==2&&c>=3&&c<=5)continue;el('path',{d:'M'+x+' '+(y+52)+'V'+(y+18)+'A20 20 0 0 1 '+(x+40)+' '+(y+18)+'V'+(y+52)+'Z'},wins)}
+var car=$('.pk-car'),dawn=$('.pk-dawn'),stars=$('.pk-stars'),pkT=$('.pk-time'),pkC=$('.pk-card');
+var beam=$('.pk-beam');beam.parentNode.removeChild(beam);
+var bg=el('linearGradient',{id:'beamL',x1:'1',y1:'0',x2:'0',y2:'0'},$('.sc-pick defs'));el('stop',{offset:0,'stop-color':'#FBE9B7','stop-opacity':.6},bg);el('stop',{offset:1,'stop-color':'#FBE9B7','stop-opacity':0},bg);
+car.insertBefore(el('path',{d:'M14 58 L-250 26 L-250 104 Z',fill:'url(#beamL)','class':'pk-beam'}),car.firstChild);
+function pick(t){
+ var m=ease(cl(t/.55)),x=1060-(1060-320)*m;car.setAttribute('transform','translate('+x+' 492) scale(1.2)');
+ dawn.setAttribute('opacity',ss(0,.95,t));stars.setAttribute('opacity',1-.75*ss(.15,.9,t));
+ pkT.classList.toggle('on',t>.5);pkC.classList.toggle('on',t>.62);
 }
-RT.mount(Component);
+
+/* ---- 3–5 · live map ---- */
+var STOPS=[
+ {n:'Your hotel',lat:21.4225,lon:39.8262,lb:1},
+ {n:'Masjid al-Jinn',lat:21.4334,lon:39.8286,d:'5 min drive'},
+ {n:'Jannat al-Muʿalla',lat:21.4369,lon:39.8292,d:'2 min drive'},
+ {n:'Jabal al-Nour',lat:21.4575,lon:39.8594,d:'12 min drive',lb:1,m:1},
+ {n:'Mina',lat:21.4133,lon:39.8933,d:'15 min drive',lb:1},
+ {n:'Muzdalifah',lat:21.3886,lon:39.9120,d:'10 min drive',lb:1},
+ {n:'Masjid Nimrah',lat:21.3527,lon:39.9667,d:'15 min drive'},
+ {n:'Arafat & Jabal al-Rahmah',lat:21.3549,lon:39.9841,d:'5 min drive',lb:1,m:1},
+ {n:'Canal of Zubaida',lat:21.3440,lon:39.9790,d:'5 min drive'},
+ {n:'Jabal Thawr',lat:21.3772,lon:39.8497,d:'30 min drive',lb:1,m:1}
+];
+var W=1000,H=760,PAD=120,la=STOPS.map(function(s){return s.lat}),lo=STOPS.map(function(s){return s.lon});
+var mx=Math.min.apply(0,lo),Mx=Math.max.apply(0,lo),my=Math.min.apply(0,la),My=Math.max.apply(0,la);
+var kx=Math.cos(21.4*Math.PI/180),sc=Math.min((W-2*PAD)/((Mx-mx)*kx),(H-2*PAD)/(My-my)),ox=(W-(Mx-mx)*kx*sc)/2,oy=(H-(My-my)*sc)/2;
+STOPS.forEach(function(s){s.x=ox+(s.lon-mx)*kx*sc;s.y=oy+(My-s.lat)*sc});
+var svg=$('.mp'),sk=$('.mp-sketch'),fz=$('.mp-fence'),rt=$('.mp-route'),pg=$('.mp-pins'),dot=$('.mp-car');
+for(var i=-2;i<=12;i++){el('line',{x1:i*100,y1:-400,x2:i*100,y2:1200,stroke:'rgba(201,164,92,.07)'},sk)}
+for(i=-4;i<=12;i++){el('line',{x1:-400,y1:i*100,x2:1400,y2:i*100,stroke:'rgba(201,164,92,.07)'},sk)}
+var seed=11,rnd=function(){seed=(seed*16807)%2147483647;return seed/2147483647},hills=STOPS.filter(function(s){return s.m});
+for(i=0;i<6;i++)hills.push({x:rnd()*1000,y:rnd()*760});
+hills.forEach(function(h,j){var rx=50+rnd()*60,ry=rx*(.6+rnd()*.3),ro=rnd()*180;for(var c=1;c<=4;c++)el('ellipse',{cx:h.x,cy:h.y,rx:rx*c/2.2,ry:ry*c/2.2,transform:'rotate('+ro+' '+h.x+' '+h.y+')',fill:'none',stroke:'rgba(201,164,92,'+(j<3?.18:.1)+')'},sk)});
+var d='',segL=[],tmp=el('path',{},rt),N=STOPS.length;
+for(i=0;i<N;i++){var a=STOPS[i],b=STOPS[(i+1)%N],cx=(a.x+b.x)/2,cy=(a.y+b.y)/2,dx=b.x-a.x,dy=b.y-a.y,bd=(i%2?-1:1)*.14,q=' Q'+(cx-dy*bd)+' '+(cy+dx*bd)+' '+b.x+' '+b.y;
+ d+=(i?'':'M'+a.x+' '+a.y)+q;tmp.setAttribute('d','M'+a.x+' '+a.y+q);segL.push(tmp.getTotalLength())}
+rt.removeChild(tmp);
+var TOT=segL.reduce(function(x,y){return x+y},0),F=[0];for(i=0;i<N;i++)F.push(F[i]+segL[i]/TOT);
+el('path',{d:d,fill:'none',stroke:'rgba(244,239,228,.45)','stroke-width':2,'stroke-dasharray':'3 9','stroke-linecap':'round'},rt);
+var gl=el('path',{d:d,fill:'none',stroke:'#F0D48F','stroke-width':4,'stroke-linecap':'round',filter:'url(#glow)'},rt),GL=gl.getTotalLength();gl.style.strokeDasharray=GL;
+var R=52,NOUR=STOPS[3],RAH=STOPS[7],fN=el('circle',{cx:NOUR.x,cy:NOUR.y,r:R,'class':'fence'},fz),fR=el('circle',{cx:RAH.x,cy:RAH.y,r:R,'class':'fence'},fz);
+var pinEls=STOPS.map(function(s,i){var g=el('g',{transform:'translate('+s.x+' '+s.y+')'},pg);el('circle',{r:12,fill:'rgba(10,22,40,.92)',stroke:'#C9A45C','stroke-width':2},g);var dd=el('circle',{r:i?4.5:5.5,fill:'#C9A45C'},g);
+ if(s.lb){var lft=i==7;var tx=el('text',{x:i==0?0:lft?-20:18,y:i==0?38:-18,'class':'mp-label','text-anchor':i==0?'middle':lft?'end':'start'},g);tx.textContent=(i==0?'★ ':'')+s.n}return dd});
+var next=$('.mp-next .t'),chipN=$('.mp-next'),vc=$('.vc'),vid=$('.vid'),vimg=$('.vid-scr img'),vbar=$('.vid-bar');
+function key(G,K){if(G<=K[0][0])return K[0].slice(1);for(var i=1;i<K.length;i++)if(G<=K[i][0]){var a=K[i-1],b=K[i],t=ease((G-a[0])/(b[0]-a[0]));return a.slice(1).map(function(v,j){return v+(b[j+1]-v)*t})}return K[K.length-1].slice(1)}
+var KF=[[2,0],[2.25,.01],[3.0,F[3]-.03],[3.45,F[3]],[3.85,F[3]+.004],[4.3,F[7]-.02],[4.5,F[7]],[4.85,F[7]+.005],[5.05,1]];
+var CAM=[[2,500,380,1],[2.75,500,380,1],[3.3,NOUR.x+150,NOUR.y+40,1.85],[3.85,NOUR.x+150,NOUR.y+40,1.85],[4.3,RAH.x-130,RAH.y-120,1.75],[4.85,RAH.x-130,RAH.y-120,1.75],[5.05,500,380,1]];
+var langs=$$('.langs span'),li=0,lt=0;
+function map(G){
+ var f=key(G,KF)[0],P=gl.getPointAtLength(GL*cl(f));gl.style.strokeDashoffset=GL*(1-cl(f));dot.setAttribute('transform','translate('+P.x+' '+P.y+')');
+ var c=key(G,CAM),z=c[2];if(mob())z*=1.15;svg.setAttribute('viewBox',(c[0]-W/2/z)+' '+(c[1]-H/2/z)+' '+(W/z)+' '+(H/z));
+ var k=0;for(var i=0;i<N;i++)if(f>=F[i]-.002)k=i;pinEls.forEach(function(p,i){p.setAttribute('fill',(i<=k&&f>0.002)||i==0?'#FBE9B7':'#C9A45C')});
+ var inN=Math.hypot(P.x-NOUR.x,P.y-NOUR.y)<R,inR=Math.hypot(P.x-RAH.x,P.y-RAH.y)<R;fN.classList.toggle('in',inN);fR.classList.toggle('in',inR);
+ var at=Math.abs(f-F[k])<.004;next.textContent=f<.003?'Leaving your hotel lobby':f>.995?'Back to your hotel lobby':at?'At '+STOPS[k].n:'Next: '+STOPS[(k+1)%N].n+' · '+(STOPS[(k+1)%N].d||'');
+ chipN.classList.toggle('on',G>2.05&&G<3.05);
+ vc.classList.toggle('on',G>3.05&&G<4.02);vc.classList.toggle('play',inN&&!reduce);
+ vid.classList.toggle('on',inR&&G>4.05&&G<5.02);vimg.style.setProperty('--z',1+.14*cl((G-4.3)/.6));vbar.style.setProperty('--p',(cl((G-4.35)/.55)*100).toFixed(1)+'%');
+ if(!reduce&&inN){var now=Date.now();if(now-lt>1400){lt=now;langs[li].classList.remove('on');li=(li+1)%langs.length;langs[li].classList.add('on')}}
+}
+
+/* ---- 6 · drop-off & gift ---- */
+var lid=$('.gf-lid'),card=$('.gf-card'),glw=$('.gf-glow'),rays=$('.gf-rays'),dpc=$('.dp-chip');
+for(i=0;i<14;i++){var an=Math.PI*(1+i/13);el('line',{x1:500+Math.cos(an)*170,y1:470+Math.sin(an)*170,x2:500+Math.cos(an)*250,y2:470+Math.sin(an)*250},rays)}
+function drop(t){
+ var o=ease(ss(.22,.58,t)),u=ease(ss(.42,.85,t));
+ lid.setAttribute('transform','translate('+(-30*o)+' '+(-95*o)+') rotate('+(-16*o)+' 366 456)');
+ card.setAttribute('transform','translate(0 '+(150*(1-u))+')');card.setAttribute('opacity',ss(.4,.6,t));
+ glw.setAttribute('opacity',ss(.25,.7,t));rays.setAttribute('opacity',ss(.45,.9,t));
+ dpc.classList.toggle('on',t>.04);
+}
+
+/* ---- scroll driver ---- */
+var tops=[];
+function measure(){tops=chs.map(function(c){var r=c.getBoundingClientRect();return [r.top+scrollY,r.height]})}
+function prog(){var c=scrollY+innerHeight*(mob()?.62:.5);if(!tops.length||c<tops[0][0])return 0;for(var i=0;i<tops.length;i++){if(c<tops[i][0]+tops[i][1])return i+(c-tops[i][0])/tops[i][1]}return tops.length}
+function vis(G,a,b){var f=.1;return (a==null?1:ss(a-f,a+f,G))*(b==null?1:1-ss(b-f,b+f,G))}
+function update(){
+ var G=prog(),cur=Math.min(5,Math.floor(G));
+ chs.forEach(function(c,i){c.classList.toggle('on',i==cur)});
+ rail.forEach(function(l,i){l.classList.toggle('on',i==cur);l.classList.toggle('done',i<cur)});
+ var pct=(cl(G/5.5)*100).toFixed(1)+'%';if(mob()){fill.style.width=pct;fill.style.height=''}else{fill.style.height=pct;fill.style.width=''}
+ var v={book:vis(G,null,1),pick:vis(G,1,2),map:vis(G,2,5),drop:vis(G,5,null)};
+ for(var k in v){SC[k].style.opacity=v[k].toFixed(3);SC[k].style.visibility=v[k]>.001?'visible':'hidden'}
+ if(v.book)book(cl(G));if(v.pick)pick(cl(G-1));if(v.map)map(G);if(v.drop)drop(cl(G-5));
+}
+var raf=0;function req(){if(!raf)raf=requestAnimationFrame(function(){raf=0;update()})}
+measure();update();
+addEventListener('scroll',req,{passive:true});
+addEventListener('resize',function(){measure();req()});
+addEventListener('load',function(){measure();req()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){measure();req()});
+if(!reduce)setInterval(function(){if(vc.classList.contains('play'))req()},700);
+})();
 </script>
+
 </body>
 </html>
