@@ -106,8 +106,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;color-scheme:dark}
 }
 
 /* city-feel: the glow on Madinah landmark pages follows their green accent */
-.p-madinah .opt:hover,.p-madinah .opt:focus-visible,.p-madinah .opt:active{color:#D9F3E5!important;text-shadow:0 0 14px rgba(168,226,196,.95),0 0 46px rgba(143,211,176,.7)}
-body.p-madinah{background:#06241E}body.p-makkah{background:#14100B}
+body.p-madinah,body.p-makkah{background:#0A1628}
 
 .p-site a.soft:hover span[aria-hidden],.p-site a.soft:active span[aria-hidden]{background:rgba(201,164,92,.28)!important}
 
