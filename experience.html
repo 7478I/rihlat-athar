@@ -71,8 +71,10 @@
 .chip.on,.card.on{opacity:1;transform:none}
 
 /* pick-up */
+.pk-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 50%;background:#0A1628}
+.pk-veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,22,40,.35) 0%,rgba(10,22,40,0) 22%,rgba(10,22,40,0) 70%,rgba(10,22,40,.55) 100%)}
 .pk-time{top:6%;left:5%}
-.pk-card{right:5%;top:15%;max-width:62%}
+.pk-card{right:5%;bottom:6%;max-width:62%}
 .icons{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .icons span{font-size:11px;color:var(--mute);padding:4px 10px;border:1px solid rgba(201,164,92,.3);border-radius:999px}
 
@@ -126,7 +128,7 @@
  .card{padding:12px 14px}.card b{font-size:18px}
  .vc{width:80%}.vc p{font-size:13px}.wave{height:24px;margin:6px 0}.langs{display:none}
  .vid{width:74%;top:6%}.vid-cap b{font-size:16px}
- .pk-card{max-width:80%;top:17%;right:4%}
+ .pk-card{max-width:80%;top:17%;right:4%;bottom:auto}
 }
 @media (prefers-reduced-motion:reduce){
  .ex-ch,.chip,.card,.vid,.row,.tab-btn span{transition:none!important}
@@ -298,6 +300,36 @@
 
   <!-- 2 · pick-up: the SUV draws up beneath the hotel canopy at first light -->
   <div class="sc sc-pick">
+   <video class="pk-vid" muted playsinline preload="none" poster="images/experience-pickup.jpg" aria-hidden="true" tabindex="-1"><source src="images/experience-pickup.mp4" type="video/mp4"></video>
+   <div class="pk-veil" aria-hidden="true"></div>
+   <div class="chip pk-time"><i class="dot"></i>5:40 AM · after Fajr</div>
+   <div class="card pk-card"><span class="k">Your chauffeur</span><b>Waiting for you in the lobby</b><div class="icons"><span>Zamzam</span><span>Wi-Fi</span><span>Arabic coffee</span></div></div>
+  </div>
+
+  <!-- 3–5 · the drive, voice guidance and the on-board film: the 3D satellite route map -->
+  <div class="sc sc-map">
+   <div class="m3d"><div class="m3d-plane"><div class="m3d-ground"></div><div class="sat"><img alt=""></div>
+    <svg viewBox="0 0 1424 1000"><defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g class="mp-sketch"></g><g class="mp-fence"></g><g class="mp-route"></g><g class="mp-bases"></g></svg>
+   </div></div>
+   <div class="nour-fill" aria-hidden="true"></div>
+   <div class="m3d-pins"></div>
+   <div class="m3d-car"><i></i></div>
+   <div class="chip mp-next"><i class="dot"></i><span class="t">Leaving your hotel lobby</span></div>
+   <div class="card vc">
+    <div class="vc-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="13" width="4" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="17" y="13" width="4" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="k">Voice guidance · GPS</span><span class="live">Live</span></div>
+    <b>Now arriving · Jabal al-Nour</b>
+    <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p>“The mountain of the first revelation. High on its slope lies the cave of Hira…”</p>
+    <div class="langs"><span class="on">English</span><span lang="ar">العربية</span><span lang="ur">اردو</span><span>Türkçe</span><span>Melayu</span><span>Français</span></div>
+   </div>
+   <div class="vid">
+    <div class="vid-scr"><img src="images/jabal-al-rahmah.jpg" alt=""><div class="vid-veil"></div><span class="vid-tag"><i class="dot"></i>Playing as you arrive</span><div class="vid-cap"><b>Arafat &amp; Jabal al-Rahmah</b><span>The Mount of Mercy</span></div><div class="vid-bar"><i></i></div></div>
+   </div>
+   <span class="m3d-credit">Satellite: Sentinel-2 cloudless by EOX</span>
+  </div>
+
+  <!-- 6 · drop-off and the gift -->
+  <div class="sc sc-drop">
    <svg viewBox="0 0 1000 760" preserveAspectRatio="xMidYMid slice">
     <defs>
      <linearGradient id="skyN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#040A14"/><stop offset="1" stop-color="#0F1D33"/></linearGradient>
@@ -382,49 +414,7 @@
       <g class="suv-wr" transform="translate(790 268)"><use href="#wheel"/></g>
      </g>
      <g id="palm" fill="#060A12"><path d="M0 0 C8 -80 2 -160 14 -240 L22 -240 C12 -160 18 -80 12 0 Z"/><path d="M18 -240 C-40 -260 -90 -240 -120 -200 C-70 -236 -30 -240 18 -236Z M18 -240 C70 -270 120 -250 150 -205 C100 -240 60 -246 18 -236Z M18 -240 C0 -300 -50 -320 -90 -310 C-40 -296 -10 -280 18 -238Z M18 -240 C50 -300 100 -310 130 -295 C90 -290 50 -276 18 -238Z M18 -240 C-20 -230 -60 -190 -70 -150 C-40 -196 -10 -222 18 -236Z M18 -240 C60 -230 90 -190 96 -150 C70 -196 40 -222 18 -236Z"/></g>
-    </defs>
-    <use href="#world"/>
-    <g class="pk-car">
-     <ellipse cx="500" cy="334" rx="520" ry="22" fill="#000" opacity=".7" filter="url(#soft)"/>
-     <g mask="url(#rflm)" opacity=".45"><use href="#suv" transform="translate(0 664) scale(1 -1)"/></g>
-     <g class="pk-beams"><path d="M38 166 L-900 120 L-900 420 Z" fill="url(#beam)"/></g>
-     <g class="pk-body"><use href="#suv"/></g>
-     <g class="pk-lights"><circle cx="66" cy="164" r="60" fill="url(#hl)"/></g>
-     <g class="pk-brake" opacity="0"><circle cx="980" cy="112" r="46" fill="url(#brk)"/></g>
-    </g>
-    <use href="#palm" transform="translate(955 760) scale(1.15)"/>
-    <use href="#palm" transform="translate(-30 760) scale(1.25) scale(-1 1)"/>
-   </svg>
-   <div class="chip pk-time"><i class="dot"></i>5:40 AM · after Fajr</div>
-   <div class="card pk-card"><span class="k">Your chauffeur</span><b>Waiting for you in the lobby</b><div class="icons"><span>Zamzam</span><span>Wi-Fi</span><span>Arabic coffee</span></div></div>
-  </div>
-
-  <!-- 3–5 · the drive, voice guidance and the on-board film: the 3D satellite route map -->
-  <div class="sc sc-map">
-   <div class="m3d"><div class="m3d-plane"><div class="m3d-ground"></div><div class="sat"><img alt=""></div>
-    <svg viewBox="0 0 1424 1000"><defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g class="mp-sketch"></g><g class="mp-fence"></g><g class="mp-route"></g><g class="mp-bases"></g></svg>
-   </div></div>
-   <div class="nour-fill" aria-hidden="true"></div>
-   <div class="m3d-pins"></div>
-   <div class="m3d-car"><i></i></div>
-   <div class="chip mp-next"><i class="dot"></i><span class="t">Leaving your hotel lobby</span></div>
-   <div class="card vc">
-    <div class="vc-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="13" width="4" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="17" y="13" width="4" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="k">Voice guidance · GPS</span><span class="live">Live</span></div>
-    <b>Now arriving · Jabal al-Nour</b>
-    <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <p>“The mountain of the first revelation. High on its slope lies the cave of Hira…”</p>
-    <div class="langs"><span class="on">English</span><span lang="ar">العربية</span><span lang="ur">اردو</span><span>Türkçe</span><span>Melayu</span><span>Français</span></div>
-   </div>
-   <div class="vid">
-    <div class="vid-scr"><img src="images/jabal-al-rahmah.jpg" alt=""><div class="vid-veil"></div><span class="vid-tag"><i class="dot"></i>Playing as you arrive</span><div class="vid-cap"><b>Arafat &amp; Jabal al-Rahmah</b><span>The Mount of Mercy</span></div><div class="vid-bar"><i></i></div></div>
-   </div>
-   <span class="m3d-credit">Satellite: Sentinel-2 cloudless by EOX</span>
-  </div>
-
-  <!-- 6 · drop-off and the gift -->
-  <div class="sc sc-drop">
-   <svg viewBox="0 0 1000 760" preserveAspectRatio="xMidYMid slice">
-    <defs>
+    
      <linearGradient id="bxF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93303F"/><stop offset=".55" stop-color="#6E1F2E"/><stop offset="1" stop-color="#4A1220"/></linearGradient>
      <linearGradient id="bxS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#55162A"/><stop offset="1" stop-color="#2C0B15"/></linearGradient>
      <linearGradient id="ldF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A63A4E"/><stop offset="1" stop-color="#6E1F2E"/></linearGradient>
@@ -593,17 +583,13 @@ function book(t){
 var wg=$('.w-win'),seed=5,rr=function(){seed=(seed*16807)%2147483647;return seed/2147483647};
 var WC=['#F5CF85','#F2E2B8','#E9B66A','#FBE9C8'];for(var r=0;r<13;r++){el('rect',{x:40,y:64+r*28+22,width:560,height:3,fill:'rgba(255,255,255,.05)'},wg);for(var c=0;c<16;c++){var lit=rr()<.46,x0=50+c*34.5,y0=66+r*28;el('rect',{x:x0,y:y0,width:24,height:18,fill:lit?WC[Math.floor(rr()*4)]:'#0B111D',opacity:lit?(.28+rr()*.6).toFixed(2):1},wg);if(lit&&rr()<.4)el('rect',{x:x0+(rr()<.5?0:12),y:y0,width:12,height:18,fill:'#0B111D',opacity:.55},wg)}}for(c=1;c<16;c++)el('rect',{x:46+c*34.5,y:60,width:1.5,height:376,fill:'rgba(255,255,255,.06)'},wg);
 for(r=0;r<11;r++)for(c=0;c<3;c++){var lit2=rr()<.5;el('path',{d:'M'+(612+c*30)+' '+(98+r*33+c*14)+'l18 8v20l-18 -8z',fill:lit2?'#E8BF73':'#0A0F1A',opacity:lit2?.5:1},wg)}
-var car=$('.pk-car'),body=$('.pk-body'),wf=$('#suv .suv-wf'),wr=$('#suv .suv-wr'),brakeG=$('.pk-brake'),brakeP=$('#suv .suv-brake'),beams=$('.pk-beams'),lights=$('.pk-lights'),dawn=$$('.w-dawn'),stars=$$('.w-stars'),pkT=$('.pk-time'),pkC=$('.pk-card'),dl=$('.sc-pick .w-dl'),dr=$('.sc-pick .w-dr');
+var pkV=$('.pk-vid'),pkT=$('.pk-time'),pkC=$('.pk-card'),vDur=0,vWant=0,vLoop=0;
+pkV.addEventListener('loadedmetadata',function(){vDur=pkV.duration||10});
+function vReady(){if(pkV.preload!=='auto'){pkV.preload='auto';pkV.load();var pr=pkV.play();if(pr&&pr.then)pr.then(function(){pkV.pause()}).catch(function(){})}}
+function vSeek(){vLoop=0;if(!vDur||pkV.readyState<1)return;var c=pkV.currentTime,d=vWant-c;if(Math.abs(d)<.03)return;if(!pkV.seeking){pkV.currentTime=c+d*(reduce?1:.35)}vLoop=requestAnimationFrame(vSeek)}
 function pick(t){
- var m=eOut(cl(t/.58)),x=1080+(250-1080)*m,s=.5,dist=(1080-x)/s;
- var dip=Math.sin(cl((t-.5)/.12)*Math.PI)*.9;
- car.setAttribute('transform','translate('+x+' '+(650-330*s)+') scale('+s+')');
- body.setAttribute('transform','rotate('+(-dip)+' 190 268)');
- var ang=(-dist/62*180/Math.PI)%360;wf.setAttribute('transform','translate(190 268) rotate('+ang+')');wr.setAttribute('transform','translate(790 268) rotate('+ang+')');
- var stop=ss(.5,.62,t),brk=ss(.4,.5,t)*(1-ss(.66,.78,t));beams.setAttribute('opacity',1-.6*stop);lights.setAttribute('opacity',1-.3*stop);brakeG.setAttribute('opacity',brk);brakeP.setAttribute('opacity',brk);
- dawn.forEach(function(d){d.setAttribute('opacity',ss(0,.95,t))});stars.forEach(function(s2){s2.setAttribute('opacity',1-.8*ss(.15,.9,t))});
- var op=ss(.58,.75,t);dl.setAttribute('transform','translate('+(-40*op)+' 0)');dr.setAttribute('transform','translate('+(40*op)+' 0)');
- pkT.classList.toggle('on',t>.5);pkC.classList.toggle('on',t>.64);
+ vReady();vWant=cl(t/.82)*Math.max(0,(vDur||10)-.05);if(!vLoop)vLoop=requestAnimationFrame(vSeek);
+ pkT.classList.toggle('on',t>.08);pkC.classList.toggle('on',t>.72);
 }
 
 /* ---- 3–5 · the 3D route map ---- */
@@ -663,7 +649,7 @@ function update(){
  var pct=(cl(G/5.5)*100).toFixed(1)+'%';if(mob()){fill.style.width=pct;fill.style.height=''}else{fill.style.height=pct;fill.style.width=''}
  var v={book:vis(G,null,1),pick:vis(G,1,2),map:vis(G,2,5),drop:vis(G,5,null)};
  for(var k in v){SC[k].style.opacity=v[k].toFixed(3);SC[k].style.visibility=v[k]>.001?'visible':'hidden'}
- if(v.book)book(cl(G));if(v.pick)pick(cl(G-1));if(v.map)map(G);if(v.drop)drop(cl(G-5));
+ if(G>.35)vReady();if(v.book)book(cl(G));if(v.pick)pick(cl(G-1));if(v.map)map(G);if(v.drop)drop(cl(G-5));
 }
 var raf=0;function req(){if(!raf)raf=requestAnimationFrame(function(){raf=0;update()})}
 measure();update();
