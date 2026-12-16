@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Back Office · Rihlat Athar</title>
+<title>Back Office · Rihlat Aathaar</title>
+<link rel="icon" href="../images/icon-64.png">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>
 :root{--navy:#0A1628;--deep:#0F1E35;--gold:#C9A45C;--gold2:#E6CE96;--ivory:#F4EFE4;--paper:#FBF8F2;--ink:#1B2433;--muted:#6B7688;--line:#E4DCCB;--ok:#2E7D5B;--warn:#B7791F;--bad:#B23A3A}
@@ -14,7 +15,7 @@ h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:500;margin:0}
 h2{font-size:26px}h3{font-size:19px}
 .ar{font-family:Amiri,serif}
 header{background:var(--navy);color:var(--ivory);display:flex;align-items:center;gap:24px;padding:12px 28px;position:sticky;top:0;z-index:5}
-header img{height:44px}
+header img{height:50px}
 nav{display:flex;gap:4px;flex-wrap:wrap}
 nav button{background:none;border:0;color:#C8CFDA;font:inherit;padding:8px 14px;border-radius:20px;cursor:pointer}
 nav button.on{background:rgba(201,164,92,.18);color:var(--gold2)}
@@ -54,17 +55,28 @@ label{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:4
 .fb{border-top:1px solid #F0EADF;padding:12px 0}
 .veh{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:16px}
 .login{max-width:420px;margin:9vh auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:34px}
-.login img{height:70px;display:block;margin:0 auto 18px;background:var(--navy);padding:10px 18px;border-radius:12px}
+.login img{height:110px;display:block;margin:0 auto 18px;background:var(--navy);padding:14px 22px;border-radius:12px}
 pre{background:var(--navy);color:var(--ivory);padding:14px;border-radius:10px;overflow:auto;font-size:12px;white-space:pre-wrap}
 .hide{display:none!important}
 details summary{list-style:none;display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:20px;padding:4px 12px;cursor:pointer}details summary::-webkit-details-marker{display:none}
+.track{display:grid;grid-template-columns:330px 1fr;gap:16px;height:calc(100vh - 170px);min-height:520px}
+#tmap{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#E9E4D8}
+.vlist{overflow:auto}
+.vrow{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;cursor:pointer}
+.vrow.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.vmk{display:flex;flex-direction:column;align-items:center;cursor:pointer}
+.vmk .pin{width:30px;height:30px;border-radius:50%;background:var(--navy);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center}
+.vmk.off .pin{border-color:#9AA3B0;opacity:.75}
+.vmk .tag{margin-top:3px;background:var(--navy);color:var(--gold2);font-size:11px;padding:2px 8px;border-radius:10px;white-space:nowrap}
+.smk{width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--gold);color:var(--navy);font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center}
+@media(max-width:900px){.track{grid-template-columns:1fr;height:auto}#tmap{height:420px}}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:var(--gold2);padding:10px 20px;border-radius:22px;font-size:14px;z-index:9}
 </style>
 </head>
 <body>
 
 <div id="loginView" class="login">
-  <img src="../images/logo-en.png" alt="Rihlat Athar">
+  <img src="../images/logo-en.png" alt="Rihlat Aathaar">
   <h2 style="text-align:center;margin-bottom:6px">Back Office</h2>
   <p class="muted small" style="text-align:center;margin-top:0">Staff sign-in</p>
   <div id="cfgBox" class="hide" style="margin-bottom:16px">
@@ -81,7 +93,7 @@ details summary{list-style:none;display:inline-block;font-size:12px;border:1px s
 
 <div id="appView" class="hide">
 <header>
-  <img src="../images/logo-en.png" alt="Rihlat Athar">
+  <img src="../images/logo-horizontal.png" alt="Rihlat Aathaar">
   <nav id="nav"></nav>
   <div class="who"><span id="who"></span><button class="b small" onclick="logout()">Sign out</button></div>
 </header>
@@ -95,12 +107,14 @@ const CONFIG = { apiKey: "AIzaSyCYhMzcFsFM_iS0Qh6m0kaLPweha4M6fIQ", projectId: "
 
 // Sites in the tablet tour (ids must match tour.json on the tablets).
 const SITES = [
-  {id:"thawr", en:"Jabal Thawr", ar:"جبل ثور"},
-  {id:"arafat", en:"Arafat · Jabal al-Rahmah", ar:"عرفات · جبل الرحمة"},
-  {id:"muzdalifah", en:"Muzdalifah", ar:"مزدلفة"},
-  {id:"mina", en:"Mina", ar:"منى"},
-  {id:"hira", en:"Jabal al-Nour · Cave of Hira", ar:"جبل النور · غار حراء"}
+  {id:"thawr", en:"Jabal Thawr", ar:"جبل ثور", lat:21.3772, lon:39.8497},
+  {id:"arafat", en:"Arafat · Jabal al-Rahmah", ar:"عرفات · جبل الرحمة", lat:21.3549, lon:39.984},
+  {id:"muzdalifah", en:"Muzdalifah", ar:"مزدلفة", lat:21.3861, lon:39.9128},
+  {id:"mina", en:"Mina", ar:"منى", lat:21.4147, lon:39.8789},
+  {id:"hira", en:"Jabal al-Nour · Cave of Hira", ar:"جبل النور · غار حراء", lat:21.4577, lon:39.8594}
 ];
+const MAPLIBRE = "https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl";
+const MAP_STYLE = "https://tiles.openfreemap.org/styles/liberty";
 const LANGS = {ar:"Arabic",en:"English",ur:"Urdu",id:"Indonesian",ms:"Malay",tr:"Turkish",bn:"Bengali",fr:"French"};
 const ONLINE_SEC = 90;
 
@@ -231,14 +245,15 @@ function tripProgress(t) {
 }
 
 // ---------------------------------------------------------------- views
-const VIEWS = {today:"Today", trips:"Trips", fleet:"Fleet", feedback:"Feedback", reports:"Reports", setup:"Setup"};
+const VIEWS = {today:"Today", track:"Track", trips:"Trips", fleet:"Fleet", feedback:"Feedback", reports:"Reports", setup:"Setup"};
 let view = "today", timer = null;
 function nav() { $("nav").innerHTML = Object.entries(VIEWS).map(([k, v]) => '<button class="' + (k === view ? "on" : "") + '" onclick="go(\'' + k + '\')">' + v + '</button>').join(""); }
 async function go(v) {
   view = v; nav(); clearInterval(timer);
   $("main").innerHTML = '<p class="muted">Loading…</p>';
   try { await R[v](); } catch (e) { $("main").innerHTML = '<div class="card"><h3>Could not load</h3><p class="err">' + esc(e.message) + '</p></div>'; }
-  if (v === "today" || v === "fleet") timer = setInterval(async () => { try { D.tablets = await fs.list("tablets"); await R[v](true); } catch (e) {} }, 15000);
+  if (v !== "track" && tmap) { try { tmap.remove(); } catch (e) {} tmap = null; tmarks = {}; }
+  if (v === "today" || v === "fleet" || v === "track") timer = setInterval(async () => { try { D.tablets = await fs.list("tablets"); await R[v](true); } catch (e) {} }, 15000);
 }
 
 const R = {};
@@ -265,7 +280,7 @@ R.today = async function (quiet) {
     const vt = trips.filter(t => t.vehicle === vid);
     h += '<div class="card"><div class="row"><h3>' + esc(v.name || vid) + '</h3><span class="muted small">' + esc(v.plate || "") + (v.driver ? " · " + esc(v.driver) : "") + '</span><span class="sp"></span><span class="small"><span class="dot ' + (tabs.some(online) ? "on-dot" : "off-dot") + '"></span>' + tabs.filter(online).length + "/" + tabs.length + ' tablets</span></div>';
     h += vt.length ? '<table style="margin-top:10px">' + vt.map(t => { const s = tripStatus(t); return '<tr><td style="width:60px"><b>' + esc(t.time) + '</b></td><td>' + t.sites.map(siteName).map(esc).join(" → ") + '<div class="small muted">' + esc([t.hotel, t.guests ? t.guests + " guests" : "", t.ref].filter(Boolean).join(" · ")) + '</div><div class="small">' + tripProgress(t) + '</div></td><td>' + pill(s) + '</td></tr>'; }).join("") + '</table>' : '<p class="muted small">No trips planned today.</p>';
-    if (tabs.length) h += '<div class="row" style="margin-top:12px">' + cmdButtons("vehicle", vid) + '</div>';
+    h += '<div class="row" style="margin-top:12px"><button class="b small gold" onclick="trackSel=\'' + esc(vid) + '\';go(\'track\')">Track</button>' + (tabs.length ? cmdButtons("vehicle", vid) : "") + '</div>';
     h += '</div>';
   }
   h += '</div>';
@@ -285,6 +300,95 @@ async function sendCmd(kind, id, action) {
     await Promise.all(targets.map(t => fs.set("tablets/" + t._id, {cmd: {id: cid, action, at: new Date().toISOString(), by: session.email}})));
     toast("Sent to " + targets.length + " tablet(s). They act within about 30 seconds.");
   } catch (e) { fail(e); }
+}
+
+// ---- Track: live position of every vehicle on a map
+let tmap = null, tmarks = {}, trackSel = "", tFitted = false;
+function loadMapLib() {
+  if (window.maplibregl) return Promise.resolve();
+  return new Promise((ok, bad) => {
+    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = MAPLIBRE + ".css"; document.head.appendChild(l);
+    const s = document.createElement("script"); s.src = MAPLIBRE + ".js"; s.onload = ok; s.onerror = () => bad(new Error("The map library could not load. Check the internet connection."));
+    document.head.appendChild(s);
+  });
+}
+function parseTrail(t) { return (t.trail || "").split(";").filter(Boolean).map(p => { const a = p.split(","); return [+a[1], +a[0], +a[2]]; }); }
+/** One position per vehicle: its tablet with the freshest GPS. */
+function vehiclePositions() {
+  const out = {};
+  for (const t of D.tablets) {
+    if (!t.vehicle || t.lat == null) continue;
+    const cur = out[t.vehicle];
+    if (!cur || Date.parse(t.lastSeen || 0) > Date.parse(cur.lastSeen || 0)) out[t.vehicle] = t;
+  }
+  return out;
+}
+R.track = async function (quiet) {
+  if (!quiet) {
+    await loadBase();
+    if (!D._todayTrips) D._todayTrips = await fs.range("trips", "date", today(), today());
+    $("main").innerHTML = '<div class="row"><h2>Track vehicles</h2><span class="muted small">Live position from the tablets, updated every 15 seconds. The line shows the last 90 minutes.</span></div>'
+      + '<div class="track" style="margin-top:16px"><div class="vlist" id="vlist"></div><div id="tmap"></div></div>';
+    tFitted = false;
+    await loadMapLib();
+    tmap = new maplibregl.Map({container: "tmap", style: {version: 8, sources: {}, layers: [{id: "bg", type: "background", paint: {"background-color": "#E9E4D8"}}]}, center: [39.88, 21.41], zoom: 11});
+    tmap.addControl(new maplibregl.NavigationControl({showCompass: false}), "top-right");
+    // The street map comes from OpenFreeMap; if it is unreachable the vehicles still show on a plain background.
+    fetch(MAP_STYLE).then(r => r.ok ? r.json() : null).then(st => { if (st && tmap) { tmap.setStyle(st); tmap.once("styledata", () => setTimeout(drawTrack, 300)); } }).catch(() => {});
+    tmap.on("load", drawTrack);
+    SITES.forEach((s, i) => {
+      const el = document.createElement("div"); el.className = "smk"; el.textContent = i + 1; el.title = s.en;
+      new maplibregl.Marker({element: el}).setLngLat([s.lon, s.lat]).setPopup(new maplibregl.Popup({offset: 14}).setText(s.en)).addTo(tmap);
+    });
+  }
+  drawTrack();
+};
+function drawTrack() {
+  if (!tmap) return;
+  const pos = vehiclePositions();
+  const vids = [...new Set(D.vehicles.map(v => v._id).concat(Object.keys(pos)))];
+  let list = "";
+  for (const vid of vids) {
+    const v = D.vehicles.find(x => x._id === vid) || {}, t = pos[vid];
+    const on = t && online(t);
+    const trip = t && (D._todayTrips || []).find(x => x._id === t.tripId);
+    let now = !t ? "No position yet" : t.tourRunning ? (t.atSite ? "At " : "Heading to ") + esc(t.site) + " (" + t.siteNo + " of " + t.siteCount + ")" : t.tourFinished ? "Tour finished, returning" : "No tour running";
+    list += '<div class="vrow' + (vid === trackSel ? " sel" : "") + '" onclick="trackSel=\'' + esc(vid) + '\';focusVeh(\'' + esc(vid) + '\')"><div class="row"><b>' + esc(v.name || vid) + '</b><span class="sp"></span><span class="small"><span class="dot ' + (on ? "on-dot" : "off-dot") + '"></span>' + (t ? ago(t.lastSeen) : "offline") + '</span></div>'
+      + '<div class="small" style="margin-top:6px">' + now + '</div>'
+      + '<div class="small muted" style="margin-top:4px">' + esc([trip ? trip.time + " trip" + (trip.hotel ? " · " + trip.hotel : "") : "", t && t.speedKmh ? t.speedKmh + " km/h" : (t && on ? "Parked" : ""), v.driver ? "Driver " + v.driver + (v.phone ? " · " + v.phone : "") : ""].filter(Boolean).join(" · ")) + '</div></div>';
+    if (!t) continue;
+    let m = tmarks[vid];
+    if (!m) {
+      const el = document.createElement("div"); el.className = "vmk";
+      el.innerHTML = '<div class="pin"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2 L19 20 L12 16 L5 20 Z" fill="#E6CE96"/></svg></div><div class="tag"></div>';
+      el.onclick = () => { trackSel = vid; drawTrack(); };
+      m = tmarks[vid] = {el, marker: new maplibregl.Marker({element: el, anchor: "top", offset: [0, -16]}).setLngLat([t.lon, t.lat]).addTo(tmap)};
+    }
+    m.marker.setLngLat([t.lon, t.lat]);
+    m.el.className = "vmk" + (on ? "" : " off");
+    m.el.querySelector(".tag").textContent = (v.name || vid) + (t.speedKmh ? " · " + t.speedKmh + " km/h" : "");
+    m.el.querySelector("svg").style.transform = t.heading >= 0 ? "rotate(" + t.heading + "deg)" : "";
+    const src = "trail-" + vid, line = {type: "Feature", geometry: {type: "LineString", coordinates: parseTrail(t).map(p => [p[0], p[1]]).concat([[t.lon, t.lat]])}};
+    try {
+      if (tmap.isStyleLoaded()) {
+        if (tmap.getSource(src)) tmap.getSource(src).setData(line);
+        else { tmap.addSource(src, {type: "geojson", data: line}); tmap.addLayer({id: src, type: "line", source: src, layout: {"line-cap": "round", "line-join": "round"}, paint: {"line-color": "#0A1628", "line-width": 4, "line-opacity": 0.7}}); }
+      }
+    } catch (e) {}
+  }
+  if (!vids.length) list = '<div class="card"><p class="muted">No vehicles yet. Add them under Fleet.</p></div>';
+  $("vlist").innerHTML = list;
+  if (!tFitted) {
+    const b = new maplibregl.LngLatBounds(); SITES.forEach(s => b.extend([s.lon, s.lat])); Object.values(pos).forEach(t => b.extend([t.lon, t.lat]));
+    tmap.fitBounds(b, {padding: 50, duration: 0, maxZoom: 14}); tFitted = true;
+    if (trackSel) focusVeh(trackSel);
+  }
+}
+function focusVeh(vid) {
+  const t = vehiclePositions()[vid];
+  document.querySelectorAll(".vrow").forEach(r => r.classList.toggle("sel", r.getAttribute("onclick").includes("'" + vid + "'")));
+  if (t && tmap) tmap.flyTo({center: [t.lon, t.lat], zoom: 14, duration: 800});
+  else toast("This vehicle has not sent a position yet");
 }
 
 // ---- Trips
