@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Back Office · Rihlat Aathaar</title>
 <link rel="icon" href="../images/icon-64.png">
+<script src="../planner.js"></script>
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>
 :root{--navy:#0A1628;--deep:#0F1E35;--gold:#E3B955;--gold2:#E6CE96;--ivory:#F4EFE4;--paper:#FBF8F2;--ink:#1B2433;--muted:#6B7688;--line:#E4DCCB;--ok:#2E7D5B;--warn:#B7791F;--bad:#B23A3A}
@@ -70,6 +71,12 @@ details summary{list-style:none;display:inline-block;font-size:12px;border:1px s
 .vmk .tag{margin-top:3px;background:var(--navy);color:var(--gold2);font-size:11px;padding:2px 8px;border-radius:10px;white-space:nowrap}
 .smk{width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--gold);color:var(--navy);font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center}
 @media(max-width:900px){.track{grid-template-columns:1fr;height:auto}#tmap{height:420px}}
+html.dark{--paper:#0B1424;--ink:#E9E4D8;--muted:#9AA6B8;--line:#26344D}
+html.dark body{background:var(--paper);color:var(--ink)}
+html.dark .card,html.dark .kpi,html.dark .login,html.dark .vrow,html.dark input,html.dark select,html.dark textarea,html.dark button.b,html.dark a.b,html.dark summary{background:#111C30;color:var(--ink);border-color:var(--line)}
+html.dark button.gold{background:#E3B955;color:#0A1628;border-color:#E3B955}
+html.dark .kpi b{color:#E6CE96} html.dark td{border-bottom-color:#1C2840} html.dark .sitepick div{background:#0E182A}
+html.dark pre{background:#050B16}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:var(--gold2);padding:10px 20px;border-radius:22px;font-size:14px;z-index:9}
 </style>
 </head>
@@ -95,7 +102,7 @@ details summary{list-style:none;display:inline-block;font-size:12px;border:1px s
 <header>
   <img src="../images/logo-aathaar.png" alt="Rihlat Aathaar">
   <nav id="nav"></nav>
-  <div class="who"><span id="who"></span><button class="b small" onclick="logout()">Sign out</button></div>
+  <div class="who"><button class="b small" id="themeBtn" onclick="toggleTheme()" style="background:transparent;color:#E6CE96;border-color:rgba(227,185,85,.5)"></button><span id="who"></span><button class="b small" onclick="logout()">Sign out</button></div>
 </header>
 <main id="main"></main>
 </div>
@@ -207,6 +214,7 @@ const fs = {
     const j = await api("POST", ":runQuery", q);
     return j.filter(x => x.document).map(x => decDoc(x.document));
   },
+  async get1(path) { try { const j = await api("GET", "/" + path); return j && j.fields ? decDoc(j) : null; } catch (e) { if (/ 404/.test(e.message) || /NOT_FOUND/.test(e.message)) return null; throw e; } },
   async create(col, obj) { return decDoc(await api("POST", "/" + col, {fields: encFields(obj)})); },
   async set(path, obj) { const m = Object.keys(obj).map(k => "updateMask.fieldPaths=" + encodeURIComponent(k)).join("&"); return api("PATCH", "/" + path + "?" + m, {fields: encFields(obj)}); },
   async del(path) { return api("DELETE", "/" + path); }
@@ -226,7 +234,25 @@ function fail(e) { toast(e.message || String(e)); console.error(e); }
 
 // ---------------------------------------------------------------- data
 const D = {vehicles: [], tablets: [], trips: [], feedback: []};
-async function loadBase() { [D.vehicles, D.tablets] = await Promise.all([fs.list("vehicles"), fs.list("tablets")]); D.vehicles.sort((a,b) => a._id.localeCompare(b._id)); }
+async function loadBase() {
+  const [v, t, c] = await Promise.all([fs.list("vehicles"), fs.list("tablets"), fs.get1("config/settings")]);
+  D.vehicles = v; D.tablets = t; D.cfg = RAPlan.cfgOf(c || {});
+  D.vehicles.sort((a,b) => a._id.localeCompare(b._id));
+}
+function fleetForPlan() { return D.vehicles.map(v => ({id: v._id, seats: v.seats || 0, cls: v.cls || "", shiftStart: v.shiftStart || "", shiftEnd: v.shiftEnd || "", active: v.active !== false})); }
+function clsName(id) { const k = (D.cfg.classes || []).find(x => x.id === id); return k ? k.name : (id || "—"); }
+/** Public, guest-free copies the website reads: vehicle types and seats, prices and settings, busy times per day. */
+async function publishFleet() {
+  await fs.set("public/fleet", {vehicles: fleetForPlan(), updated: new Date().toISOString()});
+  const c = D.cfg;
+  await fs.set("public/config", {classes: c.classes, shortMaxSites: c.shortMaxSites, bufferMin: c.bufferMin, slotStart: c.slotStart, slotEnd: c.slotEnd, slotStep: c.slotStep, visit: c.visit || {}});
+}
+async function publishBusy(date) {
+  if (!date) return;
+  const trips = await fs.range("trips", "date", date, date);
+  const items = RAPlan.busyFromTrips(trips, fleetForPlan(), D.cfg).map(b => ({v: b.v, s: b.s, e: b.e}));
+  await fs.set("busy/" + date, {items, updated: new Date().toISOString()});
+}
 function vehName(id) { const v = D.vehicles.find(x => x._id === id); return v ? (v.name || v._id) : (id || "—"); }
 
 function tripStatus(t) {
@@ -245,7 +271,7 @@ function tripProgress(t) {
 }
 
 // ---------------------------------------------------------------- views
-const VIEWS = {today:"Today", track:"Track", trips:"Trips", fleet:"Fleet", feedback:"Feedback", reports:"Reports", setup:"Setup"};
+const VIEWS = {today:"Today", bookings:"Bookings", schedule:"Schedule", track:"Track", trips:"Trips", fleet:"Fleet", feedback:"Feedback", reports:"Reports", setup:"Setup"};
 let view = "today", timer = null;
 function nav() { $("nav").innerHTML = Object.entries(VIEWS).map(([k, v]) => '<button class="' + (k === view ? "on" : "") + '" onclick="go(\'' + k + '\')">' + v + '</button>').join(""); }
 async function go(v) {
@@ -264,11 +290,13 @@ R.today = async function (quiet) {
   const d = today();
   if (!quiet || !D._todayTrips) D._todayTrips = await fs.range("trips", "date", d, d);
   const fb = await fs.range("feedback", "date", today(-30), d);
+  const waiting = (await fs.list("bookings")).filter(b => b.status === "requested").length;
   const trips = D._todayTrips.sort((a, b) => (a.time || "").localeCompare(b.time || ""));
   const st = trips.map(tripStatus);
   const on = D.tablets.filter(online).length;
   const avg = fb.length ? (fb.reduce((s, f) => s + (f.rating || 0), 0) / fb.length).toFixed(1) : "—";
   let h = '<div class="row"><h2>Today</h2><span class="muted">' + new Date().toLocaleDateString("en-GB", {timeZone:"Asia/Riyadh", weekday:"long", day:"numeric", month:"long"}) + '</span><span class="sp"></span><button class="b gold" onclick="go(\'trips\');setTimeout(()=>tripForm(),300)">+ New trip</button></div>';
+  if (waiting) h += '<div class="card" style="margin-top:14px;background:#FFF3D9;border-color:#E8C77A;cursor:pointer" onclick="bkFilter=\'requested\';go(\'bookings\')"><b>' + waiting + ' booking request' + (waiting > 1 ? "s" : "") + ' waiting</b> <span class="small">— open Bookings to confirm and allocate a vehicle ›</span></div>';
   h += '<div class="kpis">' + kpi(trips.filter((t,i) => st[i] !== "cancelled").length, "Trips today") + kpi(st.filter(s => s === "progress").length, "In progress") + kpi(st.filter(s => s === "done").length, "Completed")
      + kpi(on + " / " + D.tablets.length, "Tablets online") + kpi(avg, "Rating, last 30 days") + '</div>';
   h += '<div class="veh">';
@@ -401,6 +429,208 @@ function focusVeh(vid) {
   else toast("This vehicle has not sent a position yet");
 }
 
+// ---- Bookings: requests from the website (and agents, entered by staff), allocation to a vehicle, confirmation
+const WEB_SITES = {nour: "Jabal al-Nour", thawr: "Jabal Thawr", mualla: "Jannat al-Muʿalla", mina: "Mina", muzdalifah: "Muzdalifah", rahmah: "Arafat & Jabal al-Rahmah",
+  nimrah: "Masjid Nimrah", jin: "Masjid al-Jinn", aisha: "Masjid Aisha", zubaida: "Canal of Zubaida", quba: "Quba Mosque", uhud: "Mount Uhud & Martyrs' Square",
+  qiblatayn: "Masjid al-Qiblatayn", khandaq: "The Seven Mosques", baqi: "Al-Baqi Cemetery", hejaz: "Hejaz Railway Museum", jumuah: "Masjid al-Jumuʿah", miqat: "Miqat Mosque", uthman: "Well of Uthman"};
+const BSTATUS = {requested: ["Request", "p-progress"], confirmed: ["Confirmed", "p-done"], declined: ["Declined", "p-cancelled"], cancelled: ["Cancelled", "p-cancelled"]};
+let bkFilter = "requested";
+
+function waLink(contact, text) {
+  const c = String(contact || "").trim();
+  if (c.includes("@")) return "mailto:" + encodeURIComponent(c) + "?subject=" + encodeURIComponent("Your Rihlat Aathaar booking") + "&body=" + encodeURIComponent(text);
+  let d = c.replace(/\D/g, "");
+  if (d.startsWith("00")) d = d.slice(2);
+  if (d.length === 10 && d.startsWith("05")) d = "966" + d.slice(1);
+  else if (d.length === 9 && d.startsWith("5")) d = "966" + d;
+  return d.length >= 8 ? "https://wa.me/" + d + "?text=" + encodeURIComponent(text) : "";
+}
+function fmtDate(d) { if (!d) return ""; const p = d.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString("en-GB", {weekday: "short", day: "numeric", month: "short", year: "numeric"}); }
+function hours(m) { return m ? (Math.round(m / 30) / 2) + " h" : "—"; }
+
+R.bookings = async function () {
+  await loadBase();
+  D.bookings = (await fs.list("bookings")).sort((a, b) => (b.created || "").localeCompare(a.created || ""));
+  const counts = {}; D.bookings.forEach(b => counts[b.status] = (counts[b.status] || 0) + 1);
+  const tabs = [["requested", "Requests"], ["confirmed", "Confirmed"], ["declined", "Declined"], ["all", "All"]];
+  let h = '<div class="row"><h2>Bookings</h2><span class="muted small">Requests from the website. Confirm each one to put it on a vehicle; the vehicle\'s tablets then load the route by themselves.</span><span class="sp"></span><button class="b gold" onclick="newBookingForm()">+ Agent or phone booking</button></div>';
+  h += '<div class="row" style="margin:14px 0">' + tabs.map(([k, l]) => '<button class="b small' + (bkFilter === k ? " gold" : "") + '" onclick="bkFilter=\'' + k + '\';go(\'bookings\')">' + l + (k !== "all" && counts[k] ? " (" + counts[k] + ")" : "") + '</button>').join(" ") + '</div><div id="newBk"></div>';
+  const list = D.bookings.filter(b => bkFilter === "all" || b.status === bkFilter || (bkFilter === "declined" && b.status === "cancelled"));
+  if (!list.length) h += '<div class="card"><p class="muted">Nothing here yet.' + (bkFilter === "requested" ? " New requests from the website appear here." : "") + '</p></div>';
+  // trips for every date shown, to work out which vehicles are free
+  const dates = [...new Set(list.map(b => b.date).filter(Boolean))];
+  D.dayTrips = {};
+  await Promise.all(dates.map(async d => D.dayTrips[d] = await fs.range("trips", "date", d, d)));
+  for (const b of list) h += bookingCard(b);
+  $("main").innerHTML = h;
+};
+
+function bookingCard(b) {
+  const st = BSTATUS[b.status] || [b.status, "p-planned"];
+  const web = (b.sites || []).map(x => WEB_SITES[x] || siteName(x));
+  const stops = (b.tourSites || []);
+  const extras = [b.wheelchair ? "Wheelchair assistance" : "", b.childSeats ? "Child seats" : "", b.lang ? b.lang + "-speaking guide" : "", b.party ? {suite: "Couple or solo", villa: "Family", vip: "Big group"}[b.party] || "" : ""].filter(Boolean);
+  const contactLink = waLink(b.contact, "Assalamu alaikum. This is Rihlat Aathaar about your booking " + b.ref + ".");
+  let h = '<div class="card" id="bk_' + esc(b._id) + '"><div class="row"><h3>' + esc(b.ref || b._id) + '</h3><span class="pill ' + st[1] + '">' + st[0] + '</span><span class="small muted">' + esc(b.source || "Website") + ' · received ' + ago(b.created) + '</span><span class="sp"></span>'
+    + (contactLink ? '<a class="b small" target="_blank" rel="noopener" href="' + esc(contactLink) + '">Message guest</a>' : "") + '</div>';
+  h += '<div class="form" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">'
+    + kv("Guest", esc(b.name) + '<div class="small">' + esc(b.contact) + '</div>') + kv("Date", esc(fmtDate(b.date)) + (b.end ? '<div class="small muted">until ' + esc(fmtDate(b.end)) + '</div>' : ""))
+    + kv("Pick-up time", esc(b.time || "not chosen")) + kv("Hotel", esc(b.hotel || "—")) + kv("Guests", esc(b.guests) + " · " + esc(clsName(b.car)))
+    + kv("Tour length", hours(b.estMin)) + '</div>';
+  h += '<p class="small" style="margin:12px 0 0"><b>Sites chosen:</b> ' + esc(web.join(" · ") || "—") + '</p>';
+  if (stops.length) h += '<p class="small" style="margin:4px 0 0"><b>Tablet route:</b> ' + stops.map(siteName).map(esc).join(" → ") + '</p>';
+  if (extras.length) h += '<p class="small muted" style="margin:4px 0 0">' + esc(extras.join(" · ")) + '</p>';
+  if (b.status === "requested") h += allocPanel(b);
+  else if (b.status === "confirmed") {
+    const t = (D.dayTrips[b.date] || []).find(x => x._id === b.tripId) || {};
+    h += '<div class="row" style="margin-top:14px;padding:12px;background:var(--paper);border-radius:10px"><span><b>' + esc(vehName(b.vehicle)) + '</b> at ' + esc(b.time) + (b.price ? ' · SAR ' + money(b.price) : "") + '</span>'
+      + '<label style="flex-direction:row;align-items:center;gap:6px;color:var(--ink)"><input type="checkbox"' + (t.paid ? " checked" : "") + ' onchange="setPaid(\'' + esc(b.tripId) + '\',this.checked)"> Paid</label><span class="sp"></span>'
+      + '<button class="b small" onclick="schedDate=\'' + esc(b.date) + '\';go(\'schedule\')">Open schedule</button>'
+      + '<button class="b small danger" onclick="cancelBooking(\'' + esc(b._id) + '\')">Cancel booking</button></div>';
+  } else if (b.reason) h += '<p class="small muted">Reason: ' + esc(b.reason) + '</p>';
+  return h + '</div>';
+}
+function kv(k, v) { return '<div><div class="small muted" style="text-transform:uppercase;letter-spacing:.08em;font-size:11px">' + k + '</div><div>' + v + '</div></div>'; }
+
+/** Suggested vehicle and price, with the option to change either before confirming. */
+function allocPanel(b) {
+  const id = esc(b._id), time = b.time || "09:00", dur = b.estMin || RAPlan.estimate(b.tourSites || [], D.cfg) || 240;
+  const busy = RAPlan.busyFromTrips(D.dayTrips[b.date] || [], fleetForPlan(), D.cfg);
+  const fleet = fleetForPlan(), ofType = fleet.filter(v => v.cls === b.car);
+  const free = RAPlan.freeVehicles(ofType.length ? ofType : fleet, busy, RAPlan.toMin(time), dur, b.guests || 1, D.cfg);
+  const freeAny = RAPlan.freeVehicles(fleet, busy, RAPlan.toMin(time), dur, b.guests || 1, D.cfg).map(v => v.id);
+  const best = free[0] ? free[0].id : (freeAny[0] || "");
+  const nStops = (b.tourSites || []).length + (b.sites || []).filter(x => !RAPlan.WEB_TO_TOUR[x]).length;
+  const bestCls = (D.vehicles.find(v => v._id === best) || {}).cls || b.car;
+  const price = RAPlan.price(bestCls, nStops, D.cfg);
+  const opts = D.vehicles.map(v => {
+    const ok = freeAny.includes(v._id), fits = (v.seats || 0) >= (b.guests || 1);
+    return '<option value="' + esc(v._id) + '"' + (v._id === best ? " selected" : "") + '>' + esc(v.name || v._id) + ' · ' + esc(clsName(v.cls)) + ' · ' + (v.seats || "?") + ' seats' + (!fits ? " · too small" : ok ? " · free" : " · busy") + '</option>';
+  }).join("");
+  return '<div style="margin-top:14px;padding:14px;background:var(--paper);border:1px solid var(--line);border-radius:10px">'
+    + '<div class="small" style="margin-bottom:10px">' + (best ? '<b>Suggested:</b> ' + esc(vehName(best)) + ' is free ' + esc(time) + '–' + RAPlan.toTime(RAPlan.toMin(time) + dur) + ' (' + hours(dur) + ' + ' + D.cfg.bufferMin + ' min between trips).'
+      : '<span class="err">No vehicle that seats ' + esc(b.guests) + ' is free at ' + esc(time) + '. Try another time, or contact the guest.</span>') + '</div>'
+    + '<div class="form"><label>Pick-up time<input type="time" id="al_t_' + id + '" value="' + esc(time) + '" onchange="reAlloc(\'' + id + '\')"></label>'
+    + '<label>Vehicle<select id="al_v_' + id + '">' + opts + '</select></label>'
+    + '<label>Price per vehicle (SAR)<input type="number" min="0" id="al_p_' + id + '" value="' + (price || "") + '" placeholder="' + (price ? "" : "set in Setup") + '"></label>'
+    + '<label>Note for the driver<input id="al_n_' + id + '" value=""></label></div>'
+    + '<div class="row" style="margin-top:12px"><button class="b gold" onclick="confirmBooking(\'' + id + '\')">Confirm and allocate</button><button class="b danger" onclick="declineBooking(\'' + id + '\')">Decline</button></div></div>';
+}
+function reAlloc(id) {
+  const b = D.bookings.find(x => x._id === id); b.time = $("al_t_" + id).value;
+  const el = $("bk_" + id); el.outerHTML = bookingCard(b);
+}
+
+async function confirmBooking(id) {
+  const b = D.bookings.find(x => x._id === id);
+  const time = $("al_t_" + id).value, vehicle = $("al_v_" + id).value, price = +$("al_p_" + id).value || 0, note = $("al_n_" + id).value.trim();
+  if (!time || !vehicle) return toast("Choose a time and a vehicle");
+  const v = D.vehicles.find(x => x._id === vehicle) || {};
+  if ((v.seats || 0) < (b.guests || 1) && !confirm(vehName(vehicle) + " has " + (v.seats || "?") + " seats for " + b.guests + " guests. Confirm anyway?")) return;
+  const dur = b.estMin || RAPlan.estimate(b.tourSites || [], D.cfg) || 240;
+  const busy = RAPlan.busyFromTrips(D.dayTrips[b.date] || [], fleetForPlan(), D.cfg);
+  const s0 = RAPlan.toMin(time), clash = busy.find(x => x.v === vehicle && s0 < x.e + D.cfg.bufferMin && s0 + dur + D.cfg.bufferMin > x.s);
+  if (clash && !confirm(vehName(vehicle) + " is busy " + RAPlan.toTime(clash.s) + "–" + RAPlan.toTime(clash.e) + ". Confirm anyway?")) return;
+  const extras = [b.wheelchair ? "Wheelchair assistance" : "", b.childSeats ? "Child seats" : "", note].filter(Boolean).join(" · ");
+  try {
+    const trip = await fs.create("trips", {date: b.date, time, vehicle, status: "planned", sites: b.tourSites || [], hotel: b.hotel || "", ref: b.ref || id,
+      source: b.source || "Website", guests: b.guests || 0, price, notes: extras, bookingId: id, durationMin: dur, paid: false,
+      updated: new Date().toISOString(), updatedBy: session.email});
+    await fs.set("bookings/" + id, {status: "confirmed", tripId: trip._id, vehicle, time, price, confirmedBy: session.email, confirmedAt: new Date().toISOString()});
+    await publishBusy(b.date);
+    const msg = "Assalamu alaikum " + (b.name || "") + ",\n\nYour Rihlat Aathaar journey is confirmed.\n\nReference: " + (b.ref || id) + "\nDate: " + fmtDate(b.date) + "\nPick-up: " + time + " from " + (b.hotel || "your hotel lobby")
+      + "\nVehicle: " + clsName(v.cls) + "\nGuests: " + b.guests + (price ? "\nPrice: SAR " + money(price) + " (payable before the journey)" : "") + "\n\nWe look forward to welcoming you.";
+    const link = waLink(b.contact, msg);
+    toast("Confirmed and allocated to " + vehName(vehicle) + ".");
+    if (link) window.open(link, "_blank", "noopener");
+    go("bookings");
+  } catch (e) { fail(e); }
+}
+async function declineBooking(id) {
+  const b = D.bookings.find(x => x._id === id);
+  const reason = prompt("Reason (kept in the back office), e.g. fully booked that day:", "Fully booked at that time");
+  if (reason === null) return;
+  try {
+    await fs.set("bookings/" + id, {status: "declined", reason, declinedBy: session.email, declinedAt: new Date().toISOString()});
+    const link = waLink(b.contact, "Assalamu alaikum " + (b.name || "") + ",\n\nThank you for your request " + (b.ref || id) + ". Unfortunately we cannot serve " + fmtDate(b.date) + (b.time ? " at " + b.time : "") + ". We would be glad to suggest another time.");
+    if (link && confirm("Send the guest a message suggesting another time?")) window.open(link, "_blank", "noopener");
+    go("bookings");
+  } catch (e) { fail(e); }
+}
+async function cancelBooking(id) {
+  const b = D.bookings.find(x => x._id === id);
+  if (!confirm("Cancel booking " + (b.ref || id) + "? Its trip is cancelled and the vehicle becomes free.")) return;
+  try {
+    await fs.set("bookings/" + id, {status: "cancelled", cancelledBy: session.email, cancelledAt: new Date().toISOString()});
+    if (b.tripId) await fs.set("trips/" + b.tripId, {status: "cancelled"});
+    await publishBusy(b.date);
+    go("bookings");
+  } catch (e) { fail(e); }
+}
+async function setPaid(tripId, on) { if (!tripId) return; try { await fs.set("trips/" + tripId, {paid: on}); toast(on ? "Marked as paid" : "Marked as not paid"); } catch (e) { fail(e); } }
+
+/** A booking taken by phone or through an agent, entered by staff. */
+function newBookingForm() {
+  $("newBk").innerHTML = '<div class="card"><h3>New booking</h3><div class="form" style="margin-top:12px">'
+    + '<label>Booked through<input id="nb_src" placeholder="Agent name, or Phone"></label><label>Guest name<input id="nb_name"></label><label>Mobile or email<input id="nb_contact"></label>'
+    + '<label>Date<input type="date" id="nb_date" value="' + today() + '"></label><label>Pick-up time<input type="time" id="nb_time" value="09:00"></label><label>Guests<input type="number" min="1" id="nb_guests" value="2"></label>'
+    + '<label>Vehicle type<select id="nb_car">' + (D.cfg.classes || []).map(k => '<option value="' + k.id + '">' + esc(k.name) + ' (' + k.seats + ')</option>').join("") + '</select></label><label>Hotel<input id="nb_hotel"></label></div>'
+    + '<p class="small" style="margin:12px 0 4px"><b>Sites</b></p><div class="row">' + RAPlan.SITES.map(x => '<label style="flex-direction:row;align-items:center;gap:6px;color:var(--ink)"><input type="checkbox" class="nb_site" value="' + x.id + '" checked> ' + esc(x.en) + '</label>').join("") + '</div>'
+    + '<div class="row" style="margin-top:12px"><button class="b gold" onclick="saveNewBooking()">Add booking</button><button class="b" onclick="$(\'newBk\').innerHTML=\'\'">Cancel</button></div></div>';
+}
+async function saveNewBooking() {
+  const stops = RAPlan.order([...document.querySelectorAll(".nb_site:checked")].map(c => c.value));
+  const toWeb = {}; Object.keys(RAPlan.WEB_TO_TOUR).forEach(w => toWeb[RAPlan.WEB_TO_TOUR[w]] = w);
+  const b = {status: "requested", source: $("nb_src").value.trim() || "Phone", name: $("nb_name").value.trim(), contact: $("nb_contact").value.trim(), date: $("nb_date").value, time: $("nb_time").value,
+    guests: +$("nb_guests").value || 1, car: $("nb_car").value, hotel: $("nb_hotel").value.trim(), sites: stops.map(x => toWeb[x] || x), tourSites: stops, estMin: RAPlan.estimate(stops, D.cfg),
+    dest: "makkah", created: new Date().toISOString(), createdBy: session.email};
+  if (!b.date || !stops.length) return toast("Choose a date and at least one site");
+  b.ref = "RA-" + Date.now().toString(36).slice(-4).toUpperCase() + Math.random().toString(36).slice(2, 4).toUpperCase();
+  try { await fs.set("bookings/" + b.ref, b); bkFilter = "requested"; toast("Booking added. Confirm it below to allocate a vehicle."); go("bookings"); } catch (e) { fail(e); }
+}
+
+// ---- Schedule: one row per vehicle, the day's trips as blocks
+let schedDate = today();
+R.schedule = async function () {
+  await loadBase();
+  const trips = await fs.range("trips", "date", schedDate, schedDate);
+  const reqs = (await fs.list("bookings")).filter(b => b.status === "requested" && b.date === schedDate);
+  D.trips = trips;
+  const c = D.cfg, from = Math.min(RAPlan.toMin(c.slotStart), 6 * 60) - 30, to = 24 * 60, W = 1000, ppm = W / (to - from);
+  const x = m => Math.max(0, (m - from) * ppm);
+  const shift = d => { const p = d.split("-"); const t = new Date(+p[0], +p[1] - 1, +p[2]); return t; };
+  const move = n => { const t = shift(schedDate); t.setDate(t.getDate() + n); schedDate = t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0"); go("schedule"); };
+  window._schedMove = move;
+  let h = '<div class="row"><h2>Schedule</h2><span class="sp"></span><button class="b small" onclick="_schedMove(-1)">‹</button><input type="date" value="' + schedDate + '" onchange="schedDate=this.value;go(\'schedule\')"><button class="b small" onclick="_schedMove(1)">›</button><button class="b small" onclick="schedDate=today();go(\'schedule\')">Today</button></div>';
+  h += '<div class="card" style="margin-top:16px;overflow-x:auto"><div style="min-width:' + (W + 180) + 'px">';
+  h += '<div style="display:flex;margin-left:170px;position:relative;height:22px">';
+  for (let m = Math.ceil(from / 60) * 60; m <= to; m += 60) h += '<span class="small muted" style="position:absolute;left:' + x(m) + 'px;transform:translateX(-50%)">' + RAPlan.toTime(m).slice(0, 2) + '</span>';
+  h += '</div>';
+  const lane = (label, sub, inner, shiftFrom, shiftTo) => '<div style="display:flex;align-items:center;border-top:1px solid #F0EADF;min-height:58px"><div style="width:170px;flex:none;padding-right:10px"><b>' + label + '</b><div class="small muted">' + sub + '</div></div>'
+    + '<div style="position:relative;width:' + W + 'px;height:48px;background:repeating-linear-gradient(90deg,transparent 0 ' + (60 * ppm - 1) + 'px,#F0EADF ' + (60 * ppm - 1) + 'px ' + (60 * ppm) + 'px)">'
+    + (shiftFrom != null ? '<div style="position:absolute;left:0;width:' + x(shiftFrom) + 'px;top:0;bottom:0;background:rgba(10,22,40,.06)"></div><div style="position:absolute;left:' + x(shiftTo) + 'px;right:0;top:0;bottom:0;background:rgba(10,22,40,.06)"></div>' : "")
+    + inner + '</div></div>';
+  for (const v of D.vehicles) {
+    let inner = "";
+    for (const t of trips.filter(t => t.vehicle === v._id && t.status !== "cancelled")) {
+      const s = RAPlan.toMin(t.time), d = t.durationMin || RAPlan.estimate(t.sites || [], c), st = tripStatus(t);
+      const col = st === "done" ? "#2E7D5B" : st === "progress" ? "#B7791F" : "#0A1628";
+      inner += '<div title="' + esc(t.time + " · " + (t.hotel || "") + " · " + (t.sites || []).map(siteName).join(" → ")) + '" onclick="tripFrom=tripTo=\'' + schedDate + '\';go(\'trips\');setTimeout(()=>tripForm(\'' + t._id + '\'),400)" style="cursor:pointer;position:absolute;top:4px;bottom:4px;left:' + x(s) + 'px;width:' + Math.max(30, d * ppm) + 'px;background:' + col + ';color:#E6CE96;border-radius:8px;padding:4px 8px;font-size:12px;overflow:hidden;white-space:nowrap">'
+        + esc(t.time) + ' · ' + esc(t.guests ? t.guests + " guests" : "") + ' ' + esc(t.hotel || "") + '</div>'
+        + '<div style="position:absolute;top:4px;bottom:4px;left:' + x(s + d) + 'px;width:' + (c.bufferMin * ppm) + 'px;background:repeating-linear-gradient(45deg,transparent 0 4px,rgba(10,22,40,.12) 4px 6px);border-radius:0 8px 8px 0"></div>';
+    }
+    h += lane(esc(v.name || v._id), esc(clsName(v.cls)) + " · " + (v.seats || "?") + " seats" + (v.active === false ? " · off" : ""), inner, RAPlan.toMin(v.shiftStart || "00:00"), RAPlan.toMin(v.shiftEnd || "24:00"));
+  }
+  if (reqs.length) {
+    let inner = "";
+    reqs.forEach((b, i) => { const s = RAPlan.toMin(b.time || "09:00"), d = b.estMin || 240;
+      inner += '<div onclick="bkFilter=\'requested\';go(\'bookings\')" style="cursor:pointer;position:absolute;top:' + (4 + (i % 2) * 20) + 'px;height:20px;left:' + x(s) + 'px;width:' + Math.max(30, d * ppm) + 'px;border:1.5px dashed #B7791F;background:#FFF3D9;color:#8A5A0B;border-radius:6px;padding:0 6px;font-size:11px;overflow:hidden;white-space:nowrap">' + esc((b.time || "?") + " · " + b.guests + " · " + (b.ref || "")) + '</div>'; });
+    h += lane("Waiting requests", reqs.length + " to confirm", inner);
+  }
+  h += '</div></div><p class="small muted">Dark blocks are planned trips, amber in progress, green completed; the hatched part after each trip is the gap kept between trips. Shaded areas are outside the driver\'s shift. Click a trip to edit it.</p>';
+  $("main").innerHTML = h;
+};
+
 // ---- Trips
 let tripFrom = today(), tripTo = today(7);
 R.trips = async function () {
@@ -430,6 +660,7 @@ function tripForm(id) {
     + '<label>Guests<input type="number" min="1" id="f_guests" value="' + esc(t.guests || "") + '"></label>'
     + '<label>Price (SAR)<input type="number" min="0" id="f_price" value="' + esc(t.price || "") + '"></label>'
     + '<label style="grid-column:1/-1">Notes for the driver<input id="f_notes" value="' + esc(t.notes || "") + '"></label>'
+    + '<label style="flex-direction:row;align-items:center;gap:8px;color:var(--ink)"><input type="checkbox" id="f_paid"' + (t.paid ? " checked" : "") + '> Paid</label>'
     + '</div><datalist id="srcs"><option>Website</option><option>Hotel concierge</option></datalist>'
     + '<p class="small" style="margin:16px 0 0"><b>Sites and order</b> <span class="muted">— tick the sites the guests booked; use the arrows to set the order.</span></p><div class="sitepick" id="sitepick"></div>'
     + '<p class="err" id="f_err"></p><div class="row"><button class="b gold" onclick="saveTrip(' + (id ? "'" + id + "'" : "") + ')">Save trip</button><button class="b" onclick="$(\'tripFormBox\').innerHTML=\'\'">Cancel</button></div></div>';
@@ -447,25 +678,34 @@ async function saveTrip(id) {
   const o = {date: $("f_date").value, time: $("f_time").value, vehicle: $("f_vehicle").value, status: $("f_status").value,
     hotel: $("f_hotel").value.trim(), ref: $("f_ref").value.trim(), source: $("f_source").value.trim(),
     guests: +$("f_guests").value || 0, price: +$("f_price").value || 0, notes: $("f_notes").value.trim(), sites,
+    paid: $("f_paid").checked, durationMin: RAPlan.estimate(sites, D.cfg),
     updated: new Date().toISOString(), updatedBy: session.email};
   if (!o.date || !o.time) return err.textContent = "Enter the date and pick-up time.";
   if (!o.vehicle) return err.textContent = "Choose a vehicle (add one under Fleet first).";
   if (!sites.length) return err.textContent = "Tick at least one site.";
+  if (o.status !== "cancelled") {
+    const others = (await fs.range("trips", "date", o.date, o.date)).filter(t => t._id !== id);
+    const busy = RAPlan.busyFromTrips(others, fleetForPlan(), D.cfg);
+    const s0 = RAPlan.toMin(o.time), clash = busy.find(b => b.v === o.vehicle && s0 < b.e + D.cfg.bufferMin && s0 + o.durationMin + D.cfg.bufferMin > b.s);
+    if (clash && !confirm(vehName(o.vehicle) + " already has a trip from " + RAPlan.toTime(clash.s) + " to " + RAPlan.toTime(clash.e) + " (plus " + D.cfg.bufferMin + " min between trips). Save anyway?")) return;
+  }
   try {
+    const before = id ? D.trips.find(t => t._id === id) : null;
     if (id) await fs.set("trips/" + id, o); else await fs.create("trips", o);
+    await publishBusy(o.date); if (before && before.date !== o.date) await publishBusy(before.date);
     toast(id ? "Trip updated. Tablets pick it up within about 30 seconds." : "Trip saved. Tablets in " + vehName(o.vehicle) + " pick it up within about 30 seconds.");
     go("trips");
   } catch (e) { err.textContent = e.message; }
 }
-async function delTrip(id) { if (!confirm("Delete this trip? (To keep it in reports, edit it and mark it Cancelled instead.)")) return; try { await fs.del("trips/" + id); go("trips"); } catch (e) { fail(e); } }
+async function delTrip(id) { if (!confirm("Delete this trip? (To keep it in reports, edit it and mark it Cancelled instead.)")) return; try { const t = D.trips.find(x => x._id === id); await fs.del("trips/" + id); if (t) await publishBusy(t.date); go("trips"); } catch (e) { fail(e); } }
 
 // ---- Fleet
 R.fleet = async function (quiet) {
   if (!quiet) await loadBase();
   let h = '<div class="row"><h2>Fleet</h2></div>';
-  h += '<div class="card" style="margin-top:16px"><div class="row"><h3>Vehicles</h3><span class="sp"></span><button class="b gold small" onclick="vehForm()">+ Add vehicle</button></div><div id="vehFormBox"></div><table style="margin-top:10px"><tr><th>Code</th><th>Name</th><th>Plate</th><th>Driver</th><th>Driver phone</th><th class="num">Tablets</th><th></th></tr>';
-  if (!D.vehicles.length) h += '<tr><td colspan="7" class="muted">No vehicles yet.</td></tr>';
-  for (const v of D.vehicles) h += '<tr><td><b>' + esc(v._id) + '</b></td><td>' + esc(v.name) + '</td><td>' + esc(v.plate) + '</td><td>' + esc(v.driver) + '</td><td>' + esc(v.phone) + '</td><td class="num">' + D.tablets.filter(t => t.vehicle === v._id).length + '</td><td style="white-space:nowrap"><button class="b small" onclick="vehForm(\'' + esc(v._id) + '\')">Edit</button> <button class="b small danger" onclick="delVeh(\'' + esc(v._id) + '\')">Delete</button></td></tr>';
+  h += '<div class="card" style="margin-top:16px"><div class="row"><h3>Vehicles</h3><span class="sp"></span><button class="b gold small" onclick="vehForm()">+ Add vehicle</button></div><div id="vehFormBox"></div><table style="margin-top:10px"><tr><th>Code</th><th>Name</th><th>Type</th><th class="num">Seats</th><th>Shift</th><th>Plate</th><th>Driver</th><th>Driver phone</th><th class="num">Tablets</th><th></th></tr>';
+  if (!D.vehicles.length) h += '<tr><td colspan="10" class="muted">No vehicles yet.</td></tr>';
+  for (const v of D.vehicles) h += '<tr><td><b>' + esc(v._id) + '</b>' + (v.active === false ? ' <span class="pill p-cancelled">Off</span>' : "") + '</td><td>' + esc(v.name) + '</td><td>' + esc(clsName(v.cls)) + '</td><td class="num">' + (v.seats ? esc(v.seats) : '<span class="err">set</span>') + '</td><td class="small">' + esc((v.shiftStart || "") + (v.shiftEnd ? "–" + v.shiftEnd : "")) + '</td><td>' + esc(v.plate) + '</td><td>' + esc(v.driver) + '</td><td>' + esc(v.phone) + '</td><td class="num">' + D.tablets.filter(t => t.vehicle === v._id).length + '</td><td style="white-space:nowrap"><button class="b small" onclick="vehForm(\'' + esc(v._id) + '\')">Edit</button> <button class="b small danger" onclick="delVeh(\'' + esc(v._id) + '\')">Delete</button></td></tr>';
   h += '</table></div>';
   const tabs = D.tablets.slice().sort((a, b) => (a.vehicle || "~").localeCompare(b.vehicle || "~") || (a.label || "").localeCompare(b.label || ""));
   h += '<div class="card"><div class="row"><h3>Tablets</h3><span class="muted small">A new tablet appears here by itself the first time it connects. Tick several tablets to assign them to a vehicle in one go; seats are numbered automatically.</span></div>'
@@ -474,8 +714,8 @@ R.fleet = async function (quiet) {
   if (!tabs.length) h += '<tr><td colspan="11" class="muted">No tablets have connected yet.</td></tr>';
   for (const t of tabs) {
     const vsel = '<select onchange="assign(\'' + t._id + '\',{vehicle:this.value})"><option value="">— not assigned —</option>' + D.vehicles.map(v => '<option value="' + esc(v._id) + '"' + (v._id === t.vehicle ? " selected" : "") + '>' + esc(v.name || v._id) + '</option>').join("") + '</select>';
-    const now = t.screen === "tour" ? (t.tourRunning ? (t.atSite ? "At " : "To ") + esc(t.site) + " (" + t.siteNo + "/" + t.siteCount + ")" : t.tourFinished ? "Tour finished" : "Tour screen") + (t.lang ? " · " + (LANGS[t.lang] || t.lang) : "") + extra : t.screen === "feedback" ? "Feedback form" : t.screen === "language" ? "Choosing language" : "Welcome screen";
     const extra = (t.resting ? " · Resting" : "") + (t.kids ? " · Kids mode" : "");
+    const now = t.screen === "tour" ? (t.tourRunning ? (t.atSite ? "At " : "To ") + esc(t.site) + " (" + t.siteNo + "/" + t.siteCount + ")" : t.tourFinished ? "Tour finished" : "Tour screen") + (t.lang ? " · " + (LANGS[t.lang] || t.lang) : "") + extra : t.screen === "feedback" ? "Feedback form" : t.screen === "language" ? "Choosing language" : "Welcome screen";
     const gps = t.gpsAcc == null || t.gpsAcc < 0 ? '<span class="muted">no fix</span>' : "±" + t.gpsAcc + " m";
     h += '<tr><td><input type="checkbox" class="tsel" value="' + t._id + '"></td><td><span class="dot ' + (online(t) ? "on-dot" : "off-dot") + '"></span><b>' + esc(t.code || t._id.slice(-6)) + '</b><div class="small muted">' + esc(t.model || "") + '</div></td><td>' + vsel + '</td><td><input style="width:90px" value="' + esc(t.label || "") + '" placeholder="Seat 1" onchange="assign(\'' + t._id + '\',{label:this.value.trim()})"></td><td>' + now + (t.feedbackQueued ? '<div class="small muted">' + t.feedbackQueued + ' feedback waiting</div>' : "") + '</td><td class="num">' + (t.battery == null || t.battery < 0 ? "" : t.battery + "%" + (t.charging ? " ⚡" : "")) + '</td><td>' + (t.headphones ? "Connected" : '<span class="muted">No</span>') + '</td><td>' + gps + '</td><td>' + esc(t.version || "") + '</td><td class="small">' + ago(t.lastSeen) + '</td><td><details><summary>Control ▾</summary><div style="display:flex;flex-direction:column;gap:6px;margin-top:6px">' + cmdButtons("tablet", t._id) + '<button class="b small danger" onclick="delTablet(\'' + t._id + '\')">Remove tablet</button></div></details></td></tr>';
   }
@@ -485,12 +725,23 @@ R.fleet = async function (quiet) {
 };
 function vehForm(id) {
   const v = id ? D.vehicles.find(x => x._id === id) : {};
-  $("vehFormBox").innerHTML = '<div class="form" style="margin:14px 0"><label>Code<input id="v_id" value="' + esc(id || "V" + String(D.vehicles.length + 1).padStart(2, "0")) + '"' + (id ? " disabled" : "") + '></label><label>Name<input id="v_name" value="' + esc(v.name || "") + '" placeholder="GMC Yukon 1"></label><label>Plate<input id="v_plate" value="' + esc(v.plate || "") + '"></label><label>Driver<input id="v_driver" value="' + esc(v.driver || "") + '"></label><label>Driver phone<input id="v_phone" value="' + esc(v.phone || "") + '"></label></div><div class="row"><button class="b gold small" onclick="saveVeh()">Save vehicle</button><button class="b small" onclick="$(\'vehFormBox\').innerHTML=\'\'">Cancel</button></div>';
+  $("vehFormBox").innerHTML = '<div class="form" style="margin:14px 0"><label>Code<input id="v_id" value="' + esc(id || "V" + String(D.vehicles.length + 1).padStart(2, "0")) + '"' + (id ? " disabled" : "") + '></label><label>Name<input id="v_name" value="' + esc(v.name || "") + '" placeholder="GMC Yukon 1"></label><label>Plate<input id="v_plate" value="' + esc(v.plate || "") + '"></label><label>Driver<input id="v_driver" value="' + esc(v.driver || "") + '"></label><label>Driver phone<input id="v_phone" value="' + esc(v.phone || "") + '"></label>'
+    + '<label>Vehicle type<select id="v_cls">' + (D.cfg.classes || []).map(k => '<option value="' + k.id + '"' + (k.id === v.cls ? " selected" : "") + '>' + esc(k.name) + '</option>').join("") + '</select></label>'
+    + '<label>Guest seats<input type="number" min="1" id="v_seats" value="' + esc(v.seats || "") + '" placeholder="6"></label>'
+    + '<label>Shift starts<input type="time" id="v_s" value="' + esc(v.shiftStart || "06:00") + '"></label><label>Shift ends<input type="time" id="v_e" value="' + esc(v.shiftEnd || "23:00") + '"></label>'
+    + '<label style="flex-direction:row;align-items:center;gap:8px;color:var(--ink)"><input type="checkbox" id="v_active"' + (v.active === false ? "" : " checked") + '> In service (bookable)</label></div><div class="row"><button class="b gold small" onclick="saveVeh()">Save vehicle</button><button class="b small" onclick="$(\'vehFormBox\').innerHTML=\'\'">Cancel</button></div>';
 }
 async function saveVeh() {
   const id = $("v_id").value.trim().toUpperCase().replace(/[^A-Z0-9-]/g, "");
   if (!id) return toast("Enter a code such as V01");
-  try { await fs.set("vehicles/" + id, {name: $("v_name").value.trim(), plate: $("v_plate").value.trim(), driver: $("v_driver").value.trim(), phone: $("v_phone").value.trim()}); toast("Vehicle saved"); go("fleet"); } catch (e) { fail(e); }
+  const seats = +$("v_seats").value || 0;
+  if (!seats) return toast("Enter the number of guest seats");
+  try {
+    await fs.set("vehicles/" + id, {name: $("v_name").value.trim(), plate: $("v_plate").value.trim(), driver: $("v_driver").value.trim(), phone: $("v_phone").value.trim(),
+      cls: $("v_cls").value, seats, shiftStart: $("v_s").value, shiftEnd: $("v_e").value, active: $("v_active").checked});
+    await loadBase(); await publishFleet();
+    toast("Vehicle saved. The website's availability now includes it."); go("fleet");
+  } catch (e) { fail(e); }
 }
 async function delVeh(id) { if (D.tablets.some(t => t.vehicle === id)) return toast("Move or unassign its tablets first"); if (!confirm("Delete vehicle " + id + "?")) return; try { await fs.del("vehicles/" + id); go("fleet"); } catch (e) { fail(e); } }
 async function assign(id, o) { try { await fs.set("tablets/" + id, o); const t = D.tablets.find(x => x._id === id); Object.assign(t, o); toast("Saved. The tablet updates within about 30 seconds."); } catch (e) { fail(e); } }
@@ -560,15 +811,35 @@ function csvFb() { csv("feedback_" + rpFrom + "_" + rpTo + ".csv", ["Date","Time
 
 // ---- Setup
 R.setup = async function () {
+  await loadBase();
+  const P = D.cfg;
   const c = cfg();
   const tabletCfg = JSON.stringify({apiKey: c.apiKey, projectId: c.projectId, intervalSec: 30}, null, 2);
   let h = '<h2>Setup</h2>';
+  h += '<div class="card" style="margin-top:16px"><h3>Prices and planning</h3><p class="small muted">Price is per vehicle. A short tour has up to the number of sites below; longer tours use the full price. Leave a price at 0 to show "confirmed by our team" on the website.</p>'
+    + '<table style="margin-top:8px"><tr><th>Vehicle type</th><th class="num">Seats</th><th class="num">Short tour (SAR)</th><th class="num">Full tour (SAR)</th></tr>'
+    + (P.classes || []).map((k, i) => '<tr><td>' + esc(k.name) + '</td><td class="num">' + k.seats + '</td><td class="num"><input type="number" min="0" style="width:110px" id="pc_s' + i + '" value="' + (k.short || 0) + '"></td><td class="num"><input type="number" min="0" style="width:110px" id="pc_f' + i + '" value="' + (k.full || 0) + '"></td></tr>').join("") + '</table>'
+    + '<div class="form" style="margin-top:14px"><label>Short tour = up to (sites)<input type="number" min="1" id="st_short" value="' + P.shortMaxSites + '"></label><label>Minutes between trips<input type="number" min="0" id="st_buf" value="' + P.bufferMin + '"></label><label>First pick-up<input type="time" id="st_a" value="' + P.slotStart + '"></label><label>Last pick-up<input type="time" id="st_b" value="' + P.slotEnd + '"></label></div>'
+    + '<p class="small" style="margin:16px 0 6px"><b>Minutes spent at each site</b> <span class="muted">— used with driving time to work out how long a tour takes.</span></p><div class="form">'
+    + RAPlan.SITES.map(x => '<label>' + esc(x.en) + '<input type="number" min="0" id="vs_' + x.id + '" value="' + ((P.visit || {})[x.id] != null ? P.visit[x.id] : x.visit) + '"></label>').join("") + '</div>'
+    + '<div class="row" style="margin-top:14px"><button class="b gold small" onclick="saveSettings()">Save prices and planning</button><span class="small muted">Example: full tour of all 5 sites ≈ ' + Math.round(RAPlan.estimate(RAPlan.order(RAPlan.SITES.map(x => x.id)), P) / 6) / 10 + ' hours.</span></div></div>';
   h += '<div class="card" style="margin-top:16px"><h3>Tablet connection file</h3><p class="small muted">Copy this onto each tablet as <b>backoffice.json</b> in the folder <code>Android/data/com.rihlatathar.guide/files/content/</code>, then open the staff menu and choose Reload content. (If these values are built into the app, you can skip this.)</p><pre>' + esc(tabletCfg) + '</pre><button class="b small" onclick="dl(\'backoffice.json\',' + esc(JSON.stringify(tabletCfg)) + ')">Download backoffice.json</button></div>';
   h += '<div class="card"><h3>Connection</h3><p class="small">Project: <b>' + esc(c.projectId) + '</b><br>Signed in as: <b>' + esc(session.email) + '</b></p><button class="b small" onclick="localStorage.removeItem(\'ra_cfg\');logout()">Change connection settings</button></div>';
   h += '<div class="card"><h3>Sites in the tour</h3><table style="margin-top:8px"><tr><th>#</th><th>Code</th><th>Name</th><th>Arabic</th></tr>' + SITES.map((s, i) => '<tr><td>' + (i + 1) + '</td><td>' + esc(s.id) + '</td><td>' + esc(s.en) + '</td><td class="ar">' + esc(s.ar) + '</td></tr>').join("") + '</table></div>';
   $("main").innerHTML = h;
 };
+async function saveSettings() {
+  const P = D.cfg, classes = (P.classes || []).map((k, i) => Object.assign({}, k, {short: +$("pc_s" + i).value || 0, full: +$("pc_f" + i).value || 0}));
+  const visit = {}; RAPlan.SITES.forEach(x => visit[x.id] = +$("vs_" + x.id).value || 0);
+  const o = {classes, visit, shortMaxSites: +$("st_short").value || 3, bufferMin: +$("st_buf").value || 0, slotStart: $("st_a").value || "06:00", slotEnd: $("st_b").value || "20:00", slotStep: P.slotStep || 30};
+  try { await fs.set("config/settings", o); await loadBase(); await publishFleet(); toast("Saved. The website uses the new prices and times."); go("setup"); } catch (e) { fail(e); }
+}
 function dl(name, text) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], {type:"application/json"})); a.download = name; a.click(); }
+
+// ---------------------------------------------------------------- light or dark screen
+function paintTheme() { const dark = localStorage.getItem("ra_bo_theme") === "dark"; document.documentElement.classList.toggle("dark", dark); const b = $("themeBtn"); if (b) b.textContent = dark ? "☀ Light" : "☾ Dark"; }
+function toggleTheme() { localStorage.setItem("ra_bo_theme", localStorage.getItem("ra_bo_theme") === "dark" ? "light" : "dark"); paintTheme(); }
+paintTheme();
 
 // ---------------------------------------------------------------- start
 function start() {
