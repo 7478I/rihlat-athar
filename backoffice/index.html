@@ -106,7 +106,7 @@ html.dark .p-planned{background:#24324A;color:#C9D4E6}html.dark .p-progress{back
 <header>
   <img src="../images/logo-aathaar.png" alt="Rihlat Aathaar">
   <nav id="nav"></nav>
-  <div class="who"><span class="small" style="color:#6B7688" title="Back office version">v17.12 · 00:50</span><button class="b small" id="themeBtn" onclick="toggleTheme()" style="background:transparent;color:#E6CE96;border-color:rgba(227,185,85,.5)"></button><span id="who"></span><button class="b small" onclick="logout()">Sign out</button></div>
+  <div class="who"><span class="small" style="color:#6B7688" title="Back office version">v17.12 · 01:00</span><button class="b small" id="themeBtn" onclick="toggleTheme()" style="background:transparent;color:#E6CE96;border-color:rgba(227,185,85,.5)"></button><span id="who"></span><button class="b small" onclick="logout()">Sign out</button></div>
 </header>
 <main id="main"></main>
 </div>
@@ -462,7 +462,7 @@ R.bookings = async function () {
   D.bookings = (await fs.list("bookings")).sort((a, b) => (b.created || "").localeCompare(a.created || ""));
   const counts = {}; D.bookings.forEach(b => counts[b.status] = (counts[b.status] || 0) + 1);
   const tabs = [["requested", "Requests"], ["confirmed", "Confirmed"], ["declined", "Declined"], ["all", "All"]];
-  let h = '<div class="row"><h2>Bookings</h2><span class="muted small">Requests from the website. Confirm each one to put it on a vehicle; the vehicle\'s tablets then load the route by themselves.</span><span class="sp"></span><button class="b gold" onclick="newBookingForm()">+ Agent or phone booking</button></div>';
+  let h = '<div class="row"><h2>Bookings</h2><span class="muted small">Requests from the website, WhatsApp, phone and agents. Confirm each one to put it on a vehicle; the vehicle\'s tablets then load the route by themselves.</span><span class="sp"></span><button class="b gold" onclick="newBookingForm()">+ WhatsApp, phone or agent booking</button></div>';
   h += '<div class="row" style="margin:14px 0">' + tabs.map(([k, l]) => '<button class="b small' + (bkFilter === k ? " gold" : "") + '" onclick="bkFilter=\'' + k + '\';go(\'bookings\')">' + l + (k !== "all" && counts[k] ? " (" + counts[k] + ")" : "") + '</button>').join(" ") + '</div><div id="newBk"></div>';
   const list = D.bookings.filter(b => bkFilter === "all" || b.status === bkFilter || (bkFilter === "declined" && b.status === "cancelled"));
   if (!list.length) h += '<div class="card"><p class="muted">Nothing here yet.' + (bkFilter === "requested" ? " New requests from the website appear here." : "") + '</p></div>';
@@ -488,6 +488,7 @@ function bookingCard(b) {
     + kv("Pick-up time", esc(b.time || "not chosen")) + kv("Hotel", esc(b.hotel || "—")) + kv("Guests", esc(b.guests) + " · " + esc(clsName(b.car)))
     + kv("Tour length", hours(b.estMin)) + '</div>';
   h += '<p class="small" style="margin:12px 0 0"><b>Sites chosen:</b> ' + esc(web.join(" · ") || "—") + '</p>';
+  if (b.message) h += '<p class="small" style="margin:4px 0 0;white-space:pre-wrap"><b>Notes:</b> ' + esc(b.message) + '</p>';
   if (stops.length) h += '<p class="small" style="margin:4px 0 0"><b>Tablet route:</b> ' + stops.map(siteName).map(esc).join(" → ") + '</p>';
   if (other.length) h += '<p class="small" style="margin:4px 0 0;color:#B7791F"><b>Not yet on the tablet tour:</b> ' + esc(other.join(" · ")) + (stops.length ? ' (the driver takes the guests there; the tablets narrate the other stops)' : ' (the driver takes the guests there; the tablets show the welcome and road stories only)') + '</p>';
   if (extras.length) h += '<p class="small muted" style="margin:4px 0 0">' + esc(extras.join(" · ")) + '</p>';
@@ -543,7 +544,7 @@ async function confirmBooking(id) {
   const busy = RAPlan.busyFromTrips(D.dayTrips[b.date] || [], fleetForPlan(), D.cfg);
   const s0 = RAPlan.toMin(time), clash = busy.find(x => x.v === vehicle && s0 < x.e + D.cfg.bufferMin && s0 + dur + D.cfg.bufferMin > x.s);
   if (clash && !confirm(vehName(vehicle) + " is busy " + RAPlan.toTime(clash.s) + "–" + RAPlan.toTime(clash.e) + ". Confirm anyway?")) return;
-  const extras = [b.wheelchair ? "Wheelchair assistance" : "", b.childSeats ? "Child seats" : "", note].filter(Boolean).join(" · ");
+  const extras = [b.wheelchair ? "Wheelchair assistance" : "", b.childSeats ? "Child seats" : "", note, b.message && b.source !== "Website" ? b.message.slice(0, 300) : ""].filter(Boolean).join(" · ");
   try {
     const otherSites = (b.sites || []).filter(x => !RAPlan.WEB_TO_TOUR[x]).map(x => WEB_SITES[x] || x);
     const trip = await fs.create("trips", {date: b.date, time, vehicle, status: "planned", sites: b.tourSites || [], otherSites, hotel: b.hotel || "", ref: b.ref || id,
@@ -582,24 +583,42 @@ async function cancelBooking(id) {
 }
 async function setPaid(tripId, on) { if (!tripId) return; try { await fs.set("trips/" + tripId, {paid: on}); toast(on ? "Marked as paid" : "Marked as not paid"); } catch (e) { fail(e); } }
 
-/** A booking taken by phone or through an agent, entered by staff. */
-function newBookingForm() {
-  $("newBk").innerHTML = '<div class="card"><h3>New booking</h3><div class="form" style="margin-top:12px">'
-    + '<label>Booked through<input id="nb_src" placeholder="Agent name, or Phone"></label><label>Guest name<input id="nb_name"></label><label>Mobile or email<input id="nb_contact"></label>'
-    + '<label>Date<input type="date" id="nb_date" value="' + today() + '"></label><label>Pick-up time<input type="time" id="nb_time" value="09:00"></label><label>Guests<input type="number" min="1" id="nb_guests" value="2"></label>'
-    + '<label>Vehicle type<select id="nb_car">' + (D.cfg.classes || []).map(k => '<option value="' + k.id + '">' + esc(k.name) + ' (' + k.seats + ')</option>').join("") + '</select></label><label>Hotel<input id="nb_hotel"></label></div>'
-    + '<p class="small" style="margin:12px 0 4px"><b>Sites</b></p><div class="row">' + RAPlan.SITES.map(x => '<label style="flex-direction:row;align-items:center;gap:6px;color:var(--ink)"><input type="checkbox" class="nb_site" value="' + x.id + '" checked> ' + esc(x.en) + '</label>').join("") + '</div>'
+/** A booking taken on WhatsApp, by phone, through an agent or at the desk - entered by staff. */
+const MAKKAH_WEB = ["nour", "thawr", "mualla", "mina", "muzdalifah", "rahmah", "nimrah", "jin", "aisha", "zubaida"];
+const MADINAH_WEB = ["quba", "uhud", "qiblatayn", "khandaq", "baqi", "hejaz", "jumuah", "miqat", "uthman"];
+const BK_SOURCES = ["WhatsApp", "Phone", "Agent", "Walk-in", "Email", "Other"];
+let nbCity = "makkah";
+function newBookingForm(city) {
+  if (city) nbCity = city;
+  const keep = id => { const e = $(id); return e ? e.value : ""; };
+  const prev = {src: keep("nb_src") || "WhatsApp", agent: keep("nb_agent"), name: keep("nb_name"), contact: keep("nb_contact"), date: keep("nb_date") || today(), time: keep("nb_time") || "09:00",
+    guests: keep("nb_guests") || "2", car: keep("nb_car"), hotel: keep("nb_hotel"), notes: keep("nb_notes")};
+  const ids = nbCity === "madinah" ? MADINAH_WEB : MAKKAH_WEB;
+  const tab = (c, label) => '<button class="b' + (nbCity === c ? ' gold' : '') + '" onclick="newBookingForm(\'' + c + '\')">' + label + '</button>';
+  $("newBk").innerHTML = '<div class="card"><div class="row"><h3>New booking</h3><span class="sp"></span>' + tab("makkah", "Makkah") + tab("madinah", "Madinah") + '</div><div class="form" style="margin-top:12px">'
+    + '<label>Booked through<select id="nb_src" onchange="$(\'nb_agentL\').style.display=this.value===\'Agent\'?\'\':\'none\'">' + BK_SOURCES.map(x => '<option' + (x === prev.src ? ' selected' : '') + '>' + x + '</option>').join("") + '</select></label>'
+    + '<label id="nb_agentL" style="' + (prev.src === "Agent" ? "" : "display:none") + '">Agent name<input id="nb_agent" value="' + esc(prev.agent) + '"></label>'
+    + '<label>Guest name<input id="nb_name" value="' + esc(prev.name) + '"></label><label>WhatsApp / mobile or email<input id="nb_contact" value="' + esc(prev.contact) + '" placeholder="+966 5x xxx xxxx"></label>'
+    + '<label>Date<input type="date" id="nb_date" value="' + esc(prev.date) + '"></label><label>Pick-up time<input type="time" id="nb_time" value="' + esc(prev.time) + '"></label><label>Guests<input type="number" min="1" id="nb_guests" value="' + esc(prev.guests) + '"></label>'
+    + '<label>Vehicle type<select id="nb_car">' + (D.cfg.classes || []).map(k => '<option value="' + k.id + '"' + (k.id === prev.car ? ' selected' : '') + '>' + esc(k.name) + ' (' + k.seats + ')</option>').join("") + '</select></label><label>Hotel<input id="nb_hotel" value="' + esc(prev.hotel) + '"></label>'
+    + '<label style="grid-column:1/-1">Notes (paste the WhatsApp message here if useful)<textarea id="nb_notes" rows="2">' + esc(prev.notes) + '</textarea></label></div>'
+    + '<p class="small" style="margin:12px 0 4px"><b>' + (nbCity === "madinah" ? "Madinah sites" : "Makkah sites") + '</b> <span class="muted">— none ticked yet; tick what the guest asked for</span></p><div class="row">'
+    + ids.map(w => '<label style="flex-direction:row;align-items:center;gap:6px;color:var(--ink)"><input type="checkbox" class="nb_site" value="' + w + '"> ' + esc(WEB_SITES[w] || w) + (RAPlan.WEB_TO_TOUR[w] ? "" : ' <span class="small" style="color:#B7791F">*</span>') + '</label>').join("") + '</div>'
+    + (nbCity === "madinah" ? '<p class="small" style="color:#B7791F;margin:8px 0 0">* Madinah has no tablet narration yet. The booking, vehicle and schedule work as normal; on the day, do not press Start tour on the tablets.</p>' : "")
     + '<div class="row" style="margin-top:12px"><button class="b gold" onclick="saveNewBooking()">Add booking</button><button class="b" onclick="$(\'newBk\').innerHTML=\'\'">Cancel</button></div></div>';
 }
 async function saveNewBooking() {
-  const stops = RAPlan.order([...document.querySelectorAll(".nb_site:checked")].map(c => c.value));
-  const toWeb = {}; Object.keys(RAPlan.WEB_TO_TOUR).forEach(w => toWeb[RAPlan.WEB_TO_TOUR[w]] = w);
-  const b = {status: "requested", source: $("nb_src").value.trim() || "Phone", name: $("nb_name").value.trim(), contact: $("nb_contact").value.trim(), date: $("nb_date").value, time: $("nb_time").value,
-    guests: +$("nb_guests").value || 1, car: $("nb_car").value, hotel: $("nb_hotel").value.trim(), sites: stops.map(x => toWeb[x] || x), tourSites: stops, estMin: RAPlan.estimate(stops, D.cfg),
-    dest: "makkah", created: new Date().toISOString(), createdBy: session.email};
-  if (!b.date || !stops.length) return toast("Choose a date and at least one site");
+  const web = [...document.querySelectorAll(".nb_site:checked")].map(c => c.value);
+  const src = $("nb_src").value, agent = $("nb_agent").value.trim();
+  const b = {status: "requested", source: src === "Agent" && agent ? "Agent: " + agent : src, name: $("nb_name").value.trim(), contact: $("nb_contact").value.trim(), date: $("nb_date").value, time: $("nb_time").value,
+    guests: +$("nb_guests").value || 1, car: $("nb_car").value, hotel: $("nb_hotel").value.trim(), sites: web, tourSites: RAPlan.tourSites(web), estMin: RAPlan.estimateWeb(web, D.cfg) || 180,
+    message: $("nb_notes").value.trim(), dest: nbCity, created: new Date().toISOString(), createdBy: session.email};
+  if (!b.date || !web.length) return toast("Choose a date and at least one site");
+  if (src === "Agent" && !agent) return toast("Type the agent's name");
+  const cls = (D.cfg.classes || []).find(k => k.id === b.car);
+  if (cls && b.guests > cls.seats && !confirm(cls.name + " has " + cls.seats + " seats for " + b.guests + " guests. Add anyway?")) return;
   b.ref = "RA-" + Date.now().toString(36).slice(-4).toUpperCase() + Math.random().toString(36).slice(2, 4).toUpperCase();
-  try { await fs.set("bookings/" + b.ref, b); bkFilter = "requested"; toast("Booking added. Confirm it below to allocate a vehicle."); go("bookings"); } catch (e) { fail(e); }
+  try { await fs.set("bookings/" + b.ref, b); bkFilter = "requested"; toast("Booking " + b.ref + " added. Confirm it below to allocate a vehicle."); go("bookings"); } catch (e) { fail(e); }
 }
 
 // ---- Schedule: one row per vehicle, the day's trips as blocks
