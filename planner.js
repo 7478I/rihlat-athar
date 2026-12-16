@@ -6,11 +6,17 @@
     {id: "arafat", en: "Arafat · Jabal al-Rahmah", ar: "عرفات · جبل الرحمة", lat: 21.3549, lon: 39.984, img: "images/jabal-al-rahmah.jpg", visit: 40},
     {id: "muzdalifah", en: "Muzdalifah", ar: "مزدلفة", lat: 21.3861, lon: 39.9128, img: "images/muzdalifah.jpg", visit: 20},
     {id: "mina", en: "Mina", ar: "منى", lat: 21.4147, lon: 39.8789, img: "images/mina.jpg", visit: 25},
-    {id: "hira", en: "Jabal al-Nour · Cave of Hira", ar: "جبل النور · غار حراء", lat: 21.4577, lon: 39.8594, img: "images/jabal-al-nour.jpg", visit: 40}
+    {id: "hira", en: "Jabal al-Nour · Cave of Hira", ar: "جبل النور · غار حراء", lat: 21.4577, lon: 39.8594, img: "images/jabal-al-nour.jpg", visit: 40},
+    {id: "mualla", en: "Jannat al-Muʿalla", ar: "مقبرة المعلاة", lat: 21.4313, lon: 39.8293, img: "images/jannat-al-mualla.jpg", visit: 20},
+    {id: "jinn", en: "Masjid al-Jinn", ar: "مسجد الجن", lat: 21.4290, lon: 39.8284, img: "images/masjid-al-jinn.jpg", visit: 15},
+    {id: "aisha", en: "Masjid Aisha (al-Tanʿim)", ar: "مسجد عائشة (التنعيم)", lat: 21.4706, lon: 39.7848, img: "images/masjid-aisha.jpg", visit: 30},
+    {id: "nimrah", en: "Masjid Nimrah", ar: "مسجد نمرة", lat: 21.3534, lon: 39.9665, img: "images/mosque-night.jpg", visit: 20},
+    {id: "zubaida", en: "Canal of Zubaida", ar: "عين زبيدة", lat: 21.3610, lon: 39.9520, img: "images/mosque-night.jpg", visit: 15}
   ];
   var HOTEL = {lat: 21.4225, lon: 39.8262};
   // website site ids that are stops on the tablet tour
-  var WEB_TO_TOUR = {nour: "hira", rahmah: "arafat", thawr: "thawr", mina: "mina", muzdalifah: "muzdalifah"};
+  var WEB_TO_TOUR = {nour: "hira", rahmah: "arafat", thawr: "thawr", mina: "mina", muzdalifah: "muzdalifah",
+                     mualla: "mualla", jin: "jinn", aisha: "aisha", nimrah: "nimrah", zubaida: "zubaida"};
   function tourSites(webIds) { var o = []; (webIds || []).forEach(function (w) { var t = WEB_TO_TOUR[w]; if (t && o.indexOf(t) < 0) o.push(t); }); return order(o); }            // hotels around the Haram
   var DEFAULTS = {
     bufferMin: 30,              // between trips: traffic, cleaning, tablets reset

@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Back Office · Rihlat Aathaar</title>
 <link rel="icon" href="../images/icon-64.png">
-<script src="../planner.js?v=4"></script>
+<script src="../planner.js?v=5"></script>
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>
 :root{--navy:#0A1628;--deep:#0F1E35;--gold:#E3B955;--gold2:#E6CE96;--ivory:#F4EFE4;--paper:#FBF8F2;--ink:#1B2433;--muted:#6B7688;--line:#E4DCCB;--ok:#2E7D5B;--warn:#B7791F;--bad:#B23A3A}
@@ -102,7 +102,7 @@ html.dark pre{background:#050B16}
 <header>
   <img src="../images/logo-aathaar.png" alt="Rihlat Aathaar">
   <nav id="nav"></nav>
-  <div class="who"><span class="small" style="color:#6B7688" title="Back office version">v17.12 · 00:30</span><button class="b small" id="themeBtn" onclick="toggleTheme()" style="background:transparent;color:#E6CE96;border-color:rgba(227,185,85,.5)"></button><span id="who"></span><button class="b small" onclick="logout()">Sign out</button></div>
+  <div class="who"><span class="small" style="color:#6B7688" title="Back office version">v17.12 · 00:45</span><button class="b small" id="themeBtn" onclick="toggleTheme()" style="background:transparent;color:#E6CE96;border-color:rgba(227,185,85,.5)"></button><span id="who"></span><button class="b small" onclick="logout()">Sign out</button></div>
 </header>
 <main id="main"></main>
 </div>
@@ -118,7 +118,12 @@ const SITES = [
   {id:"arafat", en:"Arafat · Jabal al-Rahmah", ar:"عرفات · جبل الرحمة", lat:21.3549, lon:39.984},
   {id:"muzdalifah", en:"Muzdalifah", ar:"مزدلفة", lat:21.3861, lon:39.9128},
   {id:"mina", en:"Mina", ar:"منى", lat:21.4147, lon:39.8789},
-  {id:"hira", en:"Jabal al-Nour · Cave of Hira", ar:"جبل النور · غار حراء", lat:21.4577, lon:39.8594}
+  {id:"hira", en:"Jabal al-Nour · Cave of Hira", ar:"جبل النور · غار حراء", lat:21.4577, lon:39.8594},
+  {id:"mualla", en:"Jannat al-Muʿalla", ar:"مقبرة المعلاة", lat:21.4313, lon:39.8293},
+  {id:"jinn", en:"Masjid al-Jinn", ar:"مسجد الجن", lat:21.4290, lon:39.8284},
+  {id:"aisha", en:"Masjid Aisha (al-Tanʿim)", ar:"مسجد عائشة (التنعيم)", lat:21.4706, lon:39.7848},
+  {id:"nimrah", en:"Masjid Nimrah", ar:"مسجد نمرة", lat:21.3534, lon:39.9665},
+  {id:"zubaida", en:"Canal of Zubaida", ar:"عين زبيدة", lat:21.3610, lon:39.9520}
 ];
 const MAPLIBRE = "https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl";
 const MAP_STYLE = "https://tiles.openfreemap.org/styles/liberty";
