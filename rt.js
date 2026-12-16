@@ -1,4 +1,4 @@
-/* Rihlat Athar — tiny page runtime: fills a page template from its Component and re-renders on state changes. */
+/* Rihlat Aathaar — tiny page runtime: fills a page template from its Component and re-renders on state changes. */
 (function () {
   var esc = function (v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
   var look = function (scope, path) {
