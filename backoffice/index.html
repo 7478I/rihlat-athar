@@ -279,6 +279,16 @@ R.today = async function (quiet) {
     const tabs = D.tablets.filter(t => t.vehicle === vid);
     const vt = trips.filter(t => t.vehicle === vid);
     h += '<div class="card"><div class="row"><h3>' + esc(v.name || vid) + '</h3><span class="muted small">' + esc(v.plate || "") + (v.driver ? " · " + esc(v.driver) : "") + '</span><span class="sp"></span><span class="small"><span class="dot ' + (tabs.some(online) ? "on-dot" : "off-dot") + '"></span>' + tabs.filter(online).length + "/" + tabs.length + ' tablets</span></div>';
+    const cur = vt.find(t => { const s = tripStatus(t); return s === "progress" || s === "planned"; });
+    if (cur && tabs.length) {
+      const on = tabs.filter(t => t.tripId === cur._id).length, total = tabs.length;
+      const lag = tabs.filter(t => t.tripId !== cur._id);
+      h += '<div class="small" style="margin-top:8px;padding:8px 12px;border-radius:8px;background:' + (on === total ? "#E2F2EA;color:#1F6447" : "#FFF3D9;color:#8A5A0B") + '">'
+        + (on === total ? "✓ All " + total + " tablets have the " + esc(cur.time) + " route"
+           : "Route " + esc(cur.time) + " loaded on " + on + " of " + total + " tablets. Waiting: " + lag.map(t => esc(t.label || t.code) + (online(t) ? (t.tourRunning ? " (finishing previous tour)" : " (updating)") : " (offline)")).join(", ")
+             + (lag.some(t => online(t) && t.tourRunning) ? ' <button class="b small" onclick="sendCmd(\'vehicle\',\'' + esc(vid) + '\',\'end\')">End previous tour on all</button>' : ""))
+        + '</div>';
+    }
     h += vt.length ? '<table style="margin-top:10px">' + vt.map(t => { const s = tripStatus(t); return '<tr><td style="width:60px"><b>' + esc(t.time) + '</b></td><td>' + t.sites.map(siteName).map(esc).join(" → ") + '<div class="small muted">' + esc([t.hotel, t.guests ? t.guests + " guests" : "", t.ref].filter(Boolean).join(" · ")) + '</div><div class="small">' + tripProgress(t) + '</div></td><td>' + pill(s) + '</td></tr>'; }).join("") + '</table>' : '<p class="muted small">No trips planned today.</p>';
     h += '<div class="row" style="margin-top:12px"><button class="b small gold" onclick="trackSel=\'' + esc(vid) + '\';go(\'track\')">Track</button>' + (tabs.length ? cmdButtons("vehicle", vid) : "") + '</div>';
     h += '</div>';
@@ -458,16 +468,18 @@ R.fleet = async function (quiet) {
   for (const v of D.vehicles) h += '<tr><td><b>' + esc(v._id) + '</b></td><td>' + esc(v.name) + '</td><td>' + esc(v.plate) + '</td><td>' + esc(v.driver) + '</td><td>' + esc(v.phone) + '</td><td class="num">' + D.tablets.filter(t => t.vehicle === v._id).length + '</td><td style="white-space:nowrap"><button class="b small" onclick="vehForm(\'' + esc(v._id) + '\')">Edit</button> <button class="b small danger" onclick="delVeh(\'' + esc(v._id) + '\')">Delete</button></td></tr>';
   h += '</table></div>';
   const tabs = D.tablets.slice().sort((a, b) => (a.vehicle || "~").localeCompare(b.vehicle || "~") || (a.label || "").localeCompare(b.label || ""));
-  h += '<div class="card"><div class="row"><h3>Tablets</h3><span class="muted small">A new tablet appears here by itself the first time it connects. Assign it to a vehicle and give it a seat name.</span></div><table style="margin-top:10px"><tr><th>Tablet</th><th>Vehicle</th><th>Seat</th><th>Now</th><th class="num">Battery</th><th>Headphones</th><th>GPS</th><th>App</th><th>Last seen</th><th></th></tr>';
-  if (!tabs.length) h += '<tr><td colspan="10" class="muted">No tablets have connected yet.</td></tr>';
+  h += '<div class="card"><div class="row"><h3>Tablets</h3><span class="muted small">A new tablet appears here by itself the first time it connects. Tick several tablets to assign them to a vehicle in one go; seats are numbered automatically.</span></div>'
+    + '<div class="row" style="margin-top:12px;padding:10px 12px;background:var(--paper);border:1px solid var(--line);border-radius:10px"><label style="flex-direction:row;align-items:center;gap:8px;color:var(--ink)"><input type="checkbox" id="selAll" onchange="document.querySelectorAll(\'.tsel\').forEach(c=>c.checked=this.checked)"> Select all</label><span class="sp"></span><span class="small">Assign ticked tablets to</span><select id="bulkVeh">' + D.vehicles.map(v => '<option value="' + esc(v._id) + '">' + esc(v.name || v._id) + '</option>').join("") + '<option value="">— not assigned —</option></select><label style="flex-direction:row;align-items:center;gap:6px;color:var(--ink)"><input type="checkbox" id="bulkSeats" checked> number seats 1, 2, 3…</label><button class="b gold small" onclick="bulkAssign()">Assign</button></div>'
+    + '<table style="margin-top:10px"><tr><th></th><th>Tablet</th><th>Vehicle</th><th>Seat</th><th>Now</th><th class="num">Battery</th><th>Headphones</th><th>GPS</th><th>App</th><th>Last seen</th><th></th></tr>';
+  if (!tabs.length) h += '<tr><td colspan="11" class="muted">No tablets have connected yet.</td></tr>';
   for (const t of tabs) {
     const vsel = '<select onchange="assign(\'' + t._id + '\',{vehicle:this.value})"><option value="">— not assigned —</option>' + D.vehicles.map(v => '<option value="' + esc(v._id) + '"' + (v._id === t.vehicle ? " selected" : "") + '>' + esc(v.name || v._id) + '</option>').join("") + '</select>';
     const now = t.screen === "tour" ? (t.tourRunning ? (t.atSite ? "At " : "To ") + esc(t.site) + " (" + t.siteNo + "/" + t.siteCount + ")" : t.tourFinished ? "Tour finished" : "Tour screen") + (t.lang ? " · " + (LANGS[t.lang] || t.lang) : "") : t.screen === "feedback" ? "Feedback form" : t.screen === "language" ? "Choosing language" : "Welcome screen";
     const gps = t.gpsAcc == null || t.gpsAcc < 0 ? '<span class="muted">no fix</span>' : "±" + t.gpsAcc + " m";
-    h += '<tr><td><span class="dot ' + (online(t) ? "on-dot" : "off-dot") + '"></span><b>' + esc(t.code || t._id.slice(-6)) + '</b><div class="small muted">' + esc(t.model || "") + '</div></td><td>' + vsel + '</td><td><input style="width:90px" value="' + esc(t.label || "") + '" placeholder="Seat 1" onchange="assign(\'' + t._id + '\',{label:this.value.trim()})"></td><td>' + now + (t.feedbackQueued ? '<div class="small muted">' + t.feedbackQueued + ' feedback waiting</div>' : "") + '</td><td class="num">' + (t.battery == null || t.battery < 0 ? "" : t.battery + "%" + (t.charging ? " ⚡" : "")) + '</td><td>' + (t.headphones ? "Connected" : '<span class="muted">No</span>') + '</td><td>' + gps + '</td><td>' + esc(t.version || "") + '</td><td class="small">' + ago(t.lastSeen) + '</td><td><details><summary>Control ▾</summary><div style="display:flex;flex-direction:column;gap:6px;margin-top:6px">' + cmdButtons("tablet", t._id) + '<button class="b small danger" onclick="delTablet(\'' + t._id + '\')">Remove tablet</button></div></details></td></tr>';
+    h += '<tr><td><input type="checkbox" class="tsel" value="' + t._id + '"></td><td><span class="dot ' + (online(t) ? "on-dot" : "off-dot") + '"></span><b>' + esc(t.code || t._id.slice(-6)) + '</b><div class="small muted">' + esc(t.model || "") + '</div></td><td>' + vsel + '</td><td><input style="width:90px" value="' + esc(t.label || "") + '" placeholder="Seat 1" onchange="assign(\'' + t._id + '\',{label:this.value.trim()})"></td><td>' + now + (t.feedbackQueued ? '<div class="small muted">' + t.feedbackQueued + ' feedback waiting</div>' : "") + '</td><td class="num">' + (t.battery == null || t.battery < 0 ? "" : t.battery + "%" + (t.charging ? " ⚡" : "")) + '</td><td>' + (t.headphones ? "Connected" : '<span class="muted">No</span>') + '</td><td>' + gps + '</td><td>' + esc(t.version || "") + '</td><td class="small">' + ago(t.lastSeen) + '</td><td><details><summary>Control ▾</summary><div style="display:flex;flex-direction:column;gap:6px;margin-top:6px">' + cmdButtons("tablet", t._id) + '<button class="b small danger" onclick="delTablet(\'' + t._id + '\')">Remove tablet</button></div></details></td></tr>';
   }
   h += '</table></div>';
-  if (quiet && document.querySelector("#vehFormBox input, details[open]")) return;   // don't redraw while staff are typing or a menu is open
+  if (quiet && document.querySelector("#vehFormBox input, details[open], .tsel:checked")) return;   // don't redraw while staff are typing or a menu is open
   $("main").innerHTML = h;
 };
 function vehForm(id) {
@@ -481,6 +493,17 @@ async function saveVeh() {
 }
 async function delVeh(id) { if (D.tablets.some(t => t.vehicle === id)) return toast("Move or unassign its tablets first"); if (!confirm("Delete vehicle " + id + "?")) return; try { await fs.del("vehicles/" + id); go("fleet"); } catch (e) { fail(e); } }
 async function assign(id, o) { try { await fs.set("tablets/" + id, o); const t = D.tablets.find(x => x._id === id); Object.assign(t, o); toast("Saved. The tablet updates within about 30 seconds."); } catch (e) { fail(e); } }
+async function bulkAssign() {
+  const ids = [...document.querySelectorAll(".tsel:checked")].map(c => c.value);
+  if (!ids.length) return toast("Tick the tablets first");
+  const veh = $("bulkVeh").value, seats = $("bulkSeats").checked && veh;
+  const already = D.tablets.filter(t => t.vehicle === veh && !ids.includes(t._id)).length;
+  try {
+    await Promise.all(ids.map((id, i) => fs.set("tablets/" + id, seats ? {vehicle: veh, label: "Seat " + (already + i + 1)} : {vehicle: veh})));
+    toast(ids.length + " tablet(s) assigned" + (veh ? " to " + vehName(veh) + ". They load its trip within about 30 seconds." : ""));
+    go("fleet");
+  } catch (e) { fail(e); }
+}
 async function delTablet(id) { if (!confirm("Remove this tablet from the list? If it is still switched on it will reappear, unassigned.")) return; try { await fs.del("tablets/" + id); go("fleet"); } catch (e) { fail(e); } }
 
 // ---- Feedback
