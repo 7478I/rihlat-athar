@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Back Office · Rihlat Athar</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{--navy:#0A1628;--deep:#0F1E35;--gold:#C9A45C;--gold2:#E6CE96;--ivory:#F4EFE4;--paper:#FBF8F2;--ink:#1B2433;--muted:#6B7688;--line:#E4DCCB;--ok:#2E7D5B;--warn:#B7791F;--bad:#B23A3A}
+*{box-sizing:border-box}
+body{margin:0;font-family:Figtree,system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:15px}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:500;margin:0}
+h2{font-size:26px}h3{font-size:19px}
+.ar{font-family:Amiri,serif}
+header{background:var(--navy);color:var(--ivory);display:flex;align-items:center;gap:24px;padding:12px 28px;position:sticky;top:0;z-index:5}
+header img{height:44px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:none;border:0;color:#C8CFDA;font:inherit;padding:8px 14px;border-radius:20px;cursor:pointer}
+nav button.on{background:rgba(201,164,92,.18);color:var(--gold2)}
+header .who{margin-left:auto;font-size:13px;color:#9AA6B8;display:flex;gap:12px;align-items:center}
+main{max-width:1280px;margin:0 auto;padding:26px 28px 60px}
+.row{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.sp{flex:1}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:18px 0 26px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.kpi b{display:block;font-family:Newsreader,serif;font-size:32px;font-weight:500;color:var(--navy)}
+.kpi span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);text-align:left;font-weight:500;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:9px 10px;border-bottom:1px solid #F0EADF;vertical-align:top}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;white-space:nowrap}
+.p-planned{background:#EEF1F6;color:#3D4B63}.p-progress{background:#FFF3D9;color:#8A5A0B}.p-done{background:#E2F2EA;color:#1F6447}.p-cancelled{background:#F7E3E3;color:#8E2B2B}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.on-dot{background:var(--ok)}.off-dot{background:#C3C9D3}
+button.b,a.b{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 14px;border-radius:20px;cursor:pointer;text-decoration:none;white-space:nowrap}
+button.b:hover{border-color:var(--gold)}
+button.gold{background:var(--navy);color:var(--gold2);border-color:var(--navy)}
+button.danger{color:var(--bad)}
+button.small{padding:4px 10px;font-size:12px}
+input,select,textarea{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+label{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.muted{color:var(--muted)}.small{font-size:12px}
+.err{color:var(--bad);font-size:13px;min-height:18px}
+.sitepick{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.sitepick div{display:flex;gap:10px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.sitepick div.off{opacity:.55}
+.sitepick .n{width:22px;text-align:center;font-weight:600;color:var(--gold)}
+.bar{height:8px;background:var(--gold);border-radius:4px}
+.stars{color:var(--gold);letter-spacing:2px}
+.fb{border-top:1px solid #F0EADF;padding:12px 0}
+.veh{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:16px}
+.login{max-width:420px;margin:9vh auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:34px}
+.login img{height:70px;display:block;margin:0 auto 18px;background:var(--navy);padding:10px 18px;border-radius:12px}
+pre{background:var(--navy);color:var(--ivory);padding:14px;border-radius:10px;overflow:auto;font-size:12px;white-space:pre-wrap}
+.hide{display:none!important}
+details summary{list-style:none;display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:20px;padding:4px 12px;cursor:pointer}details summary::-webkit-details-marker{display:none}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:var(--gold2);padding:10px 20px;border-radius:22px;font-size:14px;z-index:9}
+</style>
+</head>
+<body>
+
+<div id="loginView" class="login">
+  <img src="../images/logo-en.png" alt="Rihlat Athar">
+  <h2 style="text-align:center;margin-bottom:6px">Back Office</h2>
+  <p class="muted small" style="text-align:center;margin-top:0">Staff sign-in</p>
+  <div id="cfgBox" class="hide" style="margin-bottom:16px">
+    <p class="small">First-time setup: paste the two values from your Firebase project settings.</p>
+    <label>Web API key<input id="cfgKey" autocomplete="off"></label><br>
+    <label>Project ID<input id="cfgProject" autocomplete="off"></label>
+  </div>
+  <label>Email<input id="email" type="email" autocomplete="username"></label><br>
+  <label>Password<input id="password" type="password" autocomplete="current-password"></label>
+  <p class="err" id="loginErr"></p>
+  <button class="b gold" style="width:100%" onclick="login()">Sign in</button>
+  <p style="text-align:center"><a href="#" class="small muted" onclick="toggleCfg();return false">Connection settings</a></p>
+</div>
+
+<div id="appView" class="hide">
+<header>
+  <img src="../images/logo-en.png" alt="Rihlat Athar">
+  <nav id="nav"></nav>
+  <div class="who"><span id="who"></span><button class="b small" onclick="logout()">Sign out</button></div>
+</header>
+<main id="main"></main>
+</div>
+
+<script>
+// ---------------------------------------------------------------- settings
+// Fill these two after creating the Firebase project (or enter them once on the sign-in page).
+const CONFIG = { apiKey: "AIzaSyCYhMzcFsFM_iS0Qh6m0kaLPweha4M6fIQ", projectId: "rihlat-athar" };
+
+// Sites in the tablet tour (ids must match tour.json on the tablets).
+const SITES = [
+  {id:"thawr", en:"Jabal Thawr", ar:"جبل ثور"},
+  {id:"arafat", en:"Arafat · Jabal al-Rahmah", ar:"عرفات · جبل الرحمة"},
+  {id:"muzdalifah", en:"Muzdalifah", ar:"مزدلفة"},
+  {id:"mina", en:"Mina", ar:"منى"},
+  {id:"hira", en:"Jabal al-Nour · Cave of Hira", ar:"جبل النور · غار حراء"}
+];
+const LANGS = {ar:"Arabic",en:"English",ur:"Urdu",id:"Indonesian",ms:"Malay",tr:"Turkish",bn:"Bengali",fr:"French"};
+const ONLINE_SEC = 90;
+
+function cfg() {
+  const s = JSON.parse(localStorage.getItem("ra_cfg") || "{}");
+  return {
+    apiKey: s.apiKey || CONFIG.apiKey, projectId: s.projectId || CONFIG.projectId,
+    authBase: s.authBase || "https://identitytoolkit.googleapis.com/v1",
+    tokenBase: s.tokenBase || "https://securetoken.googleapis.com/v1",
+    fsBase: s.fsBase || "https://firestore.googleapis.com/v1"
+  };
+}
+
+// ---------------------------------------------------------------- auth
+let session = JSON.parse(localStorage.getItem("ra_session") || "null");
+
+async function login() {
+  const err = document.getElementById("loginErr"); err.textContent = "";
+  const k = document.getElementById("cfgKey").value.trim(), p = document.getElementById("cfgProject").value.trim();
+  if (k || p) { const s = JSON.parse(localStorage.getItem("ra_cfg") || "{}"); if (k) s.apiKey = k; if (p) s.projectId = p; localStorage.setItem("ra_cfg", JSON.stringify(s)); }
+  const c = cfg();
+  if (!c.apiKey || !c.projectId) { toggleCfg(true); err.textContent = "Enter the Web API key and Project ID first."; return; }
+  const email = document.getElementById("email").value.trim(), password = document.getElementById("password").value;
+  if (!email || !password) { err.textContent = "Enter your email and password."; return; }
+  try {
+    const r = await fetch(c.authBase + "/accounts:signInWithPassword?key=" + c.apiKey, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({email, password, returnSecureToken:true})});
+    const j = await r.json();
+    if (!r.ok) { err.textContent = /INVALID|PASSWORD|EMAIL/.test(JSON.stringify(j)) ? "Wrong email or password." : "Sign-in failed: " + (j.error && j.error.message || r.status); return; }
+    session = {email: j.email || email, idToken: j.idToken, refresh: j.refreshToken, exp: Date.now() + (+j.expiresIn) * 1000};
+    localStorage.setItem("ra_session", JSON.stringify(session));
+    start();
+  } catch (e) { err.textContent = "Cannot reach the server. Check the connection settings and your internet."; }
+}
+function logout() { session = null; localStorage.removeItem("ra_session"); location.reload(); }
+function toggleCfg(force) {
+  const b = document.getElementById("cfgBox"); const c = cfg();
+  document.getElementById("cfgKey").value = c.apiKey; document.getElementById("cfgProject").value = c.projectId;
+  b.classList.toggle("hide", force === true ? false : !b.classList.contains("hide"));
+}
+async function token() {
+  if (session.exp - Date.now() > 60000) return session.idToken;
+  const c = cfg();
+  const r = await fetch(c.tokenBase + "/token?key=" + c.apiKey, {method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:"grant_type=refresh_token&refresh_token=" + encodeURIComponent(session.refresh)});
+  if (!r.ok) { logout(); throw new Error("session expired"); }
+  const j = await r.json();
+  session.idToken = j.id_token; session.refresh = j.refresh_token; session.exp = Date.now() + (+j.expires_in) * 1000;
+  localStorage.setItem("ra_session", JSON.stringify(session));
+  return session.idToken;
+}
+
+// ---------------------------------------------------------------- Firestore REST
+function docsUrl() { const c = cfg(); return c.fsBase + "/projects/" + c.projectId + "/databases/(default)/documents"; }
+function enc(v) {
+  if (v === null || v === undefined) return {nullValue: null};
+  if (typeof v === "boolean") return {booleanValue: v};
+  if (typeof v === "number") return Number.isInteger(v) ? {integerValue: String(v)} : {doubleValue: v};
+  if (Array.isArray(v)) return {arrayValue: {values: v.map(enc)}};
+  if (typeof v === "object") return {mapValue: {fields: encFields(v)}};
+  return {stringValue: String(v)};
+}
+function encFields(o) { const f = {}; for (const k in o) f[k] = enc(o[k]); return f; }
+function dec(v) {
+  if ("stringValue" in v) return v.stringValue;
+  if ("integerValue" in v) return +v.integerValue;
+  if ("doubleValue" in v) return v.doubleValue;
+  if ("booleanValue" in v) return v.booleanValue;
+  if ("timestampValue" in v) return v.timestampValue;
+  if ("arrayValue" in v) return (v.arrayValue.values || []).map(dec);
+  if ("mapValue" in v) return decFields(v.mapValue.fields || {});
+  return null;
+}
+function decFields(f) { const o = {}; for (const k in f) o[k] = dec(f[k]); return o; }
+function decDoc(d) { const o = decFields(d.fields || {}); o._id = d.name.split("/").pop(); return o; }
+
+async function api(method, path, body) {
+  const r = await fetch(docsUrl() + path, {method, headers:{"Content-Type":"application/json", Authorization:"Bearer " + await token()}, body: body ? JSON.stringify(body) : undefined});
+  const t = await r.text();
+  if (!r.ok) {
+    if (r.status === 403) throw new Error("Not allowed. Is this email in the staff list of the database rules?");
+    throw new Error("Server error " + r.status + ": " + t.slice(0, 200));
+  }
+  return t ? JSON.parse(t) : {};
+}
+const fs = {
+  async list(col) { let out = [], page = ""; do { const j = await api("GET", "/" + col + "?pageSize=300" + (page ? "&pageToken=" + page : "")); out = out.concat((j.documents || []).map(decDoc)); page = j.nextPageToken || ""; } while (page); return out; },
+  async range(col, field, from, to) {
+    const q = {structuredQuery:{from:[{collectionId:col}], where:{compositeFilter:{op:"AND", filters:[
+      {fieldFilter:{field:{fieldPath:field}, op:"GREATER_THAN_OR_EQUAL", value:{stringValue:from}}},
+      {fieldFilter:{field:{fieldPath:field}, op:"LESS_THAN_OR_EQUAL", value:{stringValue:to}}}]}}}};
+    const j = await api("POST", ":runQuery", q);
+    return j.filter(x => x.document).map(x => decDoc(x.document));
+  },
+  async create(col, obj) { return decDoc(await api("POST", "/" + col, {fields: encFields(obj)})); },
+  async set(path, obj) { const m = Object.keys(obj).map(k => "updateMask.fieldPaths=" + encodeURIComponent(k)).join("&"); return api("PATCH", "/" + path + "?" + m, {fields: encFields(obj)}); },
+  async del(path) { return api("DELETE", "/" + path); }
+};
+
+// ---------------------------------------------------------------- helpers
+const $ = id => document.getElementById(id);
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c])); }
+function today(offset) { const d = new Date(Date.now() + (offset || 0) * 864e5); return new Intl.DateTimeFormat("en-CA", {timeZone:"Asia/Riyadh"}).format(d); }
+function siteName(id) { const s = SITES.find(x => x.id === id); return s ? s.en : id; }
+function ago(ts) { if (!ts) return "never"; const s = Math.round((Date.now() - Date.parse(ts)) / 1000); if (s < 60) return s + " s ago"; if (s < 3600) return Math.round(s/60) + " min ago"; if (s < 86400) return Math.round(s/3600) + " h ago"; return Math.round(s/86400) + " d ago"; }
+function online(t) { return t.lastSeen && (Date.now() - Date.parse(t.lastSeen)) / 1000 < ONLINE_SEC; }
+function stars(n) { return "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n); }
+function money(n) { return (n || 0).toLocaleString("en-US", {maximumFractionDigits:0}); }
+function toast(m) { const t = document.createElement("div"); t.className = "toast"; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 3200); }
+function fail(e) { toast(e.message || String(e)); console.error(e); }
+
+// ---------------------------------------------------------------- data
+const D = {vehicles: [], tablets: [], trips: [], feedback: []};
+async function loadBase() { [D.vehicles, D.tablets] = await Promise.all([fs.list("vehicles"), fs.list("tablets")]); D.vehicles.sort((a,b) => a._id.localeCompare(b._id)); }
+function vehName(id) { const v = D.vehicles.find(x => x._id === id); return v ? (v.name || v._id) : (id || "—"); }
+
+function tripStatus(t) {
+  if (t.status === "cancelled") return "cancelled";
+  if (D.tablets.some(x => (x.doneTrips || []).includes(t._id))) return "done";
+  if (D.tablets.some(x => x.tripId === t._id && x.tourRunning && online(x))) return "progress";
+  return "planned";
+}
+const STATUS_LABEL = {planned:"Planned", progress:"In progress", done:"Completed", cancelled:"Cancelled"};
+function pill(s) { return '<span class="pill p-' + s + '">' + STATUS_LABEL[s] + '</span>'; }
+function tripProgress(t) {
+  const tabs = D.tablets.filter(x => x.tripId === t._id && x.tourRunning && online(x));
+  if (!tabs.length) return "";
+  const a = tabs[0];
+  return (a.atSite ? "At " : "Heading to ") + esc(a.site) + " (" + a.siteNo + " of " + a.siteCount + ")";
+}
+
+// ---------------------------------------------------------------- views
+const VIEWS = {today:"Today", trips:"Trips", fleet:"Fleet", feedback:"Feedback", reports:"Reports", setup:"Setup"};
+let view = "today", timer = null;
+function nav() { $("nav").innerHTML = Object.entries(VIEWS).map(([k, v]) => '<button class="' + (k === view ? "on" : "") + '" onclick="go(\'' + k + '\')">' + v + '</button>').join(""); }
+async function go(v) {
+  view = v; nav(); clearInterval(timer);
+  $("main").innerHTML = '<p class="muted">Loading…</p>';
+  try { await R[v](); } catch (e) { $("main").innerHTML = '<div class="card"><h3>Could not load</h3><p class="err">' + esc(e.message) + '</p></div>'; }
+  if (v === "today" || v === "fleet") timer = setInterval(async () => { try { D.tablets = await fs.list("tablets"); await R[v](true); } catch (e) {} }, 15000);
+}
+
+const R = {};
+
+// ---- Today
+R.today = async function (quiet) {
+  if (!quiet) await loadBase();
+  const d = today();
+  if (!quiet || !D._todayTrips) D._todayTrips = await fs.range("trips", "date", d, d);
+  const fb = await fs.range("feedback", "date", today(-30), d);
+  const trips = D._todayTrips.sort((a, b) => (a.time || "").localeCompare(b.time || ""));
+  const st = trips.map(tripStatus);
+  const on = D.tablets.filter(online).length;
+  const avg = fb.length ? (fb.reduce((s, f) => s + (f.rating || 0), 0) / fb.length).toFixed(1) : "—";
+  let h = '<div class="row"><h2>Today</h2><span class="muted">' + new Date().toLocaleDateString("en-GB", {timeZone:"Asia/Riyadh", weekday:"long", day:"numeric", month:"long"}) + '</span><span class="sp"></span><button class="b gold" onclick="go(\'trips\');setTimeout(()=>tripForm(),300)">+ New trip</button></div>';
+  h += '<div class="kpis">' + kpi(trips.filter((t,i) => st[i] !== "cancelled").length, "Trips today") + kpi(st.filter(s => s === "progress").length, "In progress") + kpi(st.filter(s => s === "done").length, "Completed")
+     + kpi(on + " / " + D.tablets.length, "Tablets online") + kpi(avg, "Rating, last 30 days") + '</div>';
+  h += '<div class="veh">';
+  const vids = [...new Set(D.vehicles.map(v => v._id).concat(trips.map(t => t.vehicle)))];
+  if (!vids.length) h += '<div class="card"><h3>No vehicles yet</h3><p class="muted">Add your vehicles under Fleet, then assign tablets to them.</p></div>';
+  for (const vid of vids) {
+    const v = D.vehicles.find(x => x._id === vid) || {};
+    const tabs = D.tablets.filter(t => t.vehicle === vid);
+    const vt = trips.filter(t => t.vehicle === vid);
+    h += '<div class="card"><div class="row"><h3>' + esc(v.name || vid) + '</h3><span class="muted small">' + esc(v.plate || "") + (v.driver ? " · " + esc(v.driver) : "") + '</span><span class="sp"></span><span class="small"><span class="dot ' + (tabs.some(online) ? "on-dot" : "off-dot") + '"></span>' + tabs.filter(online).length + "/" + tabs.length + ' tablets</span></div>';
+    h += vt.length ? '<table style="margin-top:10px">' + vt.map(t => { const s = tripStatus(t); return '<tr><td style="width:60px"><b>' + esc(t.time) + '</b></td><td>' + t.sites.map(siteName).map(esc).join(" → ") + '<div class="small muted">' + esc([t.hotel, t.guests ? t.guests + " guests" : "", t.ref].filter(Boolean).join(" · ")) + '</div><div class="small">' + tripProgress(t) + '</div></td><td>' + pill(s) + '</td></tr>'; }).join("") + '</table>' : '<p class="muted small">No trips planned today.</p>';
+    if (tabs.length) h += '<div class="row" style="margin-top:12px">' + cmdButtons("vehicle", vid) + '</div>';
+    h += '</div>';
+  }
+  h += '</div>';
+  $("main").innerHTML = h;
+};
+function kpi(v, l) { return '<div class="kpi"><b>' + esc(v) + '</b><span>' + esc(l) + '</span></div>'; }
+
+const CMDS = [["start","Start tour"],["next","Next point (test)"],["end","End tour"],["reload","Reload content"],["identify","Identify"]];
+function cmdButtons(kind, id) {
+  return CMDS.map(([a, l]) => '<button class="b small' + (a === "end" ? " danger" : "") + '" onclick="sendCmd(\'' + kind + '\',\'' + esc(id) + '\',\'' + a + '\')">' + l + '</button>').join("");
+}
+async function sendCmd(kind, id, action) {
+  const targets = kind === "vehicle" ? D.tablets.filter(t => t.vehicle === id) : D.tablets.filter(t => t._id === id);
+  if (action === "end" && !confirm("End the tour on " + targets.length + " tablet(s)? Guests return to the welcome screen.")) return;
+  try {
+    const cid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    await Promise.all(targets.map(t => fs.set("tablets/" + t._id, {cmd: {id: cid, action, at: new Date().toISOString(), by: session.email}})));
+    toast("Sent to " + targets.length + " tablet(s). They act within about 30 seconds.");
+  } catch (e) { fail(e); }
+}
+
+// ---- Trips
+let tripFrom = today(), tripTo = today(7);
+R.trips = async function () {
+  await loadBase();
+  D.trips = (await fs.range("trips", "date", tripFrom, tripTo)).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+  let h = '<div class="row"><h2>Trips</h2><span class="sp"></span><label>From<input type="date" id="tf" value="' + tripFrom + '"></label><label>To<input type="date" id="tt" value="' + tripTo + '"></label><button class="b" onclick="tripFrom=$(\'tf\').value;tripTo=$(\'tt\').value;go(\'trips\')">Show</button><button class="b gold" onclick="tripForm()">+ New trip</button></div>';
+  h += '<div id="tripFormBox"></div>';
+  h += '<div class="card" style="margin-top:16px"><table><tr><th>Date</th><th>Time</th><th>Vehicle</th><th>Sites</th><th>Hotel</th><th>Booking</th><th class="num">Guests</th><th class="num">Price (SAR)</th><th>Status</th><th></th></tr>';
+  if (!D.trips.length) h += '<tr><td colspan="10" class="muted">No trips in this period.</td></tr>';
+  for (const t of D.trips) h += '<tr><td>' + esc(t.date) + '</td><td>' + esc(t.time) + '</td><td>' + esc(vehName(t.vehicle)) + '</td><td>' + (t.sites || []).map(siteName).map(esc).join(" → ") + '</td><td>' + esc(t.hotel) + '</td><td>' + esc(t.ref) + '<div class="small muted">' + esc(t.source) + '</div></td><td class="num">' + esc(t.guests || "") + '</td><td class="num">' + (t.price ? money(t.price) : "") + '</td><td>' + pill(tripStatus(t)) + '</td><td style="white-space:nowrap"><button class="b small" onclick="tripForm(\'' + t._id + '\')">Edit</button> <button class="b small danger" onclick="delTrip(\'' + t._id + '\')">Delete</button></td></tr>';
+  $("main").innerHTML = h + '</table></div>';
+};
+
+let pick = [];
+function tripForm(id) {
+  const t = id ? D.trips.find(x => x._id === id) : {date: today(), time: "09:00", vehicle: (D.vehicles[0] || {})._id || "", sites: SITES.map(s => s.id), status: "planned", source: "Website"};
+  pick = SITES.map(s => s.id).sort((a, b) => { const ia = t.sites.indexOf(a), ib = t.sites.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); }).map(x => ({id: x, on: t.sites.includes(x)}));
+  const vopts = D.vehicles.map(v => '<option value="' + esc(v._id) + '"' + (v._id === t.vehicle ? " selected" : "") + '>' + esc(v.name || v._id) + '</option>').join("");
+  $("tripFormBox").innerHTML = '<div class="card" style="margin-top:16px"><h3>' + (id ? "Edit trip" : "New trip") + '</h3><div class="form" style="margin-top:14px">'
+    + '<label>Date<input type="date" id="f_date" value="' + esc(t.date) + '"></label>'
+    + '<label>Pick-up time<input type="time" id="f_time" value="' + esc(t.time) + '"></label>'
+    + '<label>Vehicle<select id="f_vehicle">' + (vopts || '<option value="">Add a vehicle under Fleet first</option>') + '</select></label>'
+    + '<label>Status<select id="f_status"><option value="planned">Planned</option><option value="cancelled"' + (t.status === "cancelled" ? " selected" : "") + '>Cancelled</option></select></label>'
+    + '<label>Hotel<input id="f_hotel" value="' + esc(t.hotel || "") + '"></label>'
+    + '<label>Booking reference<input id="f_ref" value="' + esc(t.ref || "") + '"></label>'
+    + '<label>Booked through<input id="f_source" list="srcs" value="' + esc(t.source || "") + '" placeholder="Website, or the agent\'s name"></label>'
+    + '<label>Guests<input type="number" min="1" id="f_guests" value="' + esc(t.guests || "") + '"></label>'
+    + '<label>Price (SAR)<input type="number" min="0" id="f_price" value="' + esc(t.price || "") + '"></label>'
+    + '<label style="grid-column:1/-1">Notes for the driver<input id="f_notes" value="' + esc(t.notes || "") + '"></label>'
+    + '</div><datalist id="srcs"><option>Website</option><option>Hotel concierge</option></datalist>'
+    + '<p class="small" style="margin:16px 0 0"><b>Sites and order</b> <span class="muted">— tick the sites the guests booked; use the arrows to set the order.</span></p><div class="sitepick" id="sitepick"></div>'
+    + '<p class="err" id="f_err"></p><div class="row"><button class="b gold" onclick="saveTrip(' + (id ? "'" + id + "'" : "") + ')">Save trip</button><button class="b" onclick="$(\'tripFormBox\').innerHTML=\'\'">Cancel</button></div></div>';
+  drawPick();
+  $("tripFormBox").scrollIntoView({behavior:"smooth"});
+}
+function drawPick() {
+  let n = 0;
+  $("sitepick").innerHTML = pick.map((p, i) => '<div class="' + (p.on ? "" : "off") + '"><span class="n">' + (p.on ? ++n : "") + '</span><input type="checkbox" ' + (p.on ? "checked" : "") + ' onchange="pick[' + i + '].on=this.checked;drawPick()"><span style="flex:1">' + esc(siteName(p.id)) + ' <span class="ar muted">' + esc((SITES.find(s => s.id === p.id) || {}).ar) + '</span></span><button class="b small" onclick="mv(' + i + ',-1)">↑</button><button class="b small" onclick="mv(' + i + ',1)">↓</button></div>').join("");
+}
+function mv(i, d) { const j = i + d; if (j < 0 || j >= pick.length) return; [pick[i], pick[j]] = [pick[j], pick[i]]; drawPick(); }
+async function saveTrip(id) {
+  const err = $("f_err"); err.textContent = "";
+  const sites = pick.filter(p => p.on).map(p => p.id);
+  const o = {date: $("f_date").value, time: $("f_time").value, vehicle: $("f_vehicle").value, status: $("f_status").value,
+    hotel: $("f_hotel").value.trim(), ref: $("f_ref").value.trim(), source: $("f_source").value.trim(),
+    guests: +$("f_guests").value || 0, price: +$("f_price").value || 0, notes: $("f_notes").value.trim(), sites,
+    updated: new Date().toISOString(), updatedBy: session.email};
+  if (!o.date || !o.time) return err.textContent = "Enter the date and pick-up time.";
+  if (!o.vehicle) return err.textContent = "Choose a vehicle (add one under Fleet first).";
+  if (!sites.length) return err.textContent = "Tick at least one site.";
+  try {
+    if (id) await fs.set("trips/" + id, o); else await fs.create("trips", o);
+    toast(id ? "Trip updated. Tablets pick it up within about 30 seconds." : "Trip saved. Tablets in " + vehName(o.vehicle) + " pick it up within about 30 seconds.");
+    go("trips");
+  } catch (e) { err.textContent = e.message; }
+}
+async function delTrip(id) { if (!confirm("Delete this trip? (To keep it in reports, edit it and mark it Cancelled instead.)")) return; try { await fs.del("trips/" + id); go("trips"); } catch (e) { fail(e); } }
+
+// ---- Fleet
+R.fleet = async function (quiet) {
+  if (!quiet) await loadBase();
+  let h = '<div class="row"><h2>Fleet</h2></div>';
+  h += '<div class="card" style="margin-top:16px"><div class="row"><h3>Vehicles</h3><span class="sp"></span><button class="b gold small" onclick="vehForm()">+ Add vehicle</button></div><div id="vehFormBox"></div><table style="margin-top:10px"><tr><th>Code</th><th>Name</th><th>Plate</th><th>Driver</th><th>Driver phone</th><th class="num">Tablets</th><th></th></tr>';
+  if (!D.vehicles.length) h += '<tr><td colspan="7" class="muted">No vehicles yet.</td></tr>';
+  for (const v of D.vehicles) h += '<tr><td><b>' + esc(v._id) + '</b></td><td>' + esc(v.name) + '</td><td>' + esc(v.plate) + '</td><td>' + esc(v.driver) + '</td><td>' + esc(v.phone) + '</td><td class="num">' + D.tablets.filter(t => t.vehicle === v._id).length + '</td><td style="white-space:nowrap"><button class="b small" onclick="vehForm(\'' + esc(v._id) + '\')">Edit</button> <button class="b small danger" onclick="delVeh(\'' + esc(v._id) + '\')">Delete</button></td></tr>';
+  h += '</table></div>';
+  const tabs = D.tablets.slice().sort((a, b) => (a.vehicle || "~").localeCompare(b.vehicle || "~") || (a.label || "").localeCompare(b.label || ""));
+  h += '<div class="card"><div class="row"><h3>Tablets</h3><span class="muted small">A new tablet appears here by itself the first time it connects. Assign it to a vehicle and give it a seat name.</span></div><table style="margin-top:10px"><tr><th>Tablet</th><th>Vehicle</th><th>Seat</th><th>Now</th><th class="num">Battery</th><th>Headphones</th><th>GPS</th><th>App</th><th>Last seen</th><th></th></tr>';
+  if (!tabs.length) h += '<tr><td colspan="10" class="muted">No tablets have connected yet.</td></tr>';
+  for (const t of tabs) {
+    const vsel = '<select onchange="assign(\'' + t._id + '\',{vehicle:this.value})"><option value="">— not assigned —</option>' + D.vehicles.map(v => '<option value="' + esc(v._id) + '"' + (v._id === t.vehicle ? " selected" : "") + '>' + esc(v.name || v._id) + '</option>').join("") + '</select>';
+    const now = t.screen === "tour" ? (t.tourRunning ? (t.atSite ? "At " : "To ") + esc(t.site) + " (" + t.siteNo + "/" + t.siteCount + ")" : t.tourFinished ? "Tour finished" : "Tour screen") + (t.lang ? " · " + (LANGS[t.lang] || t.lang) : "") : t.screen === "feedback" ? "Feedback form" : t.screen === "language" ? "Choosing language" : "Welcome screen";
+    const gps = t.gpsAcc == null || t.gpsAcc < 0 ? '<span class="muted">no fix</span>' : "±" + t.gpsAcc + " m";
+    h += '<tr><td><span class="dot ' + (online(t) ? "on-dot" : "off-dot") + '"></span><b>' + esc(t.code || t._id.slice(-6)) + '</b><div class="small muted">' + esc(t.model || "") + '</div></td><td>' + vsel + '</td><td><input style="width:90px" value="' + esc(t.label || "") + '" placeholder="Seat 1" onchange="assign(\'' + t._id + '\',{label:this.value.trim()})"></td><td>' + now + (t.feedbackQueued ? '<div class="small muted">' + t.feedbackQueued + ' feedback waiting</div>' : "") + '</td><td class="num">' + (t.battery == null || t.battery < 0 ? "" : t.battery + "%" + (t.charging ? " ⚡" : "")) + '</td><td>' + (t.headphones ? "Connected" : '<span class="muted">No</span>') + '</td><td>' + gps + '</td><td>' + esc(t.version || "") + '</td><td class="small">' + ago(t.lastSeen) + '</td><td><details><summary>Control ▾</summary><div style="display:flex;flex-direction:column;gap:6px;margin-top:6px">' + cmdButtons("tablet", t._id) + '<button class="b small danger" onclick="delTablet(\'' + t._id + '\')">Remove tablet</button></div></details></td></tr>';
+  }
+  h += '</table></div>';
+  if (quiet && document.querySelector("#vehFormBox input, details[open]")) return;   // don't redraw while staff are typing or a menu is open
+  $("main").innerHTML = h;
+};
+function vehForm(id) {
+  const v = id ? D.vehicles.find(x => x._id === id) : {};
+  $("vehFormBox").innerHTML = '<div class="form" style="margin:14px 0"><label>Code<input id="v_id" value="' + esc(id || "V" + String(D.vehicles.length + 1).padStart(2, "0")) + '"' + (id ? " disabled" : "") + '></label><label>Name<input id="v_name" value="' + esc(v.name || "") + '" placeholder="GMC Yukon 1"></label><label>Plate<input id="v_plate" value="' + esc(v.plate || "") + '"></label><label>Driver<input id="v_driver" value="' + esc(v.driver || "") + '"></label><label>Driver phone<input id="v_phone" value="' + esc(v.phone || "") + '"></label></div><div class="row"><button class="b gold small" onclick="saveVeh()">Save vehicle</button><button class="b small" onclick="$(\'vehFormBox\').innerHTML=\'\'">Cancel</button></div>';
+}
+async function saveVeh() {
+  const id = $("v_id").value.trim().toUpperCase().replace(/[^A-Z0-9-]/g, "");
+  if (!id) return toast("Enter a code such as V01");
+  try { await fs.set("vehicles/" + id, {name: $("v_name").value.trim(), plate: $("v_plate").value.trim(), driver: $("v_driver").value.trim(), phone: $("v_phone").value.trim()}); toast("Vehicle saved"); go("fleet"); } catch (e) { fail(e); }
+}
+async function delVeh(id) { if (D.tablets.some(t => t.vehicle === id)) return toast("Move or unassign its tablets first"); if (!confirm("Delete vehicle " + id + "?")) return; try { await fs.del("vehicles/" + id); go("fleet"); } catch (e) { fail(e); } }
+async function assign(id, o) { try { await fs.set("tablets/" + id, o); const t = D.tablets.find(x => x._id === id); Object.assign(t, o); toast("Saved. The tablet updates within about 30 seconds."); } catch (e) { fail(e); } }
+async function delTablet(id) { if (!confirm("Remove this tablet from the list? If it is still switched on it will reappear, unassigned.")) return; try { await fs.del("tablets/" + id); go("fleet"); } catch (e) { fail(e); } }
+
+// ---- Feedback
+let fbFrom = today(-30), fbTo = today(), fbVeh = "";
+R.feedback = async function () {
+  await loadBase();
+  let fb = (await fs.range("feedback", "date", fbFrom, fbTo)).sort((a, b) => (b.at || "").localeCompare(a.at || ""));
+  if (fbVeh) fb = fb.filter(f => f.vehicle === fbVeh);
+  const n = fb.length, avg = n ? fb.reduce((s, f) => s + f.rating, 0) / n : 0;
+  let h = '<div class="row"><h2>Guest feedback</h2><span class="sp"></span><label>From<input type="date" id="ff" value="' + fbFrom + '"></label><label>To<input type="date" id="ft" value="' + fbTo + '"></label><label>Vehicle<select id="fv"><option value="">All</option>' + D.vehicles.map(v => '<option value="' + esc(v._id) + '"' + (v._id === fbVeh ? " selected" : "") + '>' + esc(v.name || v._id) + '</option>').join("") + '</select></label><button class="b" onclick="fbFrom=$(\'ff\').value;fbTo=$(\'ft\').value;fbVeh=$(\'fv\').value;go(\'feedback\')">Show</button></div>';
+  h += '<div class="kpis">' + kpi(n, "Responses") + kpi(n ? avg.toFixed(2) : "—", "Average rating") + kpi(n ? Math.round(fb.filter(f => f.rating >= 4).length / n * 100) + "%" : "—", "Rated 4 or 5") + kpi(fb.filter(f => f.comment).length, "With a comment") + '</div>';
+  h += '<div class="row" style="align-items:flex-start">';
+  h += '<div class="card" style="flex:1;min-width:280px"><h3>Ratings</h3><table style="margin-top:8px">' + [5,4,3,2,1].map(r => { const c = fb.filter(f => f.rating === r).length; return '<tr><td class="stars" style="width:110px">' + stars(r) + '</td><td><div class="bar" style="width:' + (n ? c / n * 100 : 0) + '%"></div></td><td class="num" style="width:40px">' + c + '</td></tr>'; }).join("") + '</table></div>';
+  const bySite = {}; fb.forEach(f => { if (f.site) bySite[f.site] = (bySite[f.site] || 0) + 1; });
+  h += '<div class="card" style="flex:1;min-width:280px"><h3>Site that touched guests most</h3><table style="margin-top:8px">' + (Object.keys(bySite).length ? Object.entries(bySite).sort((a, b) => b[1] - a[1]).map(([s, c]) => '<tr><td>' + esc(siteName(s)) + '</td><td class="num">' + c + '</td></tr>').join("") : '<tr><td class="muted">No answers yet</td></tr>') + '</table></div>';
+  const byLang = {}; fb.forEach(f => { const l = f.lang || "?"; byLang[l] = byLang[l] || [0, 0]; byLang[l][0]++; byLang[l][1] += f.rating; });
+  h += '<div class="card" style="flex:1;min-width:280px"><h3>By language</h3><table style="margin-top:8px"><tr><th>Language</th><th class="num">Responses</th><th class="num">Average</th></tr>' + Object.entries(byLang).sort((a, b) => b[1][0] - a[1][0]).map(([l, v]) => '<tr><td>' + esc(LANGS[l] || l) + '</td><td class="num">' + v[0] + '</td><td class="num">' + (v[1] / v[0]).toFixed(1) + '</td></tr>').join("") + '</table></div></div>';
+  h += '<div class="card"><h3>Responses</h3>';
+  if (!n) h += '<p class="muted">No feedback in this period yet. It appears here after guests finish a tour.</p>';
+  for (const f of fb) h += '<div class="fb"><div class="row"><span class="stars">' + stars(f.rating) + '</span><span class="small muted">' + esc(new Date(f.at || f.date).toLocaleString("en-GB", {timeZone:"Asia/Riyadh", dateStyle:"medium", timeStyle:"short"})) + ' · ' + esc(vehName(f.vehicle)) + ' · ' + esc(LANGS[f.lang] || f.lang) + (f.site ? ' · Most touched by: ' + esc(siteName(f.site)) : "") + '</span></div>' + (f.comment ? '<p style="margin:6px 0 0" dir="auto">' + esc(f.comment) + '</p>' : "") + '</div>';
+  $("main").innerHTML = h + '</div>';
+};
+
+// ---- Reports
+let rpFrom = today(-30), rpTo = today();
+R.reports = async function () {
+  await loadBase();
+  const [trips, fb] = await Promise.all([fs.range("trips", "date", rpFrom, rpTo), fs.range("feedback", "date", rpFrom, rpTo)]);
+  D.trips = trips; D._rpFb = fb;
+  const rows = {};
+  const add = (k, t) => { const r = rows[k] = rows[k] || {trips:0, done:0, cancelled:0, guests:0, revenue:0, fb:0, rsum:0}; return r; };
+  for (const t of trips) { const r = add(t.vehicle); const s = tripStatus(t); if (s === "cancelled") { r.cancelled++; continue; } r.trips++; if (s === "done") r.done++; r.guests += t.guests || 0; r.revenue += t.price || 0; }
+  for (const f of fb) { const r = add(f.vehicle || "—"); r.fb++; r.rsum += f.rating; }
+  const tot = Object.values(rows).reduce((a, r) => { for (const k in r) a[k] = (a[k] || 0) + r[k]; return a; }, {});
+  let h = '<div class="row"><h2>Reports</h2><span class="sp"></span><label>From<input type="date" id="rf" value="' + rpFrom + '"></label><label>To<input type="date" id="rt" value="' + rpTo + '"></label><button class="b" onclick="rpFrom=$(\'rf\').value;rpTo=$(\'rt\').value;go(\'reports\')">Show</button><button class="b" onclick="csvTrips()">Download trips (CSV)</button><button class="b" onclick="csvFb()">Download feedback (CSV)</button></div>';
+  h += '<div class="kpis">' + kpi(tot.trips || 0, "Trips") + kpi(tot.done || 0, "Completed") + kpi(tot.guests || 0, "Guests") + kpi(money(tot.revenue), "Revenue, SAR") + kpi(tot.fb ? (tot.rsum / tot.fb).toFixed(2) : "—", "Average rating") + '</div>';
+  h += '<div class="card"><h3>By vehicle</h3><table style="margin-top:8px"><tr><th>Vehicle</th><th class="num">Trips</th><th class="num">Completed</th><th class="num">Cancelled</th><th class="num">Guests</th><th class="num">Revenue (SAR)</th><th class="num">Revenue / trip</th><th class="num">Feedback</th><th class="num">Avg rating</th></tr>';
+  for (const [k, r] of Object.entries(rows).sort()) h += '<tr><td>' + esc(vehName(k)) + '</td><td class="num">' + r.trips + '</td><td class="num">' + r.done + '</td><td class="num">' + r.cancelled + '</td><td class="num">' + r.guests + '</td><td class="num">' + money(r.revenue) + '</td><td class="num">' + (r.trips ? money(r.revenue / r.trips) : "") + '</td><td class="num">' + r.fb + '</td><td class="num">' + (r.fb ? (r.rsum / r.fb).toFixed(2) : "") + '</td></tr>';
+  h += '<tr style="font-weight:600"><td>Total</td><td class="num">' + (tot.trips || 0) + '</td><td class="num">' + (tot.done || 0) + '</td><td class="num">' + (tot.cancelled || 0) + '</td><td class="num">' + (tot.guests || 0) + '</td><td class="num">' + money(tot.revenue) + '</td><td class="num">' + (tot.trips ? money(tot.revenue / tot.trips) : "") + '</td><td class="num">' + (tot.fb || 0) + '</td><td class="num">' + (tot.fb ? (tot.rsum / tot.fb).toFixed(2) : "") + '</td></tr></table></div>';
+  const bySrc = {}; trips.filter(t => t.status !== "cancelled").forEach(t => { const k = t.source || "Not recorded"; const r = bySrc[k] = bySrc[k] || [0, 0, 0]; r[0]++; r[1] += t.guests || 0; r[2] += t.price || 0; });
+  h += '<div class="card"><h3>By booking channel</h3><table style="margin-top:8px"><tr><th>Booked through</th><th class="num">Trips</th><th class="num">Guests</th><th class="num">Revenue (SAR)</th></tr>' + Object.entries(bySrc).sort((a, b) => b[1][2] - a[1][2]).map(([k, r]) => '<tr><td>' + esc(k) + '</td><td class="num">' + r[0] + '</td><td class="num">' + r[1] + '</td><td class="num">' + money(r[2]) + '</td></tr>').join("") + '</table></div>';
+  const bySite = {}; trips.filter(t => t.status !== "cancelled").forEach(t => (t.sites || []).forEach(s => bySite[s] = (bySite[s] || 0) + 1));
+  h += '<div class="card"><h3>Sites booked</h3><table style="margin-top:8px"><tr><th>Site</th><th class="num">Trips including it</th></tr>' + Object.entries(bySite).sort((a, b) => b[1] - a[1]).map(([s, c]) => '<tr><td>' + esc(siteName(s)) + '</td><td class="num">' + c + '</td></tr>').join("") + '</table></div>';
+  $("main").innerHTML = h;
+};
+function csv(name, head, rows) {
+  const q = v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+  const b = new Blob(["﻿" + [head, ...rows].map(r => r.map(q).join(",")).join("\r\n")], {type:"text/csv"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name; a.click();
+}
+function csvTrips() { csv("trips_" + rpFrom + "_" + rpTo + ".csv", ["Date","Time","Vehicle","Sites","Hotel","Booking ref","Booked through","Guests","Price SAR","Status","Notes"], D.trips.map(t => [t.date, t.time, vehName(t.vehicle), (t.sites || []).map(siteName).join(" > "), t.hotel, t.ref, t.source, t.guests, t.price, STATUS_LABEL[tripStatus(t)], t.notes])); }
+function csvFb() { csv("feedback_" + rpFrom + "_" + rpTo + ".csv", ["Date","Time","Vehicle","Language","Rating","Most touched by","Comment"], (D._rpFb || []).map(f => [f.date, f.at, vehName(f.vehicle), LANGS[f.lang] || f.lang, f.rating, siteName(f.site || ""), f.comment])); }
+
+// ---- Setup
+R.setup = async function () {
+  const c = cfg();
+  const tabletCfg = JSON.stringify({apiKey: c.apiKey, projectId: c.projectId, intervalSec: 30}, null, 2);
+  let h = '<h2>Setup</h2>';
+  h += '<div class="card" style="margin-top:16px"><h3>Tablet connection file</h3><p class="small muted">Copy this onto each tablet as <b>backoffice.json</b> in the folder <code>Android/data/com.rihlatathar.guide/files/content/</code>, then open the staff menu and choose Reload content. (If these values are built into the app, you can skip this.)</p><pre>' + esc(tabletCfg) + '</pre><button class="b small" onclick="dl(\'backoffice.json\',' + esc(JSON.stringify(tabletCfg)) + ')">Download backoffice.json</button></div>';
+  h += '<div class="card"><h3>Connection</h3><p class="small">Project: <b>' + esc(c.projectId) + '</b><br>Signed in as: <b>' + esc(session.email) + '</b></p><button class="b small" onclick="localStorage.removeItem(\'ra_cfg\');logout()">Change connection settings</button></div>';
+  h += '<div class="card"><h3>Sites in the tour</h3><table style="margin-top:8px"><tr><th>#</th><th>Code</th><th>Name</th><th>Arabic</th></tr>' + SITES.map((s, i) => '<tr><td>' + (i + 1) + '</td><td>' + esc(s.id) + '</td><td>' + esc(s.en) + '</td><td class="ar">' + esc(s.ar) + '</td></tr>').join("") + '</table></div>';
+  $("main").innerHTML = h;
+};
+function dl(name, text) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], {type:"application/json"})); a.download = name; a.click(); }
+
+// ---------------------------------------------------------------- start
+function start() {
+  $("loginView").classList.add("hide"); $("appView").classList.remove("hide");
+  $("who").textContent = session.email;
+  go("today");
+}
+if (session) start(); else if (!cfg().apiKey) toggleCfg(true);
+document.addEventListener("keydown", e => { if (e.key === "Enter" && !$("loginView").classList.contains("hide")) login(); });
+</script>
+</body>
+</html>
