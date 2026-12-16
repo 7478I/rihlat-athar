@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Back Office · Rihlat Aathaar</title>
 <link rel="icon" href="../images/icon-64.png">
-<script src="../planner.js"></script>
+<script src="../planner.js?v=4"></script>
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>
 :root{--navy:#0A1628;--deep:#0F1E35;--gold:#E3B955;--gold2:#E6CE96;--ivory:#F4EFE4;--paper:#FBF8F2;--ink:#1B2433;--muted:#6B7688;--line:#E4DCCB;--ok:#2E7D5B;--warn:#B7791F;--bad:#B23A3A}
@@ -665,17 +665,24 @@ function tripForm(id) {
     + '<label style="grid-column:1/-1">Notes for the driver<input id="f_notes" value="' + esc(t.notes || "") + '"></label>'
     + '<label style="flex-direction:row;align-items:center;gap:8px;color:var(--ink)"><input type="checkbox" id="f_paid"' + (t.paid ? " checked" : "") + '> Paid</label>'
     + '</div><datalist id="srcs"><option>Website</option><option>Hotel concierge</option></datalist>'
-    + '<p class="small" style="margin:16px 0 0"><b>Tablet tour stops and order</b> <span class="muted">— tick the stops; use the arrows to set the order.</span></p><div class="sitepick" id="sitepick"></div>'
+    + '<p class="small" style="margin:16px 0 0"><b>Tablet tour stops, in order</b> <span class="muted">— use the arrows to change the order, ✕ to remove, + to add.</span></p><div class="sitepick" id="sitepick"></div>'
     + ((t.otherSites || []).length ? '<p class="small" style="margin:10px 0 0;color:#B7791F"><b>Also booked (not yet on the tablet tour):</b> ' + esc(t.otherSites.join(" · ")) + '</p>' : "")
     + '<p class="err" id="f_err"></p><div class="row"><button class="b gold" onclick="saveTrip(' + (id ? "'" + id + "'" : "") + ')">Save trip</button><button class="b" onclick="$(\'tripFormBox\').innerHTML=\'\'">Cancel</button></div></div>';
   drawPick();
   $("tripFormBox").scrollIntoView({behavior:"smooth"});
 }
+/** Only the chosen stops are listed (in visiting order); the others are offered as small "+ add" buttons. */
 function drawPick() {
-  let n = 0;
-  $("sitepick").innerHTML = pick.map((p, i) => '<div class="' + (p.on ? "" : "off") + '"><span class="n">' + (p.on ? ++n : "") + '</span><input type="checkbox" ' + (p.on ? "checked" : "") + ' onchange="pick[' + i + '].on=this.checked;drawPick()"><span style="flex:1">' + esc(siteName(p.id)) + ' <span class="ar muted">' + esc((SITES.find(s => s.id === p.id) || {}).ar) + '</span></span><button class="b small" onclick="mv(' + i + ',-1)">↑</button><button class="b small" onclick="mv(' + i + ',1)">↓</button></div>').join("");
+  const on = pick.filter(p => p.on), off = pick.filter(p => !p.on);
+  pick = on.concat(off);
+  let h = on.length ? on.map((p, i) => '<div><span class="n">' + (i + 1) + '</span><span style="flex:1">' + esc(siteName(p.id)) + ' <span class="ar muted">' + esc((SITES.find(s => s.id === p.id) || {}).ar) + '</span></span>'
+      + '<button class="b small" title="Earlier" onclick="mv(' + i + ',-1)">↑</button><button class="b small" title="Later" onclick="mv(' + i + ',1)">↓</button><button class="b small danger" title="Remove" onclick="pick[' + i + '].on=false;drawPick()">✕</button></div>').join("")
+    : '<p class="small muted" style="margin:4px 0">No tablet stops on this trip.</p>';
+  if (off.length) h += '<p class="small" style="margin:8px 0 0">' + off.map(p => '<button class="b small" style="margin:0 6px 6px 0" onclick="addStop(\'' + p.id + '\')">+ ' + esc(siteName(p.id)) + '</button>').join("") + '</p>';
+  $("sitepick").innerHTML = h;
 }
-function mv(i, d) { const j = i + d; if (j < 0 || j >= pick.length) return; [pick[i], pick[j]] = [pick[j], pick[i]]; drawPick(); }
+function addStop(id) { const p = pick.find(x => x.id === id); p.on = true; drawPick(); }
+function mv(i, d) { const on = pick.filter(p => p.on), j = i + d; if (j < 0 || j >= on.length) return; [on[i], on[j]] = [on[j], on[i]]; pick = on.concat(pick.filter(p => !p.on)); drawPick(); }
 async function saveTrip(id) {
   const err = $("f_err"); err.textContent = "";
   const sites = pick.filter(p => p.on).map(p => p.id);
