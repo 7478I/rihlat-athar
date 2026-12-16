@@ -102,7 +102,7 @@ html.dark pre{background:#050B16}
 <header>
   <img src="../images/logo-aathaar.png" alt="Rihlat Aathaar">
   <nav id="nav"></nav>
-  <div class="who"><button class="b small" id="themeBtn" onclick="toggleTheme()" style="background:transparent;color:#E6CE96;border-color:rgba(227,185,85,.5)"></button><span id="who"></span><button class="b small" onclick="logout()">Sign out</button></div>
+  <div class="who"><span class="small" style="color:#6B7688" title="Back office version">v17.12 · 00:30</span><button class="b small" id="themeBtn" onclick="toggleTheme()" style="background:transparent;color:#E6CE96;border-color:rgba(227,185,85,.5)"></button><span id="who"></span><button class="b small" onclick="logout()">Sign out</button></div>
 </header>
 <main id="main"></main>
 </div>
@@ -650,12 +650,17 @@ R.trips = async function () {
 
 let pick = [];
 async function fillOtherSites(id) {
-  const t = D.trips.find(x => x._id === id);
-  if (!t || !t.bookingId || (t.otherSites || []).length) return;
-  const bk = await fs.get1("bookings/" + t.bookingId);
-  if (!bk) return;
-  t.otherSites = (bk.sites || []).filter(x => !RAPlan.WEB_TO_TOUR[x]).map(x => WEB_SITES[x] || x);
-  if (t.otherSites.length && $("otherNote")) $("otherNote").innerHTML = '<b>Also booked (not yet on the tablet tour):</b> ' + esc(t.otherSites.join(" · "));
+  const t = D.trips.find(x => x._id === id), note = () => $("otherNote");
+  if (!t) return;
+  if (!t.bookingId) { if (!(t.otherSites || []).length && !(t.sites || []).length && note()) note().textContent = "This trip has no stops. Add them with the + buttons."; return; }
+  try {
+    const bk = await fs.get1("bookings/" + t.bookingId);
+    if (!bk) { if (note()) note().textContent = "Booking " + t.bookingId + " was not found."; return; }
+    t.otherSites = (bk.sites || []).filter(x => !RAPlan.WEB_TO_TOUR[x]).map(x => WEB_SITES[x] || x);
+    const all = (bk.sites || []).map(x => (WEB_SITES[x] || x) + (RAPlan.WEB_TO_TOUR[x] ? "" : " *"));
+    if (note()) note().innerHTML = '<b>Guest chose (booking ' + esc(t.bookingId) + '):</b> ' + esc(all.join(" · ") || "no sites recorded")
+      + (t.otherSites.length ? '<br><span class="small">* not yet a tablet stop: the driver takes the guests there; the tablets narrate only the tablet stops above.</span>' : "");
+  } catch (e) { if (note()) note().textContent = "Could not read the booking: " + e.message; }
 }
 function tripForm(id) {
   if (id) setTimeout(() => fillOtherSites(id), 0);
