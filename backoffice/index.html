@@ -77,6 +77,10 @@ html.dark .card,html.dark .kpi,html.dark .login,html.dark .vrow,html.dark input,
 html.dark button.gold{background:#E3B955;color:#0A1628;border-color:#E3B955}
 html.dark .kpi b{color:#E6CE96} html.dark td{border-bottom-color:#1C2840} html.dark .sitepick div{background:#0E182A}
 html.dark pre{background:#050B16}
+.card.alertbar{background:#FFF3D9;border-color:#E8C77A;color:#5C3D07}
+html.dark .card.alertbar{background:#3A2A0C;border-color:#B7862E;color:#F3D99A}
+html.dark .card.alertbar .small{color:#E6CE96}
+html.dark .p-planned{background:#24324A;color:#C9D4E6}html.dark .p-progress{background:#3A2A0C;color:#F3D99A}html.dark .p-done{background:#143426;color:#9FDDBE}html.dark .p-cancelled{background:#3D1A1A;color:#F0B4B4}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:var(--gold2);padding:10px 20px;border-radius:22px;font-size:14px;z-index:9}
 </style>
 </head>
@@ -102,7 +106,7 @@ html.dark pre{background:#050B16}
 <header>
   <img src="../images/logo-aathaar.png" alt="Rihlat Aathaar">
   <nav id="nav"></nav>
-  <div class="who"><span class="small" style="color:#6B7688" title="Back office version">v17.12 · 00:45</span><button class="b small" id="themeBtn" onclick="toggleTheme()" style="background:transparent;color:#E6CE96;border-color:rgba(227,185,85,.5)"></button><span id="who"></span><button class="b small" onclick="logout()">Sign out</button></div>
+  <div class="who"><span class="small" style="color:#6B7688" title="Back office version">v17.12 · 00:50</span><button class="b small" id="themeBtn" onclick="toggleTheme()" style="background:transparent;color:#E6CE96;border-color:rgba(227,185,85,.5)"></button><span id="who"></span><button class="b small" onclick="logout()">Sign out</button></div>
 </header>
 <main id="main"></main>
 </div>
@@ -301,7 +305,7 @@ R.today = async function (quiet) {
   const on = D.tablets.filter(online).length;
   const avg = fb.length ? (fb.reduce((s, f) => s + (f.rating || 0), 0) / fb.length).toFixed(1) : "—";
   let h = '<div class="row"><h2>Today</h2><span class="muted">' + new Date().toLocaleDateString("en-GB", {timeZone:"Asia/Riyadh", weekday:"long", day:"numeric", month:"long"}) + '</span><span class="sp"></span><button class="b gold" onclick="go(\'trips\');setTimeout(()=>tripForm(),300)">+ New trip</button></div>';
-  if (waiting) h += '<div class="card" style="margin-top:14px;background:#FFF3D9;border-color:#E8C77A;cursor:pointer" onclick="bkFilter=\'requested\';go(\'bookings\')"><b>' + waiting + ' booking request' + (waiting > 1 ? "s" : "") + ' waiting</b> <span class="small">— open Bookings to confirm and allocate a vehicle ›</span></div>';
+  if (waiting) h += '<div class="card alertbar" style="margin-top:14px;cursor:pointer" onclick="bkFilter=\'requested\';go(\'bookings\')"><b>' + waiting + ' booking request' + (waiting > 1 ? "s" : "") + ' waiting</b> <span class="small">— open Bookings to confirm and allocate a vehicle ›</span></div>';
   h += '<div class="kpis">' + kpi(trips.filter((t,i) => st[i] !== "cancelled").length, "Trips today") + kpi(st.filter(s => s === "progress").length, "In progress") + kpi(st.filter(s => s === "done").length, "Completed")
      + kpi(on + " / " + D.tablets.length, "Tablets online") + kpi(avg, "Rating, last 30 days") + '</div>';
   h += '<div class="veh">';
