@@ -649,7 +649,16 @@ R.trips = async function () {
 };
 
 let pick = [];
+async function fillOtherSites(id) {
+  const t = D.trips.find(x => x._id === id);
+  if (!t || !t.bookingId || (t.otherSites || []).length) return;
+  const bk = await fs.get1("bookings/" + t.bookingId);
+  if (!bk) return;
+  t.otherSites = (bk.sites || []).filter(x => !RAPlan.WEB_TO_TOUR[x]).map(x => WEB_SITES[x] || x);
+  if (t.otherSites.length && $("otherNote")) $("otherNote").innerHTML = '<b>Also booked (not yet on the tablet tour):</b> ' + esc(t.otherSites.join(" · "));
+}
 function tripForm(id) {
+  if (id) setTimeout(() => fillOtherSites(id), 0);
   const t = id ? D.trips.find(x => x._id === id) : {date: today(), time: "09:00", vehicle: (D.vehicles[0] || {})._id || "", sites: SITES.map(s => s.id), status: "planned", source: "Website"};
   pick = SITES.map(s => s.id).sort((a, b) => { const ia = t.sites.indexOf(a), ib = t.sites.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); }).map(x => ({id: x, on: t.sites.includes(x)}));
   const vopts = D.vehicles.map(v => '<option value="' + esc(v._id) + '"' + (v._id === t.vehicle ? " selected" : "") + '>' + esc(v.name || v._id) + '</option>').join("");
@@ -667,7 +676,7 @@ function tripForm(id) {
     + '<label style="flex-direction:row;align-items:center;gap:8px;color:var(--ink)"><input type="checkbox" id="f_paid"' + (t.paid ? " checked" : "") + '> Paid</label>'
     + '</div><datalist id="srcs"><option>Website</option><option>Hotel concierge</option></datalist>'
     + '<p class="small" style="margin:16px 0 0"><b>Tablet tour stops, in order</b> <span class="muted">— use the arrows to change the order, ✕ to remove, + to add.</span></p><div class="sitepick" id="sitepick"></div>'
-    + ((t.otherSites || []).length ? '<p class="small" style="margin:10px 0 0;color:#B7791F"><b>Also booked (not yet on the tablet tour):</b> ' + esc(t.otherSites.join(" · ")) + '</p>' : "")
+    + '<p class="small" id="otherNote" style="margin:10px 0 0;color:#B7791F">' + ((t.otherSites || []).length ? '<b>Also booked (not yet on the tablet tour):</b> ' + esc(t.otherSites.join(" · ")) : "") + '</p>'
     + '<p class="err" id="f_err"></p><div class="row"><button class="b gold" onclick="saveTrip(' + (id ? "'" + id + "'" : "") + ')">Save trip</button><button class="b" onclick="$(\'tripFormBox\').innerHTML=\'\'">Cancel</button></div></div>';
   drawPick();
   $("tripFormBox").scrollIntoView({behavior:"smooth"});
@@ -695,7 +704,13 @@ async function saveTrip(id) {
   if (!o.date || !o.time) return err.textContent = "Enter the date and pick-up time.";
   if (!o.vehicle) return err.textContent = "Choose a vehicle (add one under Fleet first).";
   const t0 = id ? D.trips.find(x => x._id === id) : null;
-  if (!sites.length && !(t0 && (t0.otherSites || []).length)) return err.textContent = "Tick at least one site.";
+  // a trip from a booking whose sites are not tablet stops yet: recover them from the booking
+  if (t0 && t0.bookingId && !(t0.otherSites || []).length) {
+    const bk = await fs.get1("bookings/" + t0.bookingId);
+    if (bk) { t0.otherSites = (bk.sites || []).filter(x => !RAPlan.WEB_TO_TOUR[x]).map(x => WEB_SITES[x] || x); o.otherSites = t0.otherSites; }
+  }
+  if (!sites.length && !(t0 && (t0.otherSites || []).length)) return err.textContent = "Add at least one stop with the + buttons.";
+  if (t0 && (t0.otherSites || []).length) o.otherSites = t0.otherSites;
   const extraMin = ((t0 && t0.otherSites) || []).length * 30;
   o.durationMin = (sites.length ? RAPlan.estimate(sites, D.cfg) : 30) + extraMin;
   if (o.status !== "cancelled") {
