@@ -80,6 +80,8 @@ html.dark pre{background:#050B16}
 .card.alertbar{background:#FFF3D9;border-color:#E8C77A;color:#5C3D07}
 html.dark .card.alertbar{background:#3A2A0C;border-color:#B7862E;color:#F3D99A}
 html.dark .card.alertbar .small{color:#E6CE96}
+.okbar{background:#E2F2EA;color:#1F6447}.warnbar{background:#FFF3D9;color:#8A5A0B}
+html.dark .okbar{background:#143426;color:#9FDDBE}html.dark .warnbar{background:#3A2A0C;color:#F3D99A}
 html.dark .p-planned{background:#24324A;color:#C9D4E6}html.dark .p-progress{background:#3A2A0C;color:#F3D99A}html.dark .p-done{background:#143426;color:#9FDDBE}html.dark .p-cancelled{background:#3D1A1A;color:#F0B4B4}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:var(--gold2);padding:10px 20px;border-radius:22px;font-size:14px;z-index:9}
 </style>
@@ -106,7 +108,7 @@ html.dark .p-planned{background:#24324A;color:#C9D4E6}html.dark .p-progress{back
 <header>
   <img src="../images/logo-aathaar.png" alt="Rihlat Aathaar">
   <nav id="nav"></nav>
-  <div class="who"><span class="small" style="color:#6B7688" title="Back office version">v17.12 · 01:00</span><button class="b small" id="themeBtn" onclick="toggleTheme()" style="background:transparent;color:#E6CE96;border-color:rgba(227,185,85,.5)"></button><span id="who"></span><button class="b small" onclick="logout()">Sign out</button></div>
+  <div class="who"><span class="small" style="color:#6B7688" title="Back office version">v17.12 · 01:15</span><button class="b small" id="themeBtn" onclick="toggleTheme()" style="background:transparent;color:#E6CE96;border-color:rgba(227,185,85,.5)"></button><span id="who"></span><button class="b small" onclick="logout()">Sign out</button></div>
 </header>
 <main id="main"></main>
 </div>
@@ -320,11 +322,16 @@ R.today = async function (quiet) {
     if (cur && tabs.length) {
       const on = tabs.filter(t => t.tripId === cur._id).length, total = tabs.length;
       const lag = tabs.filter(t => t.tripId !== cur._id);
-      h += '<div class="small" style="margin-top:8px;padding:8px 12px;border-radius:8px;background:' + (on === total ? "#E2F2EA;color:#1F6447" : "#FFF3D9;color:#8A5A0B") + '">'
+      h += '<div class="small ' + (on === total ? "okbar" : "warnbar") + '" style="margin-top:8px;padding:8px 12px;border-radius:8px">'
         + (on === total ? "✓ All " + total + " tablets have the " + esc(cur.time) + " route"
            : "Route " + esc(cur.time) + " loaded on " + on + " of " + total + " tablets. Waiting: " + lag.map(t => esc(t.label || t.code) + (online(t) ? (t.tourRunning ? " (finishing previous tour)" : " (updating)") : " (offline)")).join(", ")
              + (lag.some(t => online(t) && t.tourRunning) ? ' <button class="b small" onclick="sendCmd(\'vehicle\',\'' + esc(vid) + '\',\'end\')">End previous tour on all</button>' : ""))
         + '</div>';
+    }
+    if (tabs.length) {
+      const plans = [...new Set(tabs.map(t => t.plan === undefined ? "?" : (t.plan || "")))];
+      const show = p => p === "?" ? "unknown (tablet app older than 0.17)" : p ? p.split(",").map(siteName).map(esc).join(" → ") : "full tour (no plan)";
+      h += '<div class="small muted" style="margin-top:6px">Tablets now hold: ' + plans.map(show).join(" <b>|</b> ") + (cur ? "" : " — no trip today, so they keep their last route") + '</div>';
     }
     h += vt.length ? '<table style="margin-top:10px">' + vt.map(t => { const s = tripStatus(t); return '<tr><td style="width:60px"><b>' + esc(t.time) + '</b></td><td>' + t.sites.map(siteName).map(esc).join(" → ") + '<div class="small muted">' + esc([t.hotel, t.guests ? t.guests + " guests" : "", t.ref].filter(Boolean).join(" · ")) + '</div><div class="small">' + tripProgress(t) + '</div></td><td>' + pill(s) + '</td></tr>'; }).join("") + '</table>' : '<p class="muted small">No trips planned today.</p>';
     h += '<div class="row" style="margin-top:12px"><button class="b small gold" onclick="trackSel=\'' + esc(vid) + '\';go(\'track\')">Track</button>' + (tabs.length ? cmdButtons("vehicle", vid) : "") + '</div>';
