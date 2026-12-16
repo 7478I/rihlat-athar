@@ -487,6 +487,7 @@ function bookingCard(b) {
     const t = (D.dayTrips[b.date] || []).find(x => x._id === b.tripId) || {};
     h += '<div class="row" style="margin-top:14px;padding:12px;background:var(--paper);border-radius:10px"><span><b>' + esc(vehName(b.vehicle)) + '</b> at ' + esc(b.time) + (b.price ? ' · SAR ' + money(b.price) : "") + '</span>'
       + '<label style="flex-direction:row;align-items:center;gap:6px;color:var(--ink)"><input type="checkbox"' + (t.paid ? " checked" : "") + ' onchange="setPaid(\'' + esc(b.tripId) + '\',this.checked)"> Paid</label><span class="sp"></span>'
+      + '<button class="b small gold" onclick="tripFrom=tripTo=\'' + esc(b.date) + '\';go(\'trips\');setTimeout(()=>tripForm(\'' + esc(b.tripId) + '\'),500)">Change vehicle or time</button>'
       + '<button class="b small" onclick="schedDate=\'' + esc(b.date) + '\';go(\'schedule\')">Open schedule</button>'
       + '<button class="b small danger" onclick="cancelBooking(\'' + esc(b._id) + '\')">Cancel booking</button></div>';
   } else if (b.reason) h += '<p class="small muted">Reason: ' + esc(b.reason) + '</p>';
@@ -706,6 +707,7 @@ async function saveTrip(id) {
   try {
     const before = id ? D.trips.find(t => t._id === id) : null;
     if (id) await fs.set("trips/" + id, o); else await fs.create("trips", o);
+    if (before && before.bookingId) await fs.set("bookings/" + before.bookingId, {vehicle: o.vehicle, time: o.time, date: o.date, price: o.price, status: o.status === "cancelled" ? "cancelled" : "confirmed"});
     await publishBusy(o.date); if (before && before.date !== o.date) await publishBusy(before.date);
     toast(id ? "Trip updated. Tablets pick it up within about 30 seconds." : "Trip saved. Tablets in " + vehName(o.vehicle) + " pick it up within about 30 seconds.");
     go("trips");
