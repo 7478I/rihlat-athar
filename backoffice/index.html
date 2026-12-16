@@ -469,7 +469,8 @@ function bookingCard(b) {
   const st = BSTATUS[b.status] || [b.status, "p-planned"];
   const web = (b.sites || []).map(x => WEB_SITES[x] || siteName(x));
   const stops = (b.tourSites || []);
-  const extras = [b.wheelchair ? "Wheelchair assistance" : "", b.childSeats ? "Child seats" : "", b.lang ? b.lang + "-speaking guide" : "", b.party ? {suite: "Couple or solo", villa: "Family", vip: "Big group"}[b.party] || "" : ""].filter(Boolean);
+  const extras = [b.wheelchair ? "Wheelchair assistance" : "", b.childSeats ? "Child seats" : "", b.lang ? b.lang + "-speaking guide" : ""].filter(Boolean);
+  const other = (b.sites || []).filter(x => !RAPlan.WEB_TO_TOUR[x]).map(x => WEB_SITES[x] || x);
   const contactLink = waLink(b.contact, "Assalamu alaikum. This is Rihlat Aathaar about your booking " + b.ref + ".");
   let h = '<div class="card" id="bk_' + esc(b._id) + '"><div class="row"><h3>' + esc(b.ref || b._id) + '</h3><span class="pill ' + st[1] + '">' + st[0] + '</span><span class="small muted">' + esc(b.source || "Website") + ' · received ' + ago(b.created) + '</span><span class="sp"></span>'
     + (contactLink ? '<a class="b small" target="_blank" rel="noopener" href="' + esc(contactLink) + '">Message guest</a>' : "") + '</div>';
@@ -479,6 +480,7 @@ function bookingCard(b) {
     + kv("Tour length", hours(b.estMin)) + '</div>';
   h += '<p class="small" style="margin:12px 0 0"><b>Sites chosen:</b> ' + esc(web.join(" · ") || "—") + '</p>';
   if (stops.length) h += '<p class="small" style="margin:4px 0 0"><b>Tablet route:</b> ' + stops.map(siteName).map(esc).join(" → ") + '</p>';
+  if (other.length) h += '<p class="small" style="margin:4px 0 0;color:#B7791F"><b>Not yet on the tablet tour:</b> ' + esc(other.join(" · ")) + (stops.length ? ' (the driver takes the guests there; the tablets narrate the other stops)' : ' (the driver takes the guests there; the tablets show the welcome and road stories only)') + '</p>';
   if (extras.length) h += '<p class="small muted" style="margin:4px 0 0">' + esc(extras.join(" · ")) + '</p>';
   if (b.status === "requested") h += allocPanel(b);
   else if (b.status === "confirmed") {
@@ -533,7 +535,8 @@ async function confirmBooking(id) {
   if (clash && !confirm(vehName(vehicle) + " is busy " + RAPlan.toTime(clash.s) + "–" + RAPlan.toTime(clash.e) + ". Confirm anyway?")) return;
   const extras = [b.wheelchair ? "Wheelchair assistance" : "", b.childSeats ? "Child seats" : "", note].filter(Boolean).join(" · ");
   try {
-    const trip = await fs.create("trips", {date: b.date, time, vehicle, status: "planned", sites: b.tourSites || [], hotel: b.hotel || "", ref: b.ref || id,
+    const otherSites = (b.sites || []).filter(x => !RAPlan.WEB_TO_TOUR[x]).map(x => WEB_SITES[x] || x);
+    const trip = await fs.create("trips", {date: b.date, time, vehicle, status: "planned", sites: b.tourSites || [], otherSites, hotel: b.hotel || "", ref: b.ref || id,
       source: b.source || "Website", guests: b.guests || 0, price, notes: extras, bookingId: id, durationMin: dur, paid: false,
       updated: new Date().toISOString(), updatedBy: session.email});
     await fs.set("bookings/" + id, {status: "confirmed", tripId: trip._id, vehicle, time, price, confirmedBy: session.email, confirmedAt: new Date().toISOString()});
@@ -640,7 +643,7 @@ R.trips = async function () {
   h += '<div id="tripFormBox"></div>';
   h += '<div class="card" style="margin-top:16px"><table><tr><th>Date</th><th>Time</th><th>Vehicle</th><th>Sites</th><th>Hotel</th><th>Booking</th><th class="num">Guests</th><th class="num">Price (SAR)</th><th>Status</th><th></th></tr>';
   if (!D.trips.length) h += '<tr><td colspan="10" class="muted">No trips in this period.</td></tr>';
-  for (const t of D.trips) h += '<tr><td>' + esc(t.date) + '</td><td>' + esc(t.time) + '</td><td>' + esc(vehName(t.vehicle)) + '</td><td>' + (t.sites || []).map(siteName).map(esc).join(" → ") + '</td><td>' + esc(t.hotel) + '</td><td>' + esc(t.ref) + '<div class="small muted">' + esc(t.source) + '</div></td><td class="num">' + esc(t.guests || "") + '</td><td class="num">' + (t.price ? money(t.price) : "") + '</td><td>' + pill(tripStatus(t)) + '</td><td style="white-space:nowrap"><button class="b small" onclick="tripForm(\'' + t._id + '\')">Edit</button> <button class="b small danger" onclick="delTrip(\'' + t._id + '\')">Delete</button></td></tr>';
+  for (const t of D.trips) h += '<tr><td>' + esc(t.date) + '</td><td>' + esc(t.time) + '</td><td>' + esc(vehName(t.vehicle)) + '</td><td>' + (t.sites || []).map(siteName).map(esc).join(" → ") + ((t.otherSites || []).length ? '<div class="small" style="color:#B7791F">+ ' + esc(t.otherSites.join(" · ")) + '</div>' : "") + '</td><td>' + esc(t.hotel) + '</td><td>' + esc(t.ref) + '<div class="small muted">' + esc(t.source) + '</div></td><td class="num">' + esc(t.guests || "") + '</td><td class="num">' + (t.price ? money(t.price) : "") + '</td><td>' + pill(tripStatus(t)) + '</td><td style="white-space:nowrap"><button class="b small" onclick="tripForm(\'' + t._id + '\')">Edit</button> <button class="b small danger" onclick="delTrip(\'' + t._id + '\')">Delete</button></td></tr>';
   $("main").innerHTML = h + '</table></div>';
 };
 
@@ -662,7 +665,8 @@ function tripForm(id) {
     + '<label style="grid-column:1/-1">Notes for the driver<input id="f_notes" value="' + esc(t.notes || "") + '"></label>'
     + '<label style="flex-direction:row;align-items:center;gap:8px;color:var(--ink)"><input type="checkbox" id="f_paid"' + (t.paid ? " checked" : "") + '> Paid</label>'
     + '</div><datalist id="srcs"><option>Website</option><option>Hotel concierge</option></datalist>'
-    + '<p class="small" style="margin:16px 0 0"><b>Sites and order</b> <span class="muted">— tick the sites the guests booked; use the arrows to set the order.</span></p><div class="sitepick" id="sitepick"></div>'
+    + '<p class="small" style="margin:16px 0 0"><b>Tablet tour stops and order</b> <span class="muted">— tick the stops; use the arrows to set the order.</span></p><div class="sitepick" id="sitepick"></div>'
+    + ((t.otherSites || []).length ? '<p class="small" style="margin:10px 0 0;color:#B7791F"><b>Also booked (not yet on the tablet tour):</b> ' + esc(t.otherSites.join(" · ")) + '</p>' : "")
     + '<p class="err" id="f_err"></p><div class="row"><button class="b gold" onclick="saveTrip(' + (id ? "'" + id + "'" : "") + ')">Save trip</button><button class="b" onclick="$(\'tripFormBox\').innerHTML=\'\'">Cancel</button></div></div>';
   drawPick();
   $("tripFormBox").scrollIntoView({behavior:"smooth"});
@@ -682,7 +686,10 @@ async function saveTrip(id) {
     updated: new Date().toISOString(), updatedBy: session.email};
   if (!o.date || !o.time) return err.textContent = "Enter the date and pick-up time.";
   if (!o.vehicle) return err.textContent = "Choose a vehicle (add one under Fleet first).";
-  if (!sites.length) return err.textContent = "Tick at least one site.";
+  const t0 = id ? D.trips.find(x => x._id === id) : null;
+  if (!sites.length && !(t0 && (t0.otherSites || []).length)) return err.textContent = "Tick at least one site.";
+  const extraMin = ((t0 && t0.otherSites) || []).length * 30;
+  o.durationMin = (sites.length ? RAPlan.estimate(sites, D.cfg) : 30) + extraMin;
   if (o.status !== "cancelled") {
     const others = (await fs.range("trips", "date", o.date, o.date)).filter(t => t._id !== id);
     const busy = RAPlan.busyFromTrips(others, fleetForPlan(), D.cfg);
