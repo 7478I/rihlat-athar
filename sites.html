@@ -24,7 +24,7 @@
 <noscript><style>.hs-pin{position:relative;height:auto}.hs-view{overflow-x:auto;min-height:640px}.hs-track{position:relative}.hs-p{opacity:1;transform:none}.hs-hint,.hs-scrub{display:none}</style></noscript>
 <style>
 /* ---------- Sacred Sites: one long horizontal journey ---------- */
-.p-sites{--gold:#C9A45C;--gold2:#E6CE96;--cream:#F4EFE4;--mute:#A9B4C4;--ink:#0A1628}
+.p-sites{--gold:#E3B955;--gold2:#E6CE96;--cream:#F4EFE4;--mute:#A9B4C4;--ink:#0A1628}
 .p-sites #root{background:#0A1628;color:var(--cream);font-family:Figtree,sans-serif;overflow-x:clip}
 .hs-top{position:relative;background:radial-gradient(ellipse at 70% -10%,rgba(110,31,46,.35) 0%,rgba(10,22,40,0) 55%),#0A1628}
 .hs-top header{position:relative;z-index:3;box-sizing:border-box}
@@ -38,11 +38,11 @@
 .hs-pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;box-sizing:border-box;padding:18px 0 22px;overflow:hidden;background:linear-gradient(180deg,#0A1628 0%,#0B1626 60%,#140F18 100%)}
 .hs-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:0 6vw}
 .hs-tabs{display:flex;flex-wrap:wrap;gap:8px}
-.hs-tabs button{padding:9px 18px;min-height:40px;border-radius:999px;border:1px solid rgba(201,164,92,.45);background:rgba(110,31,46,.4);color:var(--cream);font:600 11.5px Figtree,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:all .3s}
+.hs-tabs button{padding:9px 18px;min-height:40px;border-radius:999px;border:1px solid rgba(227,185,85,.45);background:rgba(110,31,46,.4);color:var(--cream);font:600 11.5px Figtree,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:all .3s}
 .hs-tabs button[aria-selected="true"]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
 .hs-tabs button:hover{border-color:var(--gold2)}
 .hs-nav{display:flex;align-items:center;gap:14px}
-.hs-nav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(201,164,92,.6);background:rgba(10,22,40,.6);color:var(--gold2);font-size:24px;line-height:1;cursor:pointer;transition:all .3s}
+.hs-nav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(227,185,85,.6);background:rgba(10,22,40,.6);color:var(--gold2);font-size:24px;line-height:1;cursor:pointer;transition:all .3s}
 .hs-nav button:hover{background:rgba(110,31,46,.75);border-color:var(--gold2)}
 .hs-nav button:disabled{opacity:.3;cursor:default}
 .hs-count{font-family:Newsreader,serif;font-size:20px;color:var(--mute);min-width:74px;text-align:center}
@@ -53,23 +53,23 @@
 .hs-names.drag{cursor:grabbing}
 .hs-names ol{list-style:none;margin:0;padding:6px 50vw;display:flex;align-items:center;gap:0;width:max-content}
 .hs-names li{display:flex;align-items:center}
-.hs-names li+li::before{content:"";width:5px;height:5px;margin:0 16px;border:1px solid rgba(201,164,92,.5);transform:rotate(45deg)}
+.hs-names li+li::before{content:"";width:5px;height:5px;margin:0 16px;border:1px solid rgba(227,185,85,.5);transform:rotate(45deg)}
 .hs-names button{display:flex;align-items:baseline;gap:8px;padding:6px 2px;border:0;background:none;color:rgba(244,239,228,.45);font:300 19px/1.2 Newsreader,serif;white-space:nowrap;cursor:pointer;transition:color .3s,transform .3s}
-.hs-names button b{font:600 10.5px Figtree,sans-serif;letter-spacing:.08em;color:rgba(201,164,92,.6)}
+.hs-names button b{font:600 10.5px Figtree,sans-serif;letter-spacing:.08em;color:rgba(227,185,85,.6)}
 .hs-names button:hover{color:var(--cream)}
 .hs-names button.on{color:var(--gold2);transform:scale(1.12)}
 .hs-names button.on b{color:var(--gold2)}
 .hs-names li.off{display:none}
 
 .hs-scrub{position:relative;height:22px;margin:6px 6vw 0;cursor:pointer;touch-action:none}
-.hs-scrub::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(201,164,92,.25)}
-.hs-ticks i{position:absolute;top:50%;width:1px;height:9px;margin-top:-4.5px;background:rgba(201,164,92,.5)}
+.hs-scrub::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(227,185,85,.25)}
+.hs-ticks i{position:absolute;top:50%;width:1px;height:9px;margin-top:-4.5px;background:rgba(227,185,85,.5)}
 .hs-fill{position:absolute;left:0;top:50%;height:2px;margin-top:-1px;background:linear-gradient(90deg,var(--gold),var(--gold2));box-shadow:0 0 10px rgba(246,222,160,.6)}
 .hs-knob{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border:1px solid var(--gold2);background:#6E1F2E;transform:rotate(45deg);box-shadow:0 0 12px rgba(246,222,160,.7)}
 
 .hs-view{position:relative;flex:1;min-height:0;margin-top:18px}
 .hs-track{position:absolute;left:0;top:0;bottom:0;display:flex;gap:var(--gap);padding-left:6vw;will-change:transform;--gap:3vw}
-.hs-p{--ac:#C9A45C;position:relative;flex:0 0 var(--pw);height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);border:1px solid rgba(201,164,92,.35);border-radius:22px;overflow:hidden;background:linear-gradient(135deg,#0F1F38 0%,#0A1628 55%,#1E0F18 100%);opacity:.38;transform:scale(.95);transition:opacity .5s ease,transform .5s ease,border-color .5s;--pw:min(78vw,1180px)}
+.hs-p{--ac:#E3B955;position:relative;flex:0 0 var(--pw);height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);border:1px solid rgba(227,185,85,.35);border-radius:22px;overflow:hidden;background:linear-gradient(135deg,#0F1F38 0%,#0A1628 55%,#1E0F18 100%);opacity:.38;transform:scale(.95);transition:opacity .5s ease,transform .5s ease,border-color .5s;--pw:min(78vw,1180px)}
 .hs-p.on{opacity:1;transform:none;border-color:var(--ac)}
 .hs-p.off{display:none}
 .hs-pic{position:relative;order:2;overflow:hidden}
@@ -78,20 +78,20 @@
 .hs-nopic{display:flex;align-items:center;justify-content:center;background:url(images/pattern.svg) center/240px repeat,radial-gradient(ellipse at 50% 50%,rgba(110,31,46,.55) 0%,rgba(10,22,40,.2) 70%)}
 .hs-nopic span{position:relative;z-index:1;font-family:Amiri,serif;font-size:clamp(46px,6vw,96px);line-height:1.3;color:var(--ac);text-align:center;padding:0 8%;text-shadow:0 4px 40px rgba(0,0,0,.6);opacity:.9}
 .hs-txt{position:relative;z-index:1;order:1;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:clamp(22px,3.2vw,52px)}
-.hs-no{position:absolute;top:clamp(14px,2vw,26px);left:clamp(22px,3.2vw,52px);font:300 clamp(56px,6vw,96px)/1 Newsreader,serif;color:transparent;-webkit-text-stroke:1px rgba(201,164,92,.35)}
+.hs-no{position:absolute;top:clamp(14px,2vw,26px);left:clamp(22px,3.2vw,52px);font:300 clamp(56px,6vw,96px)/1 Newsreader,serif;color:transparent;-webkit-text-stroke:1px rgba(227,185,85,.35)}
 .hs-eb{margin:0;font-size:11px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--ac)}
 .hs-ar{margin:0;font-family:Amiri,serif;font-size:clamp(22px,2.2vw,32px);line-height:1.3;color:var(--ac)}
 .hs-txt h2{margin:0;font:300 clamp(32px,3.6vw,58px)/1.05 Newsreader,serif;color:var(--cream);text-wrap:balance}
 .hs-bl{margin:4px 0 0;font-weight:300;font-size:16px;line-height:1.65;color:rgba(244,239,228,.82);max-width:440px}
-.hs-f{margin:10px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid rgba(201,164,92,.22);border-bottom:1px solid rgba(201,164,92,.22)}
-.hs-f div{padding:12px 12px 12px 0}.hs-f div+div{padding-left:12px;border-left:1px solid rgba(201,164,92,.18)}
+.hs-f{margin:10px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid rgba(227,185,85,.22);border-bottom:1px solid rgba(227,185,85,.22)}
+.hs-f div{padding:12px 12px 12px 0}.hs-f div+div{padding-left:12px;border-left:1px solid rgba(227,185,85,.18)}
 .hs-f dt{font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--ac)}
 .hs-f dd{margin:4px 0 0;font-size:13.5px;line-height:1.4;color:var(--cream)}
 .hs-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .hs-cta a{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:14px;font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:all .3s}
 .hs-go{background:var(--gold);color:var(--ink);border:1px solid var(--gold)}
 .hs-go:hover{background:#E6CE96}
-.hs-add{border:1px solid rgba(201,164,92,.6);background:rgba(110,31,46,.55);color:var(--gold2)}
+.hs-add{border:1px solid rgba(227,185,85,.6);background:rgba(110,31,46,.55);color:var(--gold2)}
 .hs-add:hover{background:rgba(142,43,62,.8);border-color:var(--gold2)}
 .hs-p:not(.on) .hs-cta a{pointer-events:none}
 .hon{font-family:Amiri,serif;font-style:normal;font-weight:400}
@@ -129,7 +129,7 @@
 <section class="hs-top">
 <header style="position: relative; z-index: 3; pointer-events: auto; box-sizing: border-box; width: 100%; padding: 34px 6vw 0; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 40px">
 <a href="index.html" aria-label="Rihlat Aathaar home"><img src="images/logo-aathaar.png" alt="Rihlat Aathaar" style="display: block; height: clamp(104px, 21vh, 200px); width: auto"></a>
-<nav aria-label="Primary" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 40px; padding-top: 20px"><a class="opt" href="experience.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #F4EFE4; padding: 12px 0; border-bottom: 1px solid transparent">The Experience</a><a class="opt" href="sites.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #E6CE96; padding: 12px 0; border-bottom: 1px solid #C9A45C">Sacred Sites</a><a class="opt" href="route.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #F4EFE4; padding: 12px 0; border-bottom: 1px solid transparent">Route</a><a class="opt" href="services.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #F4EFE4; padding: 12px 0; border-bottom: 1px solid transparent">Services</a><a class="opt" href="fleet.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #F4EFE4; padding: 12px 0; border-bottom: 1px solid transparent">Fleet</a><a class="opt" href="inquire.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #F4EFE4; padding: 12px 0; border-bottom: 1px solid transparent">Inquire</a></nav>
+<nav aria-label="Primary" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 40px; padding-top: 20px"><a class="opt" href="experience.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #F4EFE4; padding: 12px 0; border-bottom: 1px solid transparent">The Experience</a><a class="opt" href="sites.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #E6CE96; padding: 12px 0; border-bottom: 1px solid #E3B955">Sacred Sites</a><a class="opt" href="route.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #F4EFE4; padding: 12px 0; border-bottom: 1px solid transparent">Route</a><a class="opt" href="services.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #F4EFE4; padding: 12px 0; border-bottom: 1px solid transparent">Services</a><a class="opt" href="fleet.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #F4EFE4; padding: 12px 0; border-bottom: 1px solid transparent">Fleet</a><a class="opt" href="inquire.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #F4EFE4; padding: 12px 0; border-bottom: 1px solid transparent">Inquire</a></nav>
 </header>
 <div class="hs-intro">
  <p class="hs-kick">Sacred &amp; Historical Sites</p>
@@ -404,19 +404,19 @@
 <section style="position: relative; overflow: hidden; background: linear-gradient(180deg, rgba(10,22,40,0) 0%, #0A1628 22%, #071120 48%, #3A1420 100%); padding: 110px 6vw; pointer-events: none">
 <div aria-hidden="true" class="pat" style="position: absolute; inset: 0; pointer-events: none; opacity: 0.5; -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.9) 32%, rgba(0,0,0,0.9) 68%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.9) 32%, rgba(0,0,0,0.9) 68%, transparent 100%)"></div>
 <div aria-hidden="true" style="position: absolute; inset: 0 0 auto 0; height: 50%; background: linear-gradient(180deg, #0A1628 0%, rgba(10,22,40,0.6) 35%, rgba(10,22,40,0) 100%); pointer-events: none"></div><div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 26px; text-align: center; pointer-events: auto">
-<div aria-hidden="true" style="display: flex; align-items: center; gap: 14px"><span style="display: block; width: 72px; height: 1px; background: #C9A45C; opacity: 0.6"></span><span style="display: block; width: 8px; height: 8px; border: 1px solid #C9A45C; transform: rotate(45deg)"></span><span style="display: block; width: 72px; height: 1px; background: #C9A45C; opacity: 0.6"></span></div>
-<h2 style="margin: 0; font-family: Newsreader, serif; font-weight: 300; font-size: clamp(34px, 4vw, 54px); line-height: 1.15; color: #F4EFE4">Begin with a <em style="color: #C9A45C">private</em> conversation</h2>
+<div aria-hidden="true" style="display: flex; align-items: center; gap: 14px"><span style="display: block; width: 72px; height: 1px; background: #E3B955; opacity: 0.6"></span><span style="display: block; width: 8px; height: 8px; border: 1px solid #E3B955; transform: rotate(45deg)"></span><span style="display: block; width: 72px; height: 1px; background: #E3B955; opacity: 0.6"></span></div>
+<h2 style="margin: 0; font-family: Newsreader, serif; font-weight: 300; font-size: clamp(34px, 4vw, 54px); line-height: 1.15; color: #F4EFE4">Begin with a <em style="color: #E3B955">private</em> conversation</h2>
 <p style="margin: 0; font-family: Figtree, sans-serif; font-weight: 300; font-size: 17px; line-height: 1.75; color: #A9B4C4; max-width: 560px">Tell us your hotel, your day and who travels with you. We arrange the rest.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-top: 10px"><a class="btn" href="inquire.html" style="display: inline-block; padding: 15px 30px; background: #C9A45C; border: 1px solid #C9A45C; color: #0A1628; font-family: Figtree, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; text-align: center; border-radius: 14px; line-height: 1.35; box-sizing: border-box">Compose Your Journey</a><a class="ghost" href="route.html" style="display: inline-block; padding: 15px 30px; border: 1px solid rgba(201,164,92,0.7); background: rgba(110,31,46,0.45); color: #E6CE96; font-family: Figtree, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; text-align: center; border-radius: 14px; line-height: 1.35; box-sizing: border-box">See the Route</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-top: 10px"><a class="btn" href="inquire.html" style="display: inline-block; padding: 15px 30px; background: #E3B955; border: 1px solid #E3B955; color: #0A1628; font-family: Figtree, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; text-align: center; border-radius: 14px; line-height: 1.35; box-sizing: border-box">Compose Your Journey</a><a class="ghost" href="route.html" style="display: inline-block; padding: 15px 30px; border: 1px solid rgba(227,185,85,0.7); background: rgba(110,31,46,0.45); color: #E6CE96; font-family: Figtree, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; text-align: center; border-radius: 14px; line-height: 1.35; box-sizing: border-box">See the Route</a></div>
 </div>
 </section>
-<footer style="box-sizing: border-box; width: 100%; background: linear-gradient(180deg, #050D19 0%, #2B0F18 100%); border-top: 1px solid #C9A45C; font-family: Figtree, sans-serif; color: #F4EFE4">
+<footer style="box-sizing: border-box; width: 100%; background: linear-gradient(180deg, #050D19 0%, #2B0F18 100%); border-top: 1px solid #E3B955; font-family: Figtree, sans-serif; color: #F4EFE4">
 <div style="padding: 30px 6vw 22px; display: flex; flex-wrap: wrap; gap: 22px 56px; align-items: flex-start">
 <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start"><img src="images/logo-aathaar.png" alt="Rihlat Aathaar" style="height: 84px; width: auto; display: block"><p style="margin: 0; font-size: 12.5px; font-weight: 300; line-height: 1.55; color: #A9B4C4; max-width: 240px">Private guided ziyarah in Makkah and Madinah, from your hotel lobby and back.</p></div>
-<nav aria-label="Footer" style="flex: 0 1 300px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 26px; align-content: start"><span style="font-family: Figtree, sans-serif; font-size: 11px; letter-spacing: 0.3em; color: #C9A45C; text-transform: uppercase; margin-bottom: 4px; grid-column: 1 / -1">Navigate</span><a href="index.html" style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #F4EFE4">Home</a><a href="experience.html" style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #F4EFE4">The Experience</a><a href="sites.html" style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #F4EFE4">Sacred &amp; Historical Sites</a><a href="services.html" style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #F4EFE4">Our Services</a><a href="fleet.html" style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #F4EFE4">Private Fleet</a><a href="inquire.html" style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #F4EFE4">Inquire</a></nav>
-<div style="flex: 2 1 380px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: Figtree, sans-serif; font-size: 11px; letter-spacing: 0.3em; color: #C9A45C; text-transform: uppercase">Where We Serve</span><div style="display: flex; flex-wrap: wrap; gap: 14px 24px"><div style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: Newsreader, serif; font-weight: 300; font-size: 19px; color: #F4EFE4">Makkah</span><span style="font-family: Figtree, sans-serif; font-size: 12px; font-weight: 300; color: #A9B4C4">From your hotel lobby, near the Haram</span></div><div style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: Newsreader, serif; font-weight: 300; font-size: 19px; color: #F4EFE4">Madinah</span><span style="font-family: Figtree, sans-serif; font-size: 12px; font-weight: 300; color: #A9B4C4">From your hotel lobby, near the Prophet's Mosque</span></div></div></div>
+<nav aria-label="Footer" style="flex: 0 1 300px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 26px; align-content: start"><span style="font-family: Figtree, sans-serif; font-size: 11px; letter-spacing: 0.3em; color: #E3B955; text-transform: uppercase; margin-bottom: 4px; grid-column: 1 / -1">Navigate</span><a href="index.html" style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #F4EFE4">Home</a><a href="experience.html" style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #F4EFE4">The Experience</a><a href="sites.html" style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #F4EFE4">Sacred &amp; Historical Sites</a><a href="services.html" style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #F4EFE4">Our Services</a><a href="fleet.html" style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #F4EFE4">Private Fleet</a><a href="inquire.html" style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #F4EFE4">Inquire</a></nav>
+<div style="flex: 2 1 380px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: Figtree, sans-serif; font-size: 11px; letter-spacing: 0.3em; color: #E3B955; text-transform: uppercase">Where We Serve</span><div style="display: flex; flex-wrap: wrap; gap: 14px 24px"><div style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: Newsreader, serif; font-weight: 300; font-size: 19px; color: #F4EFE4">Makkah</span><span style="font-family: Figtree, sans-serif; font-size: 12px; font-weight: 300; color: #A9B4C4">From your hotel lobby, near the Haram</span></div><div style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: Newsreader, serif; font-weight: 300; font-size: 19px; color: #F4EFE4">Madinah</span><span style="font-family: Figtree, sans-serif; font-size: 12px; font-weight: 300; color: #A9B4C4">From your hotel lobby, near the Prophet's Mosque</span></div></div></div>
 </div>
-<div style="border-top: 1px solid rgba(201,164,92,0.28); padding: 12px 6vw; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 11px; letter-spacing: 0.1em; color: #A9B4C4">© 2026 Rihlat Aathaar. All rights reserved. · <a href="credits.html" style="color: inherit; text-decoration: underline; text-underline-offset: 3px">Credits</a></span><span lang="ar" dir="rtl" style="font-family: Amiri, serif; font-size: 17px; color: #C9A45C">رحلة آثار</span></div>
+<div style="border-top: 1px solid rgba(227,185,85,0.28); padding: 12px 6vw; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 11px; letter-spacing: 0.1em; color: #A9B4C4">© 2026 Rihlat Aathaar. All rights reserved. · <a href="credits.html" style="color: inherit; text-decoration: underline; text-underline-offset: 3px">Credits</a></span><span lang="ar" dir="rtl" style="font-family: Amiri, serif; font-size: 17px; color: #E3B955">رحلة آثار</span></div>
 </footer>
 </div>
 <script>

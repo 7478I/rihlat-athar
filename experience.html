@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="site.css?v=9623e31e">
 <style>
 /* ---------- The Experience: scroll-told journey ---------- */
-.p-exp{--gold:#C9A45C;--gold2:#E6CE96;--glow:#FBE9B7;--ink:#0A1628;--cream:#F4EFE4;--mute:#A9B4C4;--wine:#5E1826;--rail:clamp(176px,15vw,236px);--text:min(34vw,500px)}
+.p-exp{--gold:#E3B955;--gold2:#E6CE96;--glow:#FBE9B7;--ink:#0A1628;--cream:#F4EFE4;--mute:#A9B4C4;--wine:#5E1826;--rail:clamp(176px,15vw,236px);--text:min(34vw,500px)}
 .p-exp #root{background:#0A1628;color:var(--cream);font-family:Figtree,sans-serif;overflow-x:clip}
 .ex-hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
 .ex-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
@@ -31,7 +31,7 @@
 .ex-hero h1 em{color:var(--cream)}
 .ex-lede{margin:0;font-weight:300;font-size:18px;line-height:1.7;max-width:600px;text-shadow:0 1px 18px rgba(7,17,32,.7)}
 .ex-cue{margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--gold2);text-decoration:none;font-size:11px;letter-spacing:.3em;text-transform:uppercase}
-.ex-cue i{position:relative;display:block;width:1px;height:64px;background:linear-gradient(180deg,var(--gold),rgba(201,164,92,0))}
+.ex-cue i{position:relative;display:block;width:1px;height:64px;background:linear-gradient(180deg,var(--gold),rgba(227,185,85,0))}
 .ex-cue i::after{content:"";position:absolute;left:-4px;top:0;width:8px;height:8px;border:1px solid var(--gold);background:#0A1628;transform:rotate(45deg);animation:cue 2.4s ease-in-out infinite}
 @keyframes cue{0%{top:0;opacity:0}20%{opacity:1}100%{top:56px;opacity:0}}
 
@@ -50,22 +50,22 @@
 
 .ex-rail{position:relative;list-style:none;margin:0;padding:0 0 0 3.2vw;display:flex;flex-direction:column;gap:30px}
 .ex-rail li{position:relative;z-index:1;display:flex;align-items:center;gap:12px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(244,239,228,.38);transition:color .5s}
-.ex-rail b{flex:0 0 auto;width:42px;height:42px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(201,164,92,.35);border-radius:50%;background:#0A1628;font-family:Newsreader,serif;font-weight:300;font-size:19px;letter-spacing:0;color:rgba(244,239,228,.5);transition:all .5s}
+.ex-rail b{flex:0 0 auto;width:42px;height:42px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(227,185,85,.35);border-radius:50%;background:#0A1628;font-family:Newsreader,serif;font-weight:300;font-size:19px;letter-spacing:0;color:rgba(244,239,228,.5);transition:all .5s}
 .ex-rail li.done b{border-color:var(--gold);color:var(--gold2);background:rgba(110,31,46,.75)}
 .ex-rail li.on b{border-color:var(--gold);background:var(--gold);color:var(--ink);box-shadow:0 0 22px rgba(240,212,143,.55)}
 .ex-rail li.on{color:var(--gold2)}
-.ex-rail-line{position:absolute;left:calc(3.2vw + 21px);top:21px;bottom:21px;width:1px;background:rgba(201,164,92,.22)}
+.ex-rail-line{position:absolute;left:calc(3.2vw + 21px);top:21px;bottom:21px;width:1px;background:rgba(227,185,85,.22)}
 .ex-rail-fill{position:absolute;left:0;top:0;width:1px;height:0;background:var(--gold);box-shadow:0 0 8px var(--glow)}
 
 .ex-stage{grid-column:3;height:min(80vh,740px)}
-.ex-stage-in{position:relative;height:100%;border:1px solid rgba(201,164,92,.45);border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 50% 118%,rgba(110,31,46,.55) 0%,rgba(110,31,46,0) 58%),radial-gradient(ellipse at 50% 38%,#13284A 0%,#0A1628 72%);box-shadow:0 30px 90px rgba(3,8,16,.55)}
+.ex-stage-in{position:relative;height:100%;border:1px solid rgba(227,185,85,.45);border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 50% 118%,rgba(110,31,46,.55) 0%,rgba(110,31,46,0) 58%),radial-gradient(ellipse at 50% 38%,#13284A 0%,#0A1628 72%);box-shadow:0 30px 90px rgba(3,8,16,.55)}
 .sc{position:absolute;inset:0;opacity:0;pointer-events:none}
 .sc>svg{position:absolute;inset:0;width:100%;height:100%}
 
-.chip{position:absolute;display:inline-flex;align-items:center;gap:10px;padding:9px 16px;border:1px solid rgba(201,164,92,.6);border-radius:999px;background:rgba(94,24,38,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-size:12px;letter-spacing:.1em;color:var(--cream);opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s;white-space:nowrap}
+.chip{position:absolute;display:inline-flex;align-items:center;gap:10px;padding:9px 16px;border:1px solid rgba(227,185,85,.6);border-radius:999px;background:rgba(94,24,38,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-size:12px;letter-spacing:.1em;color:var(--cream);opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s;white-space:nowrap}
 .dot{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--glow);animation:pulse 1.8s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.35}}
-.card{position:absolute;box-sizing:border-box;background:linear-gradient(160deg,rgba(10,22,40,.88) 0%,rgba(10,22,40,.84) 55%,rgba(78,20,34,.86) 100%);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(201,164,92,.55);border-radius:16px;padding:16px 20px;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s;box-shadow:0 18px 50px rgba(3,8,16,.5)}
+.card{position:absolute;box-sizing:border-box;background:linear-gradient(160deg,rgba(10,22,40,.88) 0%,rgba(10,22,40,.84) 55%,rgba(78,20,34,.86) 100%);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(227,185,85,.55);border-radius:16px;padding:16px 20px;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s;box-shadow:0 18px 50px rgba(3,8,16,.5)}
 .card .k{font-size:10px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
 .card b{display:block;margin-top:5px;font-family:Newsreader,serif;font-weight:300;font-size:24px;line-height:1.2;color:var(--cream)}
 .chip.on,.card.on{opacity:1;transform:none}
@@ -76,14 +76,14 @@
 .pk-time{top:6%;left:5%}
 .pk-card{right:5%;bottom:6%;max-width:62%}
 .icons{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.icons span{font-size:11px;color:var(--mute);padding:4px 10px;border:1px solid rgba(201,164,92,.3);border-radius:999px}
+.icons span{font-size:11px;color:var(--mute);padding:4px 10px;border:1px solid rgba(227,185,85,.3);border-radius:999px}
 
 /* map, voice, film */
 .mp-next{top:5%;left:5%}
 .vc{left:5%;bottom:5%;width:min(380px,64%)}
 .vc-head{display:flex;align-items:center;gap:10px;color:var(--gold)}
 .vc-head svg{width:20px;height:20px}
-.vc .live{margin-left:auto;font-size:9px;letter-spacing:.2em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid rgba(201,164,92,.5);background:rgba(110,31,46,.8);color:var(--gold2)}
+.vc .live{margin-left:auto;font-size:9px;letter-spacing:.2em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid rgba(227,185,85,.5);background:rgba(110,31,46,.8);color:var(--gold2)}
 .wave{display:flex;align-items:center;gap:3px;height:34px;margin:10px 0 8px}
 .wave i{flex:1;height:18%;border-radius:2px;background:var(--gold)}
 .vc.play .wave i{animation:wv .9s ease-in-out infinite alternate}
@@ -91,14 +91,14 @@
 @keyframes wv{0%{height:16%}100%{height:100%}}
 .vc p{margin:0;font-family:Newsreader,serif;font-style:italic;font-weight:300;font-size:16px;line-height:1.45;color:var(--gold2)}
 .langs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.langs span{font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid rgba(201,164,92,.3);color:var(--mute);transition:all .4s}
+.langs span{font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid rgba(227,185,85,.3);color:var(--mute);transition:all .4s}
 .langs span.on{background:var(--gold);border-color:var(--gold);color:var(--ink)}
 .vid{position:absolute;right:5%;top:8%;width:min(390px,60%);opacity:0;transform:translateY(14px) scale(.97);transition:opacity .5s,transform .5s}
 .vid.on{opacity:1;transform:none}
-.vid-scr{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:14px;border:8px solid #050D19;outline:1px solid rgba(201,164,92,.55);box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.vid-scr{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:14px;border:8px solid #050D19;outline:1px solid rgba(227,185,85,.55);box-shadow:0 24px 60px rgba(0,0,0,.6)}
 .vid-scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1));transition:transform .2s linear}
 .vid-veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,17,32,.35) 0%,rgba(7,17,32,0) 35%,rgba(7,17,32,.8) 100%)}
-.vid-tag{position:absolute;top:10px;left:10px;display:flex;align-items:center;gap:8px;padding:5px 10px;border-radius:999px;background:rgba(94,24,38,.82);border:1px solid rgba(201,164,92,.5);font-size:10px;letter-spacing:.14em;color:var(--cream)}
+.vid-tag{position:absolute;top:10px;left:10px;display:flex;align-items:center;gap:8px;padding:5px 10px;border-radius:999px;background:rgba(94,24,38,.82);border:1px solid rgba(227,185,85,.5);font-size:10px;letter-spacing:.14em;color:var(--cream)}
 .vid-cap{position:absolute;left:14px;bottom:16px;display:flex;flex-direction:column;gap:2px}
 .vid-cap b{font-family:Newsreader,serif;font-weight:300;font-size:21px;color:var(--cream)}
 .vid-cap span{font-size:12px;color:var(--gold2)}
@@ -119,7 +119,7 @@
  .ex-stage{grid-column:1;height:50svh;height:50vh}
  .ex-steps{margin-left:0;width:auto;padding:0 14px 10vh}
  .ex-ch{min-height:100svh;min-height:100vh;justify-content:flex-end;padding-bottom:5vh;opacity:0}
- .ex-in{background:rgba(10,22,40,.9);border:1px solid rgba(201,164,92,.3);border-radius:16px;padding:18px 20px}
+ .ex-in{background:rgba(10,22,40,.9);border:1px solid rgba(227,185,85,.3);border-radius:16px;padding:18px 20px}
  .ex-ch h2{font-size:28px;margin:10px 0 10px}
  .ex-ch p{font-size:15px;line-height:1.6}
  .ex-ch ul{margin-top:14px;gap:6px}
@@ -151,22 +151,22 @@
 .bat i{display:block;width:86%;height:100%;border-radius:1px;background:#F4EFE4}
 .sb-date{font-weight:400;opacity:.85}
 .app{flex:1;min-height:0;display:flex;flex-direction:column}
-.app-h{display:flex;align-items:center;gap:10px;padding:6px 14px 8px;border-bottom:1px solid rgba(201,164,92,.25)}
+.app-h{display:flex;align-items:center;gap:10px;padding:6px 14px 8px;border-bottom:1px solid rgba(227,185,85,.25)}
 .app-h img{height:24px;width:auto}
 .app-h div{display:flex;flex-direction:column}
-.app-h small{font-size:7.5px;letter-spacing:.3em;text-transform:uppercase;color:#C9A45C}
+.app-h small{font-size:7.5px;letter-spacing:.3em;text-transform:uppercase;color:#E3B955}
 .app-h b{font-family:Newsreader,serif;font-weight:300;font-size:16px;color:#E6CE96;line-height:1.1}
-.app-pill{margin-left:auto;padding:3px 10px;border-radius:999px;border:1px solid #C9A45C;background:rgba(110,31,46,.85);font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:#E6CE96}
+.app-pill{margin-left:auto;padding:3px 10px;border-radius:999px;border:1px solid #E3B955;background:rgba(110,31,46,.85);font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:#E6CE96}
 .app-b{flex:1;min-height:0;display:grid;grid-template-columns:1.08fr 1fr}
 .app-l{display:flex;flex-direction:column;gap:7px;padding:8px 10px 10px 14px;min-width:0}
 .st-h{display:flex;align-items:baseline;gap:6px;margin-bottom:4px}
-.rn{font-family:Newsreader,serif;font-weight:300;font-size:15px;color:#C9A45C;line-height:1}
+.rn{font-family:Newsreader,serif;font-weight:300;font-size:15px;color:#E3B955;line-height:1}
 .st-h b{font-family:Newsreader,serif;font-weight:300;font-size:12px;color:#F4EFE4}
 .opts{display:grid;gap:4px}.opts.c2{grid-template-columns:1fr 1fr}.opts.c3{grid-template-columns:1fr 1fr 1fr}
-.o{display:flex;flex-direction:column;justify-content:center;gap:1px;padding:4px 6px;min-height:26px;box-sizing:border-box;border:1px solid rgba(201,164,92,.3);border-radius:6px;font-family:Newsreader,serif;font-weight:300;font-size:9px;line-height:1.15;color:#F4EFE4;transition:background .35s,border-color .35s}
+.o{display:flex;flex-direction:column;justify-content:center;gap:1px;padding:4px 6px;min-height:26px;box-sizing:border-box;border:1px solid rgba(227,185,85,.3);border-radius:6px;font-family:Newsreader,serif;font-weight:300;font-size:9px;line-height:1.15;color:#F4EFE4;transition:background .35s,border-color .35s}
 .o small{font-family:Figtree,sans-serif;font-size:6.5px;color:#A9B4C4}
-.o.on{background:rgba(110,31,46,.85);border-color:#C9A45C}
-.app-r{display:flex;flex-direction:column;min-width:0;border-left:1px solid rgba(201,164,92,.18);padding:8px 12px 12px}
+.o.on{background:rgba(110,31,46,.85);border-color:#E3B955}
+.app-r{display:flex;flex-direction:column;min-width:0;border-left:1px solid rgba(227,185,85,.18);padding:8px 12px 12px}
 .mini{position:relative;flex:1 1 auto;min-height:70px;border-radius:8px;overflow:hidden;-webkit-mask-image:radial-gradient(ellipse 75% 72% at 50% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 75% 72% at 50% 50%,#000 60%,transparent 100%);background:radial-gradient(ellipse at 50% 40%,#16294A 0%,#0A1628 75%);perspective:700px;perspective-origin:50% 30%}
 .mini-plane{position:absolute;left:50%;top:50%;width:1424px;transform-origin:50% 50%}
 .mini-plane svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -175,12 +175,12 @@
 .sum .row span{font-size:6.5px}.sum .row b{font-size:9px}
 .tab-btn{position:relative;margin-top:7px;height:24px}
 .tab-btn span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:7px;font-size:7px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;transition:opacity .45s}
-.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px solid rgba(201,164,92,.16);opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px solid rgba(227,185,85,.16);opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
 .row.on{opacity:1;transform:none}
-.row span{letter-spacing:.22em;text-transform:uppercase;color:#C9A45C}
+.row span{letter-spacing:.22em;text-transform:uppercase;color:#E3B955}
 .row b{font-weight:400;color:#F4EFE4;text-align:right}
-.b-req{background:#C9A45C;color:#0A1628}
-.b-ok{opacity:0;background:rgba(110,31,46,.85);border:1px solid #C9A45C;color:#E6CE96}
+.b-req{background:#E3B955;color:#0A1628}
+.b-ok{opacity:0;background:rgba(110,31,46,.85);border:1px solid #E3B955;color:#E6CE96}
 .b-ok i{width:6px;height:6px;border:1px solid #E6CE96;transform:rotate(45deg)}
 .tab-btn.done .b-req{opacity:0}.tab-btn.done .b-ok{opacity:1}
 .tap{position:absolute;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:2px solid rgba(255,248,230,.9);background:rgba(255,248,230,.25);opacity:0;pointer-events:none}
@@ -200,17 +200,17 @@
 .m3d-pins,.m3d-car{position:absolute;inset:0;pointer-events:none}
 .p3{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
 .p3 .stand{position:absolute;left:0;bottom:0;display:flex;flex-direction:column;align-items:center;transform:translateX(-50%);white-space:nowrap}
-.p3 .chipx{display:flex;align-items:center;gap:7px;padding:4px 10px 4px 4px;border-radius:12px;border:1px solid rgba(201,164,92,.45);background:rgba(10,22,40,.85);font-size:12px;font-weight:500;color:#F4EFE4;transition:all .4s}
-.p3 .num{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid #C9A45C;color:#C9A45C;font-size:10px;font-weight:600}
+.p3 .chipx{display:flex;align-items:center;gap:7px;padding:4px 10px 4px 4px;border-radius:12px;border:1px solid rgba(227,185,85,.45);background:rgba(10,22,40,.85);font-size:12px;font-weight:500;color:#F4EFE4;transition:all .4s}
+.p3 .num{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid #E3B955;color:#E3B955;font-size:10px;font-weight:600}
 .p3 .nm{display:none}.p3.lb .nm,.p3.on .nm{display:inline}
 .p3:not(.lb):not(.on) .chipx{padding:4px}
-.p3 .stem{width:1px;background:linear-gradient(180deg,#C9A45C,rgba(201,164,92,.15))}
-.p3.done .chipx{border-color:rgba(201,164,92,.9)}
-.p3.on{z-index:3}.p3.on .chipx{background:#C9A45C;border-color:#F6DEA0;color:#0A1628;box-shadow:0 0 22px rgba(246,222,160,.75)}.p3.on .num{border-color:#0A1628;color:#0A1628}
+.p3 .stem{width:1px;background:linear-gradient(180deg,#E3B955,rgba(227,185,85,.15))}
+.p3.done .chipx{border-color:rgba(227,185,85,.9)}
+.p3.on{z-index:3}.p3.on .chipx{background:#E3B955;border-color:#F6DEA0;color:#0A1628;box-shadow:0 0 22px rgba(246,222,160,.75)}.p3.on .num{border-color:#0A1628;color:#0A1628}
 .m3d-car i{position:absolute;left:0;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#FBE9B7;box-shadow:0 0 0 7px rgba(246,222,160,.28),0 0 26px 8px rgba(246,222,160,.55)}
 .nour-fill{position:absolute;inset:0;background:url(images/jabal-al-nour.jpg) center 40%/cover no-repeat;opacity:0;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 55%,rgba(0,0,0,.35) 100%);mask-image:linear-gradient(180deg,#000 0%,#000 55%,rgba(0,0,0,.35) 100%)}
 .m3d-credit{position:absolute;right:14px;bottom:8px;font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(244,239,228,.4)}
-.fence{fill:rgba(201,164,92,.06);stroke:rgba(240,212,143,.6);stroke-width:2.5;stroke-dasharray:8 9;transition:fill .5s}
+.fence{fill:rgba(227,185,85,.06);stroke:rgba(240,212,143,.6);stroke-width:2.5;stroke-dasharray:8 9;transition:fill .5s}
 .fence.in{fill:rgba(240,212,143,.2);stroke:#F0D48F}
 .gf-sparks use{animation:tw 1.6s ease-in-out infinite}.gf-sparks use:nth-child(2n){animation-delay:-.5s}.gf-sparks use:nth-child(3n){animation-delay:-1s}
 @keyframes tw{50%{opacity:.25}}
@@ -235,7 +235,7 @@
 <div class="ex-hero-veil" aria-hidden="true"></div>
 <header style="position: relative; z-index: 3; pointer-events: auto; box-sizing: border-box; width: 100%; padding: 34px 6vw 0; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 40px">
 <a href="index.html" aria-label="Rihlat Aathaar home"><img src="images/logo-aathaar.png" alt="Rihlat Aathaar" style="display: block; height: clamp(104px, 21vh, 200px); width: auto"></a>
-<nav aria-label="Primary" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 40px; padding-top: 20px"><a class="opt" href="experience.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #E6CE96; padding: 12px 0; border-bottom: 1px solid #C9A45C">The Experience</a><a class="opt" href="sites.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #F4EFE4; padding: 12px 0; border-bottom: 1px solid transparent">Sacred Sites</a><a class="opt" href="route.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #F4EFE4; padding: 12px 0; border-bottom: 1px solid transparent">Route</a><a class="opt" href="services.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #F4EFE4; padding: 12px 0; border-bottom: 1px solid transparent">Services</a><a class="opt" href="fleet.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #F4EFE4; padding: 12px 0; border-bottom: 1px solid transparent">Fleet</a><a class="opt" href="inquire.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #F4EFE4; padding: 12px 0; border-bottom: 1px solid transparent">Inquire</a></nav>
+<nav aria-label="Primary" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 40px; padding-top: 20px"><a class="opt" href="experience.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #E6CE96; padding: 12px 0; border-bottom: 1px solid #E3B955">The Experience</a><a class="opt" href="sites.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #F4EFE4; padding: 12px 0; border-bottom: 1px solid transparent">Sacred Sites</a><a class="opt" href="route.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #F4EFE4; padding: 12px 0; border-bottom: 1px solid transparent">Route</a><a class="opt" href="services.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #F4EFE4; padding: 12px 0; border-bottom: 1px solid transparent">Services</a><a class="opt" href="fleet.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #F4EFE4; padding: 12px 0; border-bottom: 1px solid transparent">Fleet</a><a class="opt" href="inquire.html" style="font-family: Figtree, sans-serif; font-size: 17px; color: #F4EFE4; padding: 12px 0; border-bottom: 1px solid transparent">Inquire</a></nav>
 </header>
 <div class="ex-hero-in">
 <p class="ex-eyebrow">The Experience</p>
@@ -356,7 +356,7 @@
       <g fill="#0B1220"><rect x="842" y="372" width="9" height="110"/><rect x="838" y="396" width="17" height="4"/><rect x="844" y="350" width="5" height="24"/><rect x="841" y="370" width="11" height="3"/><path d="M843.5 350 L846.5 334 L849.5 350Z"/><rect x="902" y="392" width="8" height="90"/><rect x="898" y="412" width="16" height="4"/><rect x="904" y="372" width="4" height="22"/><path d="M904 372 L906 358 L908 372Z"/></g>
       <rect x="40" y="30" width="560" height="440" fill="url(#fac)"/>
       <path d="M600 30 L700 78 V470 H600Z" fill="url(#facS)"/>
-      <rect x="40" y="30" width="560" height="26" fill="#323C52"/><path d="M40 56 H600" stroke="#C9A45C" stroke-width="1.5"/><path d="M600 56 L700 100" stroke="rgba(201,164,92,.6)" stroke-width="1.2"/>
+      <rect x="40" y="30" width="560" height="26" fill="#323C52"/><path d="M40 56 H600" stroke="#E3B955" stroke-width="1.5"/><path d="M600 56 L700 100" stroke="rgba(227,185,85,.6)" stroke-width="1.2"/>
       <g class="w-win"></g>
       <rect x="40" y="440" width="560" height="30" fill="#1F2738"/>
       <rect x="90" y="470" width="460" height="130" fill="url(#glass)"/>
@@ -366,10 +366,10 @@
       <path d="M0 596 H1000 V760 H0Z" fill="url(#road)"/>
       <path d="M0 598 H560" stroke="#3B4558" stroke-width="3"/>
       <g stroke="rgba(230,206,150,.18)" stroke-width="2" stroke-dasharray="30 26"><path d="M0 690 L1000 616"/></g>
-      <path d="M560 598 L1000 582" stroke="rgba(201,164,92,.25)" stroke-width="1.5"/>
+      <path d="M560 598 L1000 582" stroke="rgba(227,185,85,.25)" stroke-width="1.5"/>
       <g class="w-cones"><path d="M110 486 L60 640 H190 Z" fill="url(#cone)"/><path d="M250 486 L200 652 H330 Z" fill="url(#cone)"/><path d="M390 486 L350 660 H470 Z" fill="url(#cone)"/><path d="M530 486 L500 660 H620 Z" fill="url(#cone)"/><path d="M670 486 L650 652 H760 Z" fill="url(#cone)"/></g>
       <g><ellipse cx="125" cy="646" rx="90" ry="16" fill="url(#pool)"/><ellipse cx="265" cy="656" rx="96" ry="17" fill="url(#pool)"/><ellipse cx="410" cy="664" rx="100" ry="18" fill="url(#pool)"/><ellipse cx="560" cy="664" rx="100" ry="18" fill="url(#pool)"/><ellipse cx="705" cy="656" rx="96" ry="17" fill="url(#pool)"/></g>
-      <path d="M60 452 H760 L800 486 H20 Z" fill="url(#canopy)"/><path d="M20 486 H800" stroke="#C9A45C" stroke-width="2.5"/><path d="M60 452 H760" stroke="rgba(201,164,92,.4)"/>
+      <path d="M60 452 H760 L800 486 H20 Z" fill="url(#canopy)"/><path d="M20 486 H800" stroke="#E3B955" stroke-width="2.5"/><path d="M60 452 H760" stroke="rgba(227,185,85,.4)"/>
       <g fill="#FFF3D2"><circle cx="110" cy="486" r="4"/><circle cx="250" cy="486" r="4"/><circle cx="390" cy="486" r="4"/><circle cx="530" cy="486" r="4"/><circle cx="670" cy="486" r="4"/></g>
       <rect x="34" y="488" width="16" height="160" fill="#1A2232"/><rect x="34" y="488" width="4" height="160" fill="rgba(240,212,143,.35)"/>
       <rect x="770" y="488" width="16" height="140" fill="#1A2232"/><rect x="770" y="488" width="4" height="140" fill="rgba(240,212,143,.35)"/>
@@ -424,7 +424,7 @@
      <linearGradient id="auV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8C6A2E"/><stop offset=".35" stop-color="#F3DB9A"/><stop offset=".55" stop-color="#D7B565"/><stop offset="1" stop-color="#8C6A2E"/></linearGradient>
      <linearGradient id="inn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A050B"/><stop offset="1" stop-color="#3A0E19"/></linearGradient>
      <linearGradient id="crd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFBF0"/><stop offset="1" stop-color="#EDE3CC"/></linearGradient>
-     <radialGradient id="gl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FBE9B7" stop-opacity=".8"/><stop offset=".45" stop-color="#E0B866" stop-opacity=".3"/><stop offset="1" stop-color="#C9A45C" stop-opacity="0"/></radialGradient>
+     <radialGradient id="gl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FBE9B7" stop-opacity=".8"/><stop offset=".45" stop-color="#E0B866" stop-opacity=".3"/><stop offset="1" stop-color="#E3B955" stop-opacity="0"/></radialGradient>
      <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
      <filter id="blur6"><feGaussianBlur stdDeviation="6"/></filter>
      <path id="spark" d="M0 -10 C1 -2 2 -1 10 0 C2 1 1 2 0 10 C-1 2 -2 1 -10 0 C-2 -1 -1 -2 0 -10Z"/>
@@ -440,7 +440,7 @@
      <path class="gf-tissue" d="M404 498 C414 486 424 492 434 482 C446 472 456 486 470 476 C484 466 494 480 508 472 C522 464 534 476 548 468 C562 462 574 472 588 466 C602 460 614 470 628 466 C640 462 650 468 656 472 L600 499 Z" fill="#F1DDA6" opacity=".8"/>
      <g class="gf-card">
       <rect x="440" y="330" width="170" height="120" rx="5" fill="url(#crd)" stroke="#D7B565"/>
-      <rect x="448" y="338" width="154" height="104" rx="3" fill="none" stroke="#C9A45C" stroke-width="1.2"/>
+      <rect x="448" y="338" width="154" height="104" rx="3" fill="none" stroke="#E3B955" stroke-width="1.2"/>
       <image href="images/emblem-aathaar.png" x="501" y="346" width="48" height="48"/>
       <text x="525" y="414" text-anchor="middle" font-family="Newsreader, serif" font-size="14" fill="#2A1A10">A keepsake of your ziyarah</text>
       <text x="525" y="433" text-anchor="middle" font-family="Amiri, serif" font-size="13" fill="#8C6A2E">رحلة آثار</text>
@@ -493,19 +493,19 @@
 <section style="position: relative; overflow: hidden; background: linear-gradient(180deg, #0A1628 0%, #071120 34%, #3A1420 100%); padding: 110px 6vw">
 <div aria-hidden="true" class="pat" style="position: absolute; inset: 0; pointer-events: none; opacity: 0.5; -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.9) 32%, rgba(0,0,0,0.9) 68%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.9) 32%, rgba(0,0,0,0.9) 68%, transparent 100%)"></div>
 <div aria-hidden="true" style="position: absolute; inset: 0 0 auto 0; height: 50%; background: linear-gradient(180deg, #0A1628 0%, rgba(10,22,40,0.6) 35%, rgba(10,22,40,0) 100%); pointer-events: none"></div><div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 26px; text-align: center">
-<div aria-hidden="true" style="display: flex; align-items: center; gap: 14px"><span style="display: block; width: 72px; height: 1px; background: #C9A45C; opacity: 0.6"></span><span style="display: block; width: 8px; height: 8px; border: 1px solid #C9A45C; transform: rotate(45deg)"></span><span style="display: block; width: 72px; height: 1px; background: #C9A45C; opacity: 0.6"></span></div>
-<h2 style="margin: 0; font-family: Newsreader, serif; font-weight: 300; font-size: clamp(34px, 4vw, 54px); line-height: 1.15; color: #F4EFE4">Begin with a <em style="color: #C9A45C">private</em> conversation</h2>
+<div aria-hidden="true" style="display: flex; align-items: center; gap: 14px"><span style="display: block; width: 72px; height: 1px; background: #E3B955; opacity: 0.6"></span><span style="display: block; width: 8px; height: 8px; border: 1px solid #E3B955; transform: rotate(45deg)"></span><span style="display: block; width: 72px; height: 1px; background: #E3B955; opacity: 0.6"></span></div>
+<h2 style="margin: 0; font-family: Newsreader, serif; font-weight: 300; font-size: clamp(34px, 4vw, 54px); line-height: 1.15; color: #F4EFE4">Begin with a <em style="color: #E3B955">private</em> conversation</h2>
 <p style="margin: 0; font-family: Figtree, sans-serif; font-weight: 300; font-size: 17px; line-height: 1.75; color: #A9B4C4; max-width: 560px">Tell us your hotel, your day and who travels with you. We arrange the rest.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-top: 10px"><a class="btn" href="inquire.html" style="display: inline-block; padding: 15px 30px; background: #C9A45C; border: 1px solid #C9A45C; color: #0A1628; font-family: Figtree, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; text-align: center; border-radius: 14px; line-height: 1.35; box-sizing: border-box">Compose Your Journey</a><a class="ghost" href="sites.html" style="display: inline-block; padding: 15px 30px; border: 1px solid rgba(201,164,92,0.7); background: rgba(110,31,46,0.45); color: #E6CE96; font-family: Figtree, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; text-align: center; border-radius: 14px; line-height: 1.35; box-sizing: border-box">View Sacred Sites</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-top: 10px"><a class="btn" href="inquire.html" style="display: inline-block; padding: 15px 30px; background: #E3B955; border: 1px solid #E3B955; color: #0A1628; font-family: Figtree, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; text-align: center; border-radius: 14px; line-height: 1.35; box-sizing: border-box">Compose Your Journey</a><a class="ghost" href="sites.html" style="display: inline-block; padding: 15px 30px; border: 1px solid rgba(227,185,85,0.7); background: rgba(110,31,46,0.45); color: #E6CE96; font-family: Figtree, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; text-align: center; border-radius: 14px; line-height: 1.35; box-sizing: border-box">View Sacred Sites</a></div>
 </div>
 </section>
-<footer style="box-sizing: border-box; width: 100%; background: linear-gradient(180deg, #050D19 0%, #2B0F18 100%); border-top: 1px solid #C9A45C; font-family: Figtree, sans-serif; color: #F4EFE4">
+<footer style="box-sizing: border-box; width: 100%; background: linear-gradient(180deg, #050D19 0%, #2B0F18 100%); border-top: 1px solid #E3B955; font-family: Figtree, sans-serif; color: #F4EFE4">
 <div style="padding: 30px 6vw 22px; display: flex; flex-wrap: wrap; gap: 22px 56px; align-items: flex-start">
 <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start"><img src="images/logo-aathaar.png" alt="Rihlat Aathaar" style="height: 84px; width: auto; display: block"><p style="margin: 0; font-size: 12.5px; font-weight: 300; line-height: 1.55; color: #A9B4C4; max-width: 240px">Private guided ziyarah in Makkah and Madinah, from your hotel lobby and back.</p></div>
-<nav aria-label="Footer" style="flex: 0 1 300px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 26px; align-content: start"><span style="font-family: Figtree, sans-serif; font-size: 11px; letter-spacing: 0.3em; color: #C9A45C; text-transform: uppercase; margin-bottom: 4px; grid-column: 1 / -1">Navigate</span><a href="index.html" style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #F4EFE4">Home</a><a href="experience.html" style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #F4EFE4">The Experience</a><a href="sites.html" style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #F4EFE4">Sacred &amp; Historical Sites</a><a href="services.html" style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #F4EFE4">Our Services</a><a href="fleet.html" style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #F4EFE4">Private Fleet</a><a href="inquire.html" style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #F4EFE4">Inquire</a></nav>
-<div style="flex: 2 1 380px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: Figtree, sans-serif; font-size: 11px; letter-spacing: 0.3em; color: #C9A45C; text-transform: uppercase">Where We Serve</span><div style="display: flex; flex-wrap: wrap; gap: 14px 24px"><div style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: Newsreader, serif; font-weight: 300; font-size: 19px; color: #F4EFE4">Makkah</span><span style="font-family: Figtree, sans-serif; font-size: 12px; font-weight: 300; color: #A9B4C4">From your hotel lobby, near the Haram</span></div><div style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: Newsreader, serif; font-weight: 300; font-size: 19px; color: #F4EFE4">Madinah</span><span style="font-family: Figtree, sans-serif; font-size: 12px; font-weight: 300; color: #A9B4C4">From your hotel lobby, near the Prophet's Mosque</span></div></div></div>
+<nav aria-label="Footer" style="flex: 0 1 300px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 26px; align-content: start"><span style="font-family: Figtree, sans-serif; font-size: 11px; letter-spacing: 0.3em; color: #E3B955; text-transform: uppercase; margin-bottom: 4px; grid-column: 1 / -1">Navigate</span><a href="index.html" style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #F4EFE4">Home</a><a href="experience.html" style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #F4EFE4">The Experience</a><a href="sites.html" style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #F4EFE4">Sacred &amp; Historical Sites</a><a href="services.html" style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #F4EFE4">Our Services</a><a href="fleet.html" style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #F4EFE4">Private Fleet</a><a href="inquire.html" style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #F4EFE4">Inquire</a></nav>
+<div style="flex: 2 1 380px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: Figtree, sans-serif; font-size: 11px; letter-spacing: 0.3em; color: #E3B955; text-transform: uppercase">Where We Serve</span><div style="display: flex; flex-wrap: wrap; gap: 14px 24px"><div style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: Newsreader, serif; font-weight: 300; font-size: 19px; color: #F4EFE4">Makkah</span><span style="font-family: Figtree, sans-serif; font-size: 12px; font-weight: 300; color: #A9B4C4">From your hotel lobby, near the Haram</span></div><div style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: Newsreader, serif; font-weight: 300; font-size: 19px; color: #F4EFE4">Madinah</span><span style="font-family: Figtree, sans-serif; font-size: 12px; font-weight: 300; color: #A9B4C4">From your hotel lobby, near the Prophet's Mosque</span></div></div></div>
 </div>
-<div style="border-top: 1px solid rgba(201,164,92,0.28); padding: 12px 6vw; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 11px; letter-spacing: 0.1em; color: #A9B4C4">© 2026 Rihlat Aathaar. All rights reserved. · <a href="credits.html" style="color: inherit; text-decoration: underline; text-underline-offset: 3px">Credits</a></span><span lang="ar" dir="rtl" style="font-family: Amiri, serif; font-size: 17px; color: #C9A45C">رحلة آثار</span></div>
+<div style="border-top: 1px solid rgba(227,185,85,0.28); padding: 12px 6vw; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 11px; letter-spacing: 0.1em; color: #A9B4C4">© 2026 Rihlat Aathaar. All rights reserved. · <a href="credits.html" style="color: inherit; text-decoration: underline; text-underline-offset: 3px">Credits</a></span><span lang="ar" dir="rtl" style="font-family: Amiri, serif; font-size: 17px; color: #E3B955">رحلة آثار</span></div>
 </footer>
 </div>
 <script>
@@ -546,9 +546,9 @@ STOPS.forEach(function(s){var p=px(s);s.x=p.x;s.y=p.y});
 function loadSat(holders){var im=new Image();im.onload=function(){holders.forEach(function(h){var i=$('.sat img',h);i.src=SAT_HI;h.classList.add('has-sat')})};
  im.onerror=function(){var j=new Image();j.onload=function(){holders.forEach(function(h){var i=$('.sat img',h),W=LO.e-LO.w,H=LO.n-LO.s,w=BB.e-BB.w,hh=BB.n-BB.s;
   i.style.width=(W/w*100)+'%';i.style.height=(H/hh*100)+'%';i.style.left=(-(BB.w-LO.w)/w*100)+'%';i.style.top=(-(LO.n-BB.n)/hh*100)+'%';i.src=SAT_LO;h.classList.add('has-sat')})};j.src=SAT_LO};im.src=SAT_HI}
-function sketch(g){for(var i=-2;i<=16;i++)el('line',{x1:i*100,y1:-300,x2:i*100,y2:1300,stroke:'rgba(201,164,92,.08)','stroke-width':2},g);for(i=-3;i<=13;i++)el('line',{x1:-300,y1:i*100,x2:1700,y2:i*100,stroke:'rgba(201,164,92,.08)','stroke-width':2},g);
+function sketch(g){for(var i=-2;i<=16;i++)el('line',{x1:i*100,y1:-300,x2:i*100,y2:1300,stroke:'rgba(227,185,85,.08)','stroke-width':2},g);for(i=-3;i<=13;i++)el('line',{x1:-300,y1:i*100,x2:1700,y2:i*100,stroke:'rgba(227,185,85,.08)','stroke-width':2},g);
  var seed=11,r=function(){seed=(seed*16807)%2147483647;return seed/2147483647},hs=STOPS.filter(function(s){return s.m});for(i=0;i<6;i++)hs.push({x:r()*PW,y:r()*PH});
- hs.forEach(function(h,j){var rx=60+r()*70,ry=rx*(.6+r()*.3),ro=r()*180;for(var c=1;c<=4;c++)el('ellipse',{cx:h.x,cy:h.y,rx:rx*c/2.2,ry:ry*c/2.2,transform:'rotate('+ro+' '+h.x+' '+h.y+')',fill:'none',stroke:'rgba(201,164,92,'+(j<3?.2:.1)+')','stroke-width':2},g)})}
+ hs.forEach(function(h,j){var rx=60+r()*70,ry=rx*(.6+r()*.3),ro=r()*180;for(var c=1;c<=4;c++)el('ellipse',{cx:h.x,cy:h.y,rx:rx*c/2.2,ry:ry*c/2.2,transform:'rotate('+ro+' '+h.x+' '+h.y+')',fill:'none',stroke:'rgba(227,185,85,'+(j<3?.2:.1)+')','stroke-width':2},g)})}
 function loop(list){var d='',L=[],tmp=el('path',{}),svgT=el('svg',{});document.body.appendChild(svgT);svgT.style.cssText='position:absolute;width:0;height:0';svgT.appendChild(tmp);var n=list.length;
  for(var i=0;i<n;i++){var a=list[i],b=list[(i+1)%n],cx=(a.x+b.x)/2,cy=(a.y+b.y)/2,dx=b.x-a.x,dy=b.y-a.y,bd=(i%2?-1:1)*.14,q=' Q'+(cx-dy*bd)+' '+(cy+dx*bd)+' '+b.x+' '+b.y;d+=(i?'':'M'+a.x+' '+a.y)+q;tmp.setAttribute('d','M'+a.x+' '+a.y+q);L.push(tmp.getTotalLength())}
  document.body.removeChild(svgT);var T=L.reduce(function(x,y){return x+y},0),F=[0];for(i=0;i<n;i++)F.push(F[i]+L[i]/T);return {d:d,F:F}}
@@ -565,13 +565,13 @@ var mini=$('.mini'),mplane=$('.mini-plane'),MSEL=[0,1,3,4,7,9].map(function(i){r
 sketch($('.mini-sk'));
 el('path',{d:ML.d,fill:'none',stroke:'rgba(244,239,228,.4)','stroke-width':5,'stroke-dasharray':'6 16','stroke-linecap':'round'},$('.mini-rt'));
 var mline=el('path',{d:ML.d,fill:'none',stroke:'#F0D48F','stroke-width':9,'stroke-linecap':'round'},$('.mini-rt')),mL=mline.getTotalLength();mline.style.strokeDasharray=mL;
-var mpins=MSEL.map(function(s,i){var g=el('g',{transform:'translate('+s.x+' '+s.y+')'},$('.mini-pins'));el('circle',{r:i?20:24,fill:'rgba(10,22,40,.9)',stroke:'#C9A45C','stroke-width':4},g);return el('circle',{r:i?9:11,fill:'#C9A45C',opacity:i?.4:1},g)});
+var mpins=MSEL.map(function(s,i){var g=el('g',{transform:'translate('+s.x+' '+s.y+')'},$('.mini-pins'));el('circle',{r:i?20:24,fill:'rgba(10,22,40,.9)',stroke:'#E3B955','stroke-width':4},g);return el('circle',{r:i?9:11,fill:'#E3B955',opacity:i?.4:1},g)});
 var opts=$$('.sc-book .o[data-at]'),rows=$$('.sc-book .row'),btn=$('.sc-book .tab-btn'),cnt=$('.tm-count'),tap=$('.tap'),scr=$('.ipad-scr');
 function book(t){
  var mw=mini.clientWidth,mh=mini.clientHeight;cam(mplane,CX,CY+10,Math.min(mw/(SX*1.18),mh/(SY*.66*1.3)),50,-8);
  var n=0,last=null,lastAt=0;opts.forEach(function(o){var at=+o.getAttribute('data-at'),on=t>at;o.classList.toggle('on',on);if(on){last=o;lastAt=at;if(o.hasAttribute('data-s'))n++}});
  cnt.textContent=Math.max(1,n)+(n>1?' sites':' site');
- mpins.forEach(function(p,i){var on=i==0||i<=n;p.setAttribute('opacity',on?1:.4);p.setAttribute('fill',on&&i?'#FBE9B7':'#C9A45C')});
+ mpins.forEach(function(p,i){var on=i==0||i<=n;p.setAttribute('opacity',on?1:.4);p.setAttribute('fill',on&&i?'#FBE9B7':'#E3B955')});
  mline.style.strokeDashoffset=mL*(1-(n>=5?ML.F[5]+(1-ML.F[5])*ss(.58,.7,t):ML.F[n]));
  rows.forEach(function(r){r.classList.toggle('on',t>+r.getAttribute('data-at'))});
  btn.classList.toggle('done',t>.82);
@@ -599,7 +599,7 @@ var R=loop(STOPS),N=STOPS.length,F=R.F;
 el('path',{d:R.d,fill:'none',stroke:'rgba(244,239,228,.5)','stroke-width':3,'stroke-dasharray':'4 12','stroke-linecap':'round'},$('.mp-route'));
 var gl=el('path',{d:R.d,fill:'none',stroke:'#F0D48F','stroke-width':6,'stroke-linecap':'round',filter:'url(#glow)'},$('.mp-route')),GL=gl.getTotalLength();gl.style.strokeDasharray=GL;
 var RAD=70,NOUR=STOPS[3],RAH=STOPS[7],fN=el('circle',{cx:NOUR.x,cy:NOUR.y,r:RAD,'class':'fence'},$('.mp-fence')),fR=el('circle',{cx:RAH.x,cy:RAH.y,r:RAD,'class':'fence'},$('.mp-fence'));
-var B=STOPS.map(function(s){el('circle',{cx:s.x,cy:s.y,r:10,fill:'#C9A45C',opacity:.9},bases);return el('circle',{cx:s.x,cy:s.y,r:1,fill:'none'},bases)});
+var B=STOPS.map(function(s){el('circle',{cx:s.x,cy:s.y,r:10,fill:'#E3B955',opacity:.9},bases);return el('circle',{cx:s.x,cy:s.y,r:1,fill:'none'},bases)});
 var carB=el('circle',{r:1,fill:'none'},bases);
 var P3=STOPS.map(function(s,i){var p=document.createElement('div');p.className='p3'+(s.lb?' lb':'');p.innerHTML='<div class="stand"><span class="chipx"><span class="num">'+(i?i:'★')+'</span><span class="nm">'+s.n+'</span></span><span class="stem" style="height:'+s.h+'px"></span></div>';pinsBox.appendChild(p);return p});
 var next=$('.mp-next .t'),chipN=$('.mp-next'),vc=$('.vc'),vid=$('.vid'),vimg=$('.vid-scr img'),vbar=$('.vid-bar'),nf=$('.nour-fill');
