@@ -108,7 +108,7 @@ html.dark .p-planned{background:#24324A;color:#C9D4E6}html.dark .p-progress{back
 <header>
   <img src="../images/logo-aathaar.png" alt="Rihlat Aathaar">
   <nav id="nav"></nav>
-  <div class="who"><span class="small" style="color:#6B7688" title="Back office version">v17.12 · 01:15</span><button class="b small" id="themeBtn" onclick="toggleTheme()" style="background:transparent;color:#E6CE96;border-color:rgba(227,185,85,.5)"></button><span id="who"></span><button class="b small" onclick="logout()">Sign out</button></div>
+  <div class="who"><span class="small" style="color:#6B7688" title="Back office version">v17.12 · 07:30</span><button class="b small" id="themeBtn" onclick="toggleTheme()" style="background:transparent;color:#E6CE96;border-color:rgba(227,185,85,.5)"></button><span id="who"></span><button class="b small" onclick="logout()">Sign out</button></div>
 </header>
 <main id="main"></main>
 </div>
@@ -256,7 +256,7 @@ function clsName(id) { const k = (D.cfg.classes || []).find(x => x.id === id); r
 async function publishFleet() {
   await fs.set("public/fleet", {vehicles: fleetForPlan(), updated: new Date().toISOString()});
   const c = D.cfg;
-  await fs.set("public/config", {classes: c.classes, shortMaxSites: c.shortMaxSites, bufferMin: c.bufferMin, slotStart: c.slotStart, slotEnd: c.slotEnd, slotStep: c.slotStep, visit: c.visit || {}});
+  await fs.set("public/config", {classes: c.classes, shortMaxSites: c.shortMaxSites, bufferMin: c.bufferMin, slotStart: c.slotStart, slotEnd: c.slotEnd, slotStep: c.slotStep, visit: c.visit || {}, testMode: c.testMode !== false});
 }
 async function publishBusy(date) {
   if (!date) return;
@@ -307,6 +307,7 @@ R.today = async function (quiet) {
   const on = D.tablets.filter(online).length;
   const avg = fb.length ? (fb.reduce((s, f) => s + (f.rating || 0), 0) / fb.length).toFixed(1) : "—";
   let h = '<div class="row"><h2>Today</h2><span class="muted">' + new Date().toLocaleDateString("en-GB", {timeZone:"Asia/Riyadh", weekday:"long", day:"numeric", month:"long"}) + '</span><span class="sp"></span><button class="b gold" onclick="go(\'trips\');setTimeout(()=>tripForm(),300)">+ New trip</button></div>';
+  if (D.cfg.testMode !== false) h += '<div class="small warnbar" style="margin-top:12px;padding:8px 12px;border-radius:8px;cursor:pointer" onclick="go(\'setup\')"><b>Test mode is on</b> — tablets follow the latest trip for their vehicle, whatever its date. Turn it off in Setup before real tours ›</div>';
   if (waiting) h += '<div class="card alertbar" style="margin-top:14px;cursor:pointer" onclick="bkFilter=\'requested\';go(\'bookings\')"><b>' + waiting + ' booking request' + (waiting > 1 ? "s" : "") + ' waiting</b> <span class="small">— open Bookings to confirm and allocate a vehicle ›</span></div>';
   h += '<div class="kpis">' + kpi(trips.filter((t,i) => st[i] !== "cancelled").length, "Trips today") + kpi(st.filter(s => s === "progress").length, "In progress") + kpi(st.filter(s => s === "done").length, "Completed")
      + kpi(on + " / " + D.tablets.length, "Tablets online") + kpi(avg, "Rating, last 30 days") + '</div>';
@@ -894,6 +895,9 @@ R.setup = async function () {
     + '<p class="small" style="margin:16px 0 6px"><b>Minutes spent at each site</b> <span class="muted">— used with driving time to work out how long a tour takes.</span></p><div class="form">'
     + RAPlan.SITES.map(x => '<label>' + esc(x.en) + '<input type="number" min="0" id="vs_' + x.id + '" value="' + ((P.visit || {})[x.id] != null ? P.visit[x.id] : x.visit) + '"></label>').join("") + '</div>'
     + '<div class="row" style="margin-top:14px"><button class="b gold small" onclick="saveSettings()">Save prices and planning</button><span class="small muted">Example: full tour of all 5 sites ≈ ' + Math.round(RAPlan.estimate(RAPlan.order(RAPlan.SITES.map(x => x.id)), P) / 6) / 10 + ' hours.</span></div></div>';
+  const tm = P.testMode !== false;
+  h += '<div class="card" style="margin-top:16px"><h3>Testing</h3><label style="flex-direction:row;align-items:center;gap:10px;color:var(--ink);margin-top:8px"><input type="checkbox" id="st_test"' + (tm ? " checked" : "") + ' onchange="saveTestMode(this.checked)"> <b>Test mode</b></label>'
+    + '<p class="small muted" style="margin:6px 0 0">On: each vehicle\'s tablets load the <b>most recently created or edited trip</b> for that vehicle, whatever its date. Confirm a booking (or edit a trip) and the tablets pick it up within about 30 seconds.<br>Off (for real operations): tablets load only <b>today\'s</b> trips, the earliest one first.</p></div>';
   h += '<div class="card" style="margin-top:16px"><h3>Tablet connection file</h3><p class="small muted">Copy this onto each tablet as <b>backoffice.json</b> in the folder <code>Android/data/com.rihlatathar.guide/files/content/</code>, then open the staff menu and choose Reload content. (If these values are built into the app, you can skip this.)</p><pre>' + esc(tabletCfg) + '</pre><button class="b small" onclick="dl(\'backoffice.json\',' + esc(JSON.stringify(tabletCfg)) + ')">Download backoffice.json</button></div>';
   h += '<div class="card"><h3>Connection</h3><p class="small">Project: <b>' + esc(c.projectId) + '</b><br>Signed in as: <b>' + esc(session.email) + '</b></p><button class="b small" onclick="localStorage.removeItem(\'ra_cfg\');logout()">Change connection settings</button></div>';
   h += '<div class="card"><h3>Sites in the tour</h3><table style="margin-top:8px"><tr><th>#</th><th>Code</th><th>Name</th><th>Arabic</th></tr>' + SITES.map((s, i) => '<tr><td>' + (i + 1) + '</td><td>' + esc(s.id) + '</td><td>' + esc(s.en) + '</td><td class="ar">' + esc(s.ar) + '</td></tr>').join("") + '</table></div>';
@@ -904,6 +908,9 @@ async function saveSettings() {
   const visit = {}; RAPlan.SITES.forEach(x => visit[x.id] = +$("vs_" + x.id).value || 0);
   const o = {classes, visit, shortMaxSites: +$("st_short").value || 3, bufferMin: +$("st_buf").value || 0, slotStart: $("st_a").value || "06:00", slotEnd: $("st_b").value || "20:00", slotStep: P.slotStep || 30};
   try { await fs.set("config/settings", o); await loadBase(); await publishFleet(); toast("Saved. The website uses the new prices and times."); go("setup"); } catch (e) { fail(e); }
+}
+async function saveTestMode(on) {
+  try { const c = await fs.get1("config/settings") || {}; c.testMode = on; delete c._id; await fs.set("config/settings", c); await loadBase(); await publishFleet(); toast(on ? "Test mode on: tablets follow the latest trip" : "Test mode off: tablets follow today's trips"); } catch (e) { fail(e); }
 }
 function dl(name, text) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], {type:"application/json"})); a.download = name; a.click(); }
 
