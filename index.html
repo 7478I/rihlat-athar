@@ -16,10 +16,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/icon-64.png">
 <link rel="stylesheet" href="fonts/fonts.css?v=9623e31e">
-<link rel="stylesheet" href="site.css?v=9623e31e">
+<link rel="stylesheet" href="site.css?v=rv3">
 </head>
 <body class="p-main">
 <div id="root"></div>
+<div id="reviews" class="rv"></div>
 <nav class="m-side" id="side" aria-label="Explore">
 <div class="m-side-in">
 <button type="button" class="m-side-tog" aria-expanded="true" aria-controls="side-list"><span class="m-side-ic" aria-hidden="true"><i></i><i></i><i></i></span><span class="m-side-lb">Explore</span><svg class="m-side-ch" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -92,5 +93,6 @@ b.onclick=function(){set(!open);try{sessionStorage.setItem(k,open?'1':'0')}catch
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&open&&matchMedia('(max-width:700px)').matches){set(false);b.focus()}})})();
 RT.mount(Component);
 </script>
+<script src="reviews.js?v=1"></script>
 </body>
 </html>

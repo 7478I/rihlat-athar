@@ -108,7 +108,7 @@ html.dark .p-planned{background:#24324A;color:#C9D4E6}html.dark .p-progress{back
 <header>
   <img src="../images/logo-aathaar.png" alt="Rihlat Aathaar">
   <nav id="nav"></nav>
-  <div class="who"><span class="small" style="color:#6B7688" title="Back office version">v17.12 · 08:20</span><button class="b small" id="themeBtn" onclick="toggleTheme()" style="background:transparent;color:#E6CE96;border-color:rgba(227,185,85,.5)"></button><span id="who"></span><button class="b small" onclick="logout()">Sign out</button></div>
+  <div class="who"><span class="small" style="color:#6B7688" title="Back office version">v17.12 · 08:45</span><button class="b small" id="themeBtn" onclick="toggleTheme()" style="background:transparent;color:#E6CE96;border-color:rgba(227,185,85,.5)"></button><span id="who"></span><button class="b small" onclick="logout()">Sign out</button></div>
 </header>
 <main id="main"></main>
 </div>
@@ -895,9 +895,32 @@ R.feedback = async function () {
   h += '<div class="card" style="flex:1;min-width:280px"><h3>By language</h3><table style="margin-top:8px"><tr><th>Language</th><th class="num">Responses</th><th class="num">Average</th></tr>' + Object.entries(byLang).sort((a, b) => b[1][0] - a[1][0]).map(([l, v]) => '<tr><td>' + esc(LANGS[l] || l) + '</td><td class="num">' + v[0] + '</td><td class="num">' + (v[1] / v[0]).toFixed(1) + '</td></tr>').join("") + '</table></div></div>';
   h += '<div class="card"><h3>Responses</h3>';
   if (!n) h += '<p class="muted">No feedback in this period yet. It appears here after guests finish a tour.</p>';
-  for (const f of fb) h += '<div class="fb"><div class="row"><span class="stars">' + stars(f.rating) + '</span><span class="small muted">' + esc(new Date(f.at || f.date).toLocaleString("en-GB", {timeZone:"Asia/Riyadh", dateStyle:"medium", timeStyle:"short"})) + ' · ' + esc(vehName(f.vehicle)) + ' · ' + esc(LANGS[f.lang] || f.lang) + (f.site ? ' · Most touched by: ' + esc(siteName(f.site)) : "") + '</span></div>' + (f.comment ? '<p style="margin:6px 0 0" dir="auto">' + esc(f.comment) + '</p>' : "") + '</div>';
-  $("main").innerHTML = h + '</div>';
+  for (const f of fb) h += '<div class="fb"><div class="row"><span class="stars">' + stars(f.rating) + '</span><span class="small muted">' + esc(new Date(f.at || f.date).toLocaleString("en-GB", {timeZone:"Asia/Riyadh", dateStyle:"medium", timeStyle:"short"})) + ' · ' + esc(vehName(f.vehicle)) + ' · ' + esc(LANGS[f.lang] || f.lang) + (f.site ? ' · Most touched by: ' + esc(siteName(f.site)) : "") + '</span></div>' + (f.comment ? '<p style="margin:6px 0 0" dir="auto">' + esc(f.comment) + '</p><label class="small" style="flex-direction:row;align-items:center;gap:6px;margin-top:6px;color:var(--ink)"><input type="checkbox"' + (f.public ? " checked" : "") + ' onchange="fbPublic(\'' + f._id + '\',this.checked)"> Show on the website</label>' : "") + '</div>';
+  h += '</div>';
+  // reviews guests left on the website: approve before they are shown
+  const web = (await fs.list("reviews")).sort((a, b) => (b.at || "").localeCompare(a.at || ""));
+  const pend = web.filter(r => r.status === "pending").length;
+  h += '<div class="card"><div class="row"><h3>Reviews from the website</h3><span class="muted small">' + (pend ? pend + " waiting for approval" : "None waiting") + '</span><span class="sp"></span><button class="b small" onclick="publishReviews(true)">Refresh website reviews</button></div>';
+  if (!web.length) h += '<p class="muted small">Guests can leave a review at the bottom of the home page. They appear here first.</p>';
+  for (const r of web) h += '<div class="fb"><div class="row"><span class="stars">' + stars(r.rating) + '</span><b>' + esc(r.name || "(no name)") + '</b><span class="small muted">' + esc(r.at ? new Date(r.at).toLocaleString("en-GB", {timeZone:"Asia/Riyadh", dateStyle:"medium", timeStyle:"short"}) : "") + (r.ref ? " · " + esc(r.ref) : "") + '</span><span class="sp"></span>'
+    + (r.status === "approved" ? '<span class="pill p-done">On the website</span><button class="b small" onclick="reviewSet(\'' + r._id + '\',\'hidden\')">Hide</button>'
+       : '<span class="pill ' + (r.status === "hidden" ? "p-cancelled" : "p-progress") + '">' + (r.status === "hidden" ? "Hidden" : "Waiting") + '</span><button class="b small gold" onclick="reviewSet(\'' + r._id + '\',\'approved\')">Approve</button>')
+    + '<button class="b small danger" onclick="reviewDel(\'' + r._id + '\')">Delete</button></div><p style="margin:6px 0 0" dir="auto">' + esc(r.comment) + '</p></div>';
+  h += '</div>';
+  $("main").innerHTML = h;
 };
+/** The public copy the home page reads: approved website reviews plus tablet comments ticked "Show on the website". No contact details. */
+async function publishReviews(say) {
+  const [fb, web] = await Promise.all([fs.list("feedback"), fs.list("reviews")]);
+  const items = fb.filter(f => f.public && f.comment).map(f => ({rating: f.rating || 5, comment: f.comment, name: "", lang: f.lang || "", month: (f.date || "").slice(0, 7), source: "tour", at: f.at || f.date || ""}))
+    .concat(web.filter(r => r.status === "approved").map(r => ({rating: r.rating || 5, comment: r.comment, name: r.name || "", lang: r.lang || "", month: (r.at || "").slice(0, 7), source: "web", at: r.at || ""})))
+    .sort((a, b) => b.at.localeCompare(a.at)).slice(0, 60);
+  await fs.set("public/reviews", {items, updated: new Date().toISOString()});
+  if (say) toast(items.length + " review(s) on the website");
+}
+async function fbPublic(id, on) { try { await fs.set("feedback/" + id, {public: on}); await publishReviews(); toast(on ? "Shown on the website" : "Removed from the website"); } catch (e) { fail(e); } }
+async function reviewSet(id, status) { try { await fs.set("reviews/" + id, {status}); await publishReviews(); toast(status === "approved" ? "Approved: now on the website" : "Hidden from the website"); go("feedback"); } catch (e) { fail(e); } }
+async function reviewDel(id) { if (!confirm("Delete this review?")) return; try { await fs.del("reviews/" + id); await publishReviews(); go("feedback"); } catch (e) { fail(e); } }
 
 // ---- Reports
 let rpFrom = today(-30), rpTo = today();
