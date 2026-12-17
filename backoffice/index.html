@@ -108,7 +108,7 @@ html.dark .p-planned{background:#24324A;color:#C9D4E6}html.dark .p-progress{back
 <header>
   <img src="../images/logo-aathaar.png" alt="Rihlat Aathaar">
   <nav id="nav"></nav>
-  <div class="who"><span class="small" style="color:#6B7688" title="Back office version">v17.12 · 08:55</span><button class="b small" id="themeBtn" onclick="toggleTheme()" style="background:transparent;color:#E6CE96;border-color:rgba(227,185,85,.5)"></button><span id="who"></span><button class="b small" onclick="logout()">Sign out</button></div>
+  <div class="who"><span class="small" style="color:#6B7688" title="Back office version">v17.12 · 09:10</span><button class="b small" id="themeBtn" onclick="toggleTheme()" style="background:transparent;color:#E6CE96;border-color:rgba(227,185,85,.5)"></button><span id="who"></span><button class="b small" onclick="logout()">Sign out</button></div>
 </header>
 <main id="main"></main>
 </div>
@@ -465,9 +465,36 @@ const WEB_SITES = {nour: "Jabal al-Nour", thawr: "Jabal Thawr", mualla: "Jannat 
 const BSTATUS = {requested: ["Request", "p-progress"], confirmed: ["Confirmed", "p-done"], declined: ["Declined", "p-cancelled"], cancelled: ["Cancelled", "p-cancelled"]};
 let bkFilter = "requested";
 
+// ---- Messages to guests (WhatsApp formatting: *bold*, _italic_)
+const SITE_URL = "https://7478i.github.io/rihlat-athar/";
+const SIGN = "\n\nWith warm regards,\n*Rihlat Aathaar* · رحلة آثار\n_Private ziyarah in Makkah & Madinah_\n" + SITE_URL;
+function guestName(b) { const n = String(b.name || "").trim(); return n ? n.replace(/\s+family$/i, " family") : "Honoured guest"; }
+function longDate(d) { if (!d) return ""; const p = d.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString("en-GB", {weekday: "long", day: "numeric", month: "long", year: "numeric"}); }
+function msgConfirm(b, time, v, price) {
+  const stops = (b.tourSites || []).map(siteName).concat((b.sites || []).filter(x => !RAPlan.WEB_TO_TOUR[x]).map(x => WEB_SITES[x] || x));
+  const n = +b.guests || 0;
+  return "السلام عليكم ورحمة الله وبركاته\n\nDear " + guestName(b) + ",\n\nIt is our honour to confirm your private ziyarah with *Rihlat Aathaar*. Everything has been arranged for you."
+    + "\n\n✦ *Your journey*\n" + longDate(b.date) + "\nPick-up at *" + time + "* from the lobby of " + (b.hotel || "your hotel")
+    + "\n" + (n ? n + " guest" + (n > 1 ? "s" : "") + " · " : "") + "Private " + (clsName(v.cls) || "vehicle") + (b.estMin ? "\nAbout " + hours(b.estMin).replace(".5", "½").replace(" h", " hours") + ", returning you to your hotel" : "")
+    + (stops.length ? "\n\n✦ *Your route*\n" + stops.map((x, i) => (i + 1) + ". " + x).join("\n") : "")
+    + "\n\n✦ *On the day*\n" + (v.driver ? "Your chauffeur, " + v.driver + ", " : "Your chauffeur ") + "will be waiting for you in the hotel lobby and will message you on arrival."
+    + " Each seat has its own screen, telling the story of every site in your language as you travel. Modest dress and comfortable shoes are recommended."
+    + "\n\nBooking reference: *" + (b.ref || "") + "*" + (price ? "\nTotal: *SAR " + money(price) + "* for the vehicle, payable before the journey. We will share the payment details with you." : "")
+    + "\n\nShould you need anything at all, simply reply to this message — we are here for you.\n\nMay Allah accept your visit and your prayers." + SIGN;
+}
+function msgDecline(b) {
+  return "السلام عليكم ورحمة الله وبركاته\n\nDear " + guestName(b) + ",\n\nThank you for choosing *Rihlat Aathaar* for your ziyarah (request " + (b.ref || "") + ")."
+    + "\n\nWe are sorry that our vehicles are fully reserved on " + longDate(b.date) + (b.time ? " at " + b.time : "") + ", and we would not wish to offer you anything less than our full care."
+    + "\n\nWe would be delighted to arrange your journey at another time. Simply reply with a day or time that suits you, and we will hold it for you." + SIGN;
+}
+function msgCancel(b) {
+  return "السلام عليكم ورحمة الله وبركاته\n\nDear " + guestName(b) + ",\n\nAs discussed, your ziyarah on " + longDate(b.date) + " (reference " + (b.ref || "") + ") has been cancelled."
+    + "\n\nShould you wish to travel with us on another day, it would be our pleasure — simply reply to this message." + SIGN;
+}
+function msgHello(b) { return "السلام عليكم ورحمة الله وبركاته\n\nDear " + guestName(b) + ",\n\nThis is *Rihlat Aathaar*, regarding your ziyarah request " + (b.ref || "") + ". "; }
 function waLink(contact, text) {
   const c = String(contact || "").trim();
-  if (c.includes("@")) return "mailto:" + encodeURIComponent(c) + "?subject=" + encodeURIComponent("Your Rihlat Aathaar booking") + "&body=" + encodeURIComponent(text);
+  if (c.includes("@")) return "mailto:" + encodeURIComponent(c) + "?subject=" + encodeURIComponent("Your private ziyarah with Rihlat Aathaar") + "&body=" + encodeURIComponent(text);
   let d = c.replace(/\D/g, "");
   if (d.startsWith("00")) d = d.slice(2);
   if (d.length === 10 && d.startsWith("05")) d = "966" + d.slice(1);
@@ -500,7 +527,7 @@ function bookingCard(b) {
   const stops = (b.tourSites || []);
   const extras = [b.wheelchair ? "Wheelchair assistance" : "", b.childSeats ? "Child seats" : "", b.lang ? b.lang + "-speaking guide" : ""].filter(Boolean);
   const other = (b.sites || []).filter(x => !RAPlan.WEB_TO_TOUR[x]).map(x => WEB_SITES[x] || x);
-  const contactLink = waLink(b.contact, "Assalamu alaikum. This is Rihlat Aathaar about your booking " + b.ref + ".");
+  const contactLink = waLink(b.contact, msgHello(b));
   let h = '<div class="card" id="bk_' + esc(b._id) + '"><div class="row"><h3>' + esc(b.ref || b._id) + '</h3><span class="pill ' + st[1] + '">' + st[0] + '</span><span class="small muted">' + esc(b.source || "Website") + ' · received ' + ago(b.created) + '</span><span class="sp"></span>'
     + (contactLink ? '<a class="b small" target="_blank" rel="noopener" href="' + esc(contactLink) + '">Message guest</a>' : "") + '</div>';
   h += '<div class="form" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">'
@@ -573,8 +600,7 @@ async function confirmBooking(id) {
       updated: new Date().toISOString(), updatedBy: session.email});
     await fs.set("bookings/" + id, {status: "confirmed", tripId: trip._id, vehicle, time, price, confirmedBy: session.email, confirmedAt: new Date().toISOString()});
     await publishBusy(b.date);
-    const msg = "Assalamu alaikum " + (b.name || "") + ",\n\nYour Rihlat Aathaar journey is confirmed.\n\nReference: " + (b.ref || id) + "\nDate: " + fmtDate(b.date) + "\nPick-up: " + time + " from " + (b.hotel || "your hotel lobby")
-      + "\nVehicle: " + clsName(v.cls) + "\nGuests: " + b.guests + (price ? "\nPrice: SAR " + money(price) + " (payable before the journey)" : "") + "\n\nWe look forward to welcoming you.";
+    const msg = msgConfirm(b, time, v, price);
     const link = waLink(b.contact, msg);
     toast("Confirmed and allocated to " + vehName(vehicle) + ".");
     if (link) window.open(link, "_blank", "noopener");
@@ -587,7 +613,7 @@ async function declineBooking(id) {
   if (reason === null) return;
   try {
     await fs.set("bookings/" + id, {status: "declined", reason, declinedBy: session.email, declinedAt: new Date().toISOString()});
-    const link = waLink(b.contact, "Assalamu alaikum " + (b.name || "") + ",\n\nThank you for your request " + (b.ref || id) + ". Unfortunately we cannot serve " + fmtDate(b.date) + (b.time ? " at " + b.time : "") + ". We would be glad to suggest another time.");
+    const link = waLink(b.contact, msgDecline(b));
     if (link && confirm("Send the guest a message suggesting another time?")) window.open(link, "_blank", "noopener");
     go("bookings");
   } catch (e) { fail(e); }
@@ -599,6 +625,8 @@ async function cancelBooking(id) {
     await fs.set("bookings/" + id, {status: "cancelled", cancelledBy: session.email, cancelledAt: new Date().toISOString()});
     if (b.tripId) await fs.set("trips/" + b.tripId, {status: "cancelled"});
     await publishBusy(b.date);
+    const link = waLink(b.contact, msgCancel(b));
+    if (link && confirm("Send the guest a short cancellation message?")) window.open(link, "_blank", "noopener");
     go("bookings");
   } catch (e) { fail(e); }
 }
