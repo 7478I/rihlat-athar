@@ -108,7 +108,7 @@ html.dark .p-planned{background:#24324A;color:#C9D4E6}html.dark .p-progress{back
 <header>
   <img src="../images/logo-aathaar.png" alt="Rihlat Aathaar">
   <nav id="nav"></nav>
-  <div class="who"><span class="small" style="color:#6B7688" title="Back office version">v17.12 · 08:45</span><button class="b small" id="themeBtn" onclick="toggleTheme()" style="background:transparent;color:#E6CE96;border-color:rgba(227,185,85,.5)"></button><span id="who"></span><button class="b small" onclick="logout()">Sign out</button></div>
+  <div class="who"><span class="small" style="color:#6B7688" title="Back office version">v17.12 · 08:55</span><button class="b small" id="themeBtn" onclick="toggleTheme()" style="background:transparent;color:#E6CE96;border-color:rgba(227,185,85,.5)"></button><span id="who"></span><button class="b small" onclick="logout()">Sign out</button></div>
 </header>
 <main id="main"></main>
 </div>
@@ -898,10 +898,12 @@ R.feedback = async function () {
   for (const f of fb) h += '<div class="fb"><div class="row"><span class="stars">' + stars(f.rating) + '</span><span class="small muted">' + esc(new Date(f.at || f.date).toLocaleString("en-GB", {timeZone:"Asia/Riyadh", dateStyle:"medium", timeStyle:"short"})) + ' · ' + esc(vehName(f.vehicle)) + ' · ' + esc(LANGS[f.lang] || f.lang) + (f.site ? ' · Most touched by: ' + esc(siteName(f.site)) : "") + '</span></div>' + (f.comment ? '<p style="margin:6px 0 0" dir="auto">' + esc(f.comment) + '</p><label class="small" style="flex-direction:row;align-items:center;gap:6px;margin-top:6px;color:var(--ink)"><input type="checkbox"' + (f.public ? " checked" : "") + ' onchange="fbPublic(\'' + f._id + '\',this.checked)"> Show on the website</label>' : "") + '</div>';
   h += '</div>';
   // reviews guests left on the website: approve before they are shown
-  const web = (await fs.list("reviews")).sort((a, b) => (b.at || "").localeCompare(a.at || ""));
+  let web = [], rulesOld = false;
+  try { web = (await fs.list("reviews")).sort((a, b) => (b.at || "").localeCompare(a.at || "")); } catch (e) { rulesOld = true; }
   const pend = web.filter(r => r.status === "pending").length;
   h += '<div class="card"><div class="row"><h3>Reviews from the website</h3><span class="muted small">' + (pend ? pend + " waiting for approval" : "None waiting") + '</span><span class="sp"></span><button class="b small" onclick="publishReviews(true)">Refresh website reviews</button></div>';
-  if (!web.length) h += '<p class="muted small">Guests can leave a review at the bottom of the home page. They appear here first.</p>';
+  if (rulesOld) h += '<p class="err small">Website reviews cannot be read yet: publish the new database rules in Firebase (Firestore → Rules).</p>';
+  else if (!web.length) h += '<p class="muted small">Guests can leave a review at the bottom of the home page. They appear here first.</p>';
   for (const r of web) h += '<div class="fb"><div class="row"><span class="stars">' + stars(r.rating) + '</span><b>' + esc(r.name || "(no name)") + '</b><span class="small muted">' + esc(r.at ? new Date(r.at).toLocaleString("en-GB", {timeZone:"Asia/Riyadh", dateStyle:"medium", timeStyle:"short"}) : "") + (r.ref ? " · " + esc(r.ref) : "") + '</span><span class="sp"></span>'
     + (r.status === "approved" ? '<span class="pill p-done">On the website</span><button class="b small" onclick="reviewSet(\'' + r._id + '\',\'hidden\')">Hide</button>'
        : '<span class="pill ' + (r.status === "hidden" ? "p-cancelled" : "p-progress") + '">' + (r.status === "hidden" ? "Hidden" : "Waiting") + '</span><button class="b small gold" onclick="reviewSet(\'' + r._id + '\',\'approved\')">Approve</button>')
