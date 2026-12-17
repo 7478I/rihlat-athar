@@ -108,7 +108,7 @@ html.dark .p-planned{background:#24324A;color:#C9D4E6}html.dark .p-progress{back
 <header>
   <img src="../images/logo-aathaar.png" alt="Rihlat Aathaar">
   <nav id="nav"></nav>
-  <div class="who"><span class="small" style="color:#6B7688" title="Back office version">v17.12 · 08:00</span><button class="b small" id="themeBtn" onclick="toggleTheme()" style="background:transparent;color:#E6CE96;border-color:rgba(227,185,85,.5)"></button><span id="who"></span><button class="b small" onclick="logout()">Sign out</button></div>
+  <div class="who"><span class="small" style="color:#6B7688" title="Back office version">v17.12 · 08:20</span><button class="b small" id="themeBtn" onclick="toggleTheme()" style="background:transparent;color:#E6CE96;border-color:rgba(227,185,85,.5)"></button><span id="who"></span><button class="b small" onclick="logout()">Sign out</button></div>
 </header>
 <main id="main"></main>
 </div>
@@ -790,7 +790,7 @@ R.fleet = async function (quiet) {
   let h = '<div class="row"><h2>Fleet</h2></div>';
   h += '<div class="card" style="margin-top:16px"><div class="row"><h3>Vehicles</h3><span class="sp"></span><button class="b gold small" onclick="vehForm()">+ Add vehicle</button></div><div id="vehFormBox"></div><table style="margin-top:10px"><tr><th>Code</th><th>Name</th><th>Type</th><th class="num">Seats</th><th>Shift</th><th>Plate</th><th>Driver</th><th>Driver phone</th><th class="num">Tablets</th><th></th></tr>';
   if (!D.vehicles.length) h += '<tr><td colspan="10" class="muted">No vehicles yet.</td></tr>';
-  for (const v of D.vehicles) h += '<tr><td><b>' + esc(v._id) + '</b>' + (v.active === false ? ' <span class="pill p-cancelled">Off</span>' : "") + '</td><td>' + esc(v.name) + '</td><td>' + esc(clsName(v.cls)) + '</td><td class="num">' + (v.seats ? esc(v.seats) : '<span class="err">set</span>') + '</td><td class="small">' + esc((v.shiftStart || "") + (v.shiftEnd ? "–" + v.shiftEnd : "")) + '</td><td>' + esc(v.plate) + '</td><td>' + esc(v.driver) + '</td><td>' + esc(v.phone) + '</td><td class="num">' + D.tablets.filter(t => t.vehicle === v._id).length + '</td><td style="white-space:nowrap"><button class="b small" onclick="vehForm(\'' + esc(v._id) + '\')">Edit</button> <button class="b small" onclick="driverLogin(\'' + esc(v._id) + '\')">' + (v.driverUser ? "Driver login: " + esc(v.driverUser) : "+ Driver login") + '</button> <button class="b small danger" onclick="delVeh(\'' + esc(v._id) + '\')">Delete</button></td></tr>';
+  for (const v of D.vehicles) h += '<tr><td><b>' + esc(v._id) + '</b>' + (v.active === false ? ' <span class="pill p-cancelled">Off</span>' : "") + '</td><td>' + esc(v.name) + '</td><td>' + esc(clsName(v.cls)) + '</td><td class="num">' + (v.seats ? esc(v.seats) : '<span class="err">set</span>') + '</td><td class="small">' + esc((v.shiftStart || "") + (v.shiftEnd ? "–" + v.shiftEnd : "")) + '</td><td>' + esc(v.plate) + '</td><td>' + esc(v.driver) + '</td><td>' + esc(v.phone) + '</td><td class="num">' + D.tablets.filter(t => t.vehicle === v._id).length + '</td><td style="white-space:nowrap"><button class="b small" onclick="vehForm(\'' + esc(v._id) + '\')">Edit</button> <button class="b small" onclick="driverLogin(\'' + esc(v._id) + '\')">' + (v.driverUser ? "New driver login (" + esc(v.driverUser) + ")" : "+ Driver login") + '</button> <button class="b small danger" onclick="delVeh(\'' + esc(v._id) + '\')">Delete</button></td></tr>';
   h += '</table></div>';
   const tabs = D.tablets.slice().sort((a, b) => (a.vehicle || "~").localeCompare(b.vehicle || "~") || (a.label || "").localeCompare(b.label || ""));
   h += '<div class="card"><div class="row"><h3>Tablets</h3><span class="muted small">A new tablet appears here by itself the first time it connects. Tick several tablets to assign them to a vehicle in one go; seats are numbered automatically.</span></div>'
@@ -832,21 +832,35 @@ async function saveVeh() {
 const DRIVER_DOMAIN = "@driver.rihlataathaar.app";
 async function driverLogin(vid) {
   const v = D.vehicles.find(x => x._id === vid) || {};
-  const user = (prompt("Driver user name for " + (v.name || vid) + " (letters and numbers):", v.driverUser || vid.toLowerCase()) || "").trim().toLowerCase().replace(/[^a-z0-9._-]/g, "");
-  if (!user) return;
-  const pass = prompt("Password for " + user + " (at least 6 characters). Give it to the driver:", "") || "";
-  if (pass.length < 6) return toast("The password needs at least 6 characters");
-  const c = cfg(), email = user + DRIVER_DOMAIN;
-  const call = async (fn) => { const r = await fetch(c.authBase + "/accounts:" + fn + "?key=" + c.apiKey, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({email, password: pass, returnSecureToken: true})}); return [r.ok, await r.json()]; };
+  const c = cfg(), base = vid.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const abc = "abcdefghjkmnpqrstuvwxyz", num = "23456789", rnd = (set, n) => Array.from(crypto.getRandomValues(new Uint32Array(n)), x => set[x % set.length]).join("");
+  const pass = rnd(abc, 4) + rnd(num, 4);
+  const signUp = async email => { const r = await fetch(c.authBase + "/accounts:signUp?key=" + c.apiKey, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({email, password: pass, returnSecureToken: true})}); return [r.ok, await r.json()]; };
   try {
-    let [ok, j] = await call("signUp");
-    if (!ok && /EMAIL_EXISTS/.test(JSON.stringify(j))) [ok, j] = await call("signInWithPassword");
-    if (!ok) return toast(/EMAIL_EXISTS|INVALID/.test(JSON.stringify(j)) ? "That user name exists with a different password. Choose another name." : "Could not create the login: " + ((j.error && j.error.message) || ""));
+    let user = "", j = null;
+    for (let n = 1; n <= 20 && !user; n++) {           // a new login each time; v01, then v01-2, v01-3 ... if one is taken
+      const u = n === 1 ? base : base + "-" + n;
+      const [ok, res] = await signUp(u + DRIVER_DOMAIN);
+      if (ok) { user = u; j = res; }
+      else if (!/EMAIL_EXISTS/.test(JSON.stringify(res))) return toast("Could not create the login: " + ((res.error && res.error.message) || "") + (/OPERATION_NOT_ALLOWED/.test(JSON.stringify(res)) ? " (turn on Email/Password in Firebase Authentication)" : ""));
+    }
+    if (!user) return toast("Could not find a free user name");
+    if (v.driverUser) { const old = (await fs.list("drivers")).filter(d => d.vehicle === vid); for (const d of old) await fs.del("drivers/" + d._id); }   // the old login stops working
     await fs.set("drivers/" + j.localId, {vehicle: vid, user, name: v.driver || "", phone: v.phone || "", updated: new Date().toISOString()});
     await fs.set("vehicles/" + vid, {driverUser: user});
     await loadBase();
-    alert("Driver login ready for " + (v.name || vid) + ".\n\nPage: " + location.origin + location.pathname.replace(/backoffice\/.*$/, "driver/") + "\nUser name: " + user + "\nPassword: " + pass + "\n\nSend these to the driver.");
+    const page = location.origin + location.pathname.replace(/backoffice\/.*$/, "driver/");
+    const text = "Rihlat Aathaar driver login\n" + (v.name || vid) + "\n\nPage: " + page + "\nUser name: " + user + "\nPassword: " + pass;
     go("fleet");
+    setTimeout(() => {
+      $("vehFormBox").innerHTML = '<div class="card warnbar" style="margin:14px 0"><h3>Driver login for ' + esc(v.name || vid) + '</h3>'
+        + '<pre style="background:none;padding:0;margin:10px 0;font-size:15px;white-space:pre-wrap">Page:      ' + esc(page) + '\nUser name: ' + esc(user) + '\nPassword:  ' + esc(pass) + '</pre>'
+        + '<p class="small">Shown once — share it with the driver now. Making a new login later replaces this one.</p><div class="row">'
+        + '<button class="b small gold" id="cpLogin">Copy</button>'
+        + (v.phone ? '<a class="b small" target="_blank" rel="noopener" href="' + waLink(v.phone, text) + '">Send to ' + esc(v.driver || "driver") + ' on WhatsApp</a>' : "")
+        + '<button class="b small" onclick="$(\'vehFormBox\').innerHTML=\'\'">Done</button></div></div>';
+      $("cpLogin").onclick = () => { navigator.clipboard.writeText(text).then(() => toast("Copied")); };
+    }, 600);
   } catch (e) { fail(e); }
 }
 async function delVeh(id) { if (D.tablets.some(t => t.vehicle === id)) return toast("Move or unassign its tablets first"); if (!confirm("Delete vehicle " + id + "?")) return; try { await fs.del("vehicles/" + id); go("fleet"); } catch (e) { fail(e); } }
