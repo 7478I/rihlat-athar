@@ -108,7 +108,7 @@ html.dark .p-planned{background:#24324A;color:#C9D4E6}html.dark .p-progress{back
 <header>
   <img src="../images/logo-aathaar.png" alt="Rihlat Aathaar">
   <nav id="nav"></nav>
-  <div class="who"><span class="small" style="color:#6B7688" title="Back office version">v17.12 · 09:10</span><button class="b small" id="themeBtn" onclick="toggleTheme()" style="background:transparent;color:#E6CE96;border-color:rgba(227,185,85,.5)"></button><span id="who"></span><button class="b small" onclick="logout()">Sign out</button></div>
+  <div class="who"><span class="small" style="color:#6B7688" title="Back office version">v17.12 · 09:30</span><button class="b small" id="themeBtn" onclick="toggleTheme()" style="background:transparent;color:#E6CE96;border-color:rgba(227,185,85,.5)"></button><span id="who"></span><button class="b small" onclick="logout()">Sign out</button></div>
 </header>
 <main id="main"></main>
 </div>
@@ -465,33 +465,96 @@ const WEB_SITES = {nour: "Jabal al-Nour", thawr: "Jabal Thawr", mualla: "Jannat 
 const BSTATUS = {requested: ["Request", "p-progress"], confirmed: ["Confirmed", "p-done"], declined: ["Declined", "p-cancelled"], cancelled: ["Cancelled", "p-cancelled"]};
 let bkFilter = "requested";
 
-// ---- Messages to guests (WhatsApp formatting: *bold*, _italic_)
+// ---- Messages to guests in English, Arabic or Urdu (WhatsApp formatting: *bold*, _italic_)
 const SITE_URL = "https://7478i.github.io/rihlat-athar/";
-const SIGN = "\n\nWith warm regards,\n*Rihlat Aathaar* · رحلة آثار\n_Private ziyarah in Makkah & Madinah_\n" + SITE_URL;
-function guestName(b) { const n = String(b.name || "").trim(); return n ? n.replace(/\s+family$/i, " family") : "Honoured guest"; }
-function longDate(d) { if (!d) return ""; const p = d.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString("en-GB", {weekday: "long", day: "numeric", month: "long", year: "numeric"}); }
+const MSG_LANGS = {en: "English", ar: "العربية", ur: "اردو"};
+const WEB_SITES_AR = {nour: "جبل النور", thawr: "جبل ثور", mualla: "مقبرة المعلاة", mina: "منى", muzdalifah: "مزدلفة", rahmah: "عرفات وجبل الرحمة", nimrah: "مسجد نمرة",
+  jin: "مسجد الجن", aisha: "مسجد عائشة", zubaida: "عين زبيدة", quba: "مسجد قباء", uhud: "جبل أحد وساحة الشهداء", qiblatayn: "مسجد القبلتين", khandaq: "المساجد السبعة",
+  baqi: "مقبرة البقيع", hejaz: "متحف سكة حديد الحجاز", jumuah: "مسجد الجمعة", miqat: "مسجد الميقات", uthman: "بئر عثمان"};
+/** Language for this guest's messages: chosen by staff, else the language asked for on the website, else Arabic if the name is written in Arabic letters. */
+function msgLang(b) {
+  if (b.msgLang && MSG_LANGS[b.msgLang]) return b.msgLang;
+  const l = String(b.lang || "").toLowerCase();
+  if (/arab|عرب/.test(l)) return "ar";
+  if (/urdu|اردو/.test(l)) return "ur";
+  if (/[\u0600-\u06FF]/.test(b.name || "")) return /[ٹڈڑںےۓھ]/.test(b.name) ? "ur" : "ar";
+  return "en";
+}
+function stopName(id, L) {   // tour stop or website site id, in the message language
+  const t = RAPlan.SITES.find(x => x.id === id), webId = Object.keys(RAPlan.WEB_TO_TOUR).find(w => RAPlan.WEB_TO_TOUR[w] === id) || id;
+  if (L !== "en") return (t && t.ar) || WEB_SITES_AR[webId] || WEB_SITES_AR[id] || WEB_SITES[id] || id;
+  return t ? t.en : (WEB_SITES[id] || id);
+}
+function longDate(d, L) {
+  if (!d) return ""; const p = d.split("-"), dt = new Date(+p[0], +p[1] - 1, +p[2]);
+  const loc = L === "ar" ? "ar-SA-u-ca-gregory-nu-latn" : L === "ur" ? "ur-PK-u-nu-latn" : "en-GB";
+  try { return dt.toLocaleDateString(loc, {weekday: "long", day: "numeric", month: "long", year: "numeric"}); } catch (e) { return d; }
+}
+function guestsTxt(n, L) {
+  if (!n) return "";
+  if (L === "ar") return n === 1 ? "ضيف واحد" : n === 2 ? "ضيفان" : n <= 10 ? n + " ضيوف" : n + " ضيفًا";
+  if (L === "ur") return n + " مہمان";
+  return n + " guest" + (n > 1 ? "s" : "");
+}
+const M = {
+  en: {hi: "السلام عليكم ورحمة الله وبركاته", dear: n => "Dear " + (n || "Honoured guest") + ",",
+    sign: "With warm regards,\n*Rihlat Aathaar* · رحلة آثار\n_Private ziyarah in Makkah & Madinah_",
+    conf: "It is our honour to confirm your private ziyarah with *Rihlat Aathaar*. Everything has been arranged for you.",
+    jour: "Your journey", route: "Your route", day: "On the day",
+    pick: (t, h) => "Pick-up at *" + t + "* from the lobby of " + (h || "your hotel"), priv: c => "Private " + c,
+    dur: h => "About " + h + " hours, returning you to your hotel",
+    drv: d => (d ? "Your chauffeur, " + d + ", " : "Your chauffeur ") + "will be waiting for you in the hotel lobby and will message you on arrival. Each seat has its own screen, telling the story of every site in your language as you travel. Modest dress and comfortable shoes are recommended.",
+    ref: r => "Booking reference: *" + r + "*", total: p => "Total: *SAR " + p + "* for the vehicle, payable before the journey. We will share the payment details with you.",
+    help: "Should you need anything at all, simply reply to this message — we are here for you.", pray: "May Allah accept your visit and your prayers.",
+    decl: (r, d) => "Thank you for choosing *Rihlat Aathaar* for your ziyarah (request " + r + ").\n\nWe are sorry that our vehicles are fully reserved on " + d + ", and we would not wish to offer you anything less than our full care.\n\nWe would be delighted to arrange your journey at another time. Simply reply with a day or time that suits you, and we will hold it for you.",
+    at: t => " at " + t,
+    canc: (d, r) => "As discussed, your ziyarah on " + d + " (reference " + r + ") has been cancelled.\n\nShould you wish to travel with us on another day, it would be our pleasure — simply reply to this message.",
+    hello: r => "This is *Rihlat Aathaar*, regarding your ziyarah request " + r + ". "},
+  ar: {hi: "السلام عليكم ورحمة الله وبركاته", dear: n => "ضيفنا الكريم" + (n ? " " + n : "") + "،",
+    sign: "مع أطيب التحيات،\n*رحلة آثار* · Rihlat Aathaar\n_زيارات خاصة في مكة المكرمة والمدينة المنورة_",
+    conf: "يسعدنا ويشرّفنا تأكيد رحلة زيارتكم الخاصة مع *رحلة آثار*، وقد أعددنا كل شيء لاستقبالكم.",
+    jour: "تفاصيل الرحلة", route: "مسار الزيارة", day: "يوم الرحلة",
+    pick: (t, h) => "الانطلاق الساعة *" + t + "* من بهو " + (h ? "فندق " + h : "فندقكم"), priv: c => "سيارة خاصة " + c,
+    dur: h => "مدة الرحلة نحو " + h + " ساعة، ثم العودة إلى فندقكم",
+    drv: d => "سيكون سائقكم" + (d ? " " + d : "") + " في انتظاركم في بهو الفندق، وسيراسلكم عند وصوله. ولكل مقعد شاشته الخاصة التي تروي قصة كل موقع بلغتكم أثناء الطريق. ننصح بلباس محتشم وحذاء مريح.",
+    ref: r => "رقم الحجز: *" + r + "*", total: p => "الإجمالي: *" + p + " ريال* للسيارة، يُدفع قبل موعد الرحلة، وسنرسل لكم تفاصيل الدفع.",
+    help: "إن احتجتم إلى أي شيء، يكفي الرد على هذه الرسالة؛ فنحن في خدمتكم.", pray: "تقبّل الله زيارتكم ودعاءكم.",
+    decl: (r, d) => "شكرًا لاختياركم *رحلة آثار* لزيارتكم (طلب رقم " + r + ").\n\nنعتذر إليكم، فجميع مركباتنا محجوزة يوم " + d + "، ولا نرضى أن نقدّم لكم إلا خدمة تليق بكم.\n\nيسعدنا ترتيب رحلتكم في موعد آخر؛ يكفي أن تردّوا علينا باليوم أو الوقت المناسب لكم، وسنحجزه لكم.",
+    at: t => " الساعة " + t,
+    canc: (d, r) => "كما اتفقنا، تم إلغاء زيارتكم المقررة يوم " + d + " (رقم الحجز " + r + ").\n\nوإن رغبتم في مرافقتنا في يوم آخر فيسعدنا ذلك؛ يكفي الرد على هذه الرسالة.",
+    hello: r => "معكم *رحلة آثار* بخصوص طلب زيارتكم رقم " + r + ". "},
+  ur: {hi: "السلام علیکم ورحمۃ اللہ وبرکاتہ", dear: n => "محترم" + (n ? " " + n : " مہمان") + "،",
+    sign: "نیک تمناؤں کے ساتھ،\n*رحلة آثار* · Rihlat Aathaar\n_مکہ مکرمہ اور مدینہ منورہ میں نجی زیارات_",
+    conf: "*رحلة آثار* کے ساتھ آپ کی نجی زیارت کی تصدیق کرتے ہوئے ہمیں بے حد خوشی ہے۔ آپ کے لیے تمام انتظامات مکمل ہیں۔",
+    jour: "آپ کا سفر", route: "زیارت کا راستہ", day: "سفر کے دن",
+    pick: (t, h) => "*" + t + "* بجے " + (h ? h + " کی لابی" : "ہوٹل کی لابی") + " سے روانگی", priv: c => "نجی " + c,
+    dur: h => "تقریباً " + h + " گھنٹے، اس کے بعد ہوٹل واپسی",
+    drv: d => "آپ کے ڈرائیور" + (d ? " " + d : "") + " ہوٹل کی لابی میں آپ کے منتظر ہوں گے اور پہنچنے پر آپ کو پیغام بھیجیں گے۔ ہر نشست پر الگ اسکرین ہے جو سفر کے دوران ہر مقام کی کہانی آپ کی زبان میں سناتی ہے۔ باوقار لباس اور آرام دہ جوتے پہننے کا مشورہ ہے۔",
+    ref: r => "بکنگ نمبر: *" + r + "*", total: p => "کل رقم: *" + p + " ریال* گاڑی کے لیے، سفر سے پہلے قابلِ ادائیگی۔ ادائیگی کی تفصیلات ہم آپ کو بھیج دیں گے۔",
+    help: "کسی بھی چیز کی ضرورت ہو تو بس اس پیغام کا جواب دیں — ہم آپ کی خدمت میں حاضر ہیں۔", pray: "اللہ تعالیٰ آپ کی زیارت اور دعائیں قبول فرمائے۔",
+    decl: (r, d) => "اپنی زیارت کے لیے *رحلة آثار* کا انتخاب کرنے کا شکریہ (درخواست نمبر " + r + ")۔\n\nہمیں افسوس ہے کہ " + d + " کو ہماری تمام گاڑیاں بک ہیں، اور ہم آپ کو اپنی مکمل خدمت سے کم کچھ پیش نہیں کرنا چاہتے۔\n\nہمیں کسی اور وقت آپ کا سفر ترتیب دے کر خوشی ہوگی۔ بس جواب میں اپنی سہولت کا دن یا وقت بتا دیں، ہم آپ کے لیے محفوظ کر لیں گے۔",
+    at: t => "، " + t + " بجے",
+    canc: (d, r) => "جیسا کہ بات ہوئی، " + d + " کو آپ کی زیارت (بکنگ نمبر " + r + ") منسوخ کر دی گئی ہے۔\n\nاگر آپ کسی اور دن ہمارے ساتھ سفر کرنا چاہیں تو یہ ہمارے لیے باعثِ مسرت ہوگا — بس اس پیغام کا جواب دیں۔",
+    hello: r => "*رحلة آثار* کی جانب سے، آپ کی زیارت کی درخواست " + r + " کے بارے میں۔ "}
+};
+const nameOf = b => String(b.name || "").trim();
+const tail = L => "\n\n" + M[L].sign + "\n" + SITE_URL;
 function msgConfirm(b, time, v, price) {
-  const stops = (b.tourSites || []).map(siteName).concat((b.sites || []).filter(x => !RAPlan.WEB_TO_TOUR[x]).map(x => WEB_SITES[x] || x));
-  const n = +b.guests || 0;
-  return "السلام عليكم ورحمة الله وبركاته\n\nDear " + guestName(b) + ",\n\nIt is our honour to confirm your private ziyarah with *Rihlat Aathaar*. Everything has been arranged for you."
-    + "\n\n✦ *Your journey*\n" + longDate(b.date) + "\nPick-up at *" + time + "* from the lobby of " + (b.hotel || "your hotel")
-    + "\n" + (n ? n + " guest" + (n > 1 ? "s" : "") + " · " : "") + "Private " + (clsName(v.cls) || "vehicle") + (b.estMin ? "\nAbout " + hours(b.estMin).replace(".5", "½").replace(" h", " hours") + ", returning you to your hotel" : "")
-    + (stops.length ? "\n\n✦ *Your route*\n" + stops.map((x, i) => (i + 1) + ". " + x).join("\n") : "")
-    + "\n\n✦ *On the day*\n" + (v.driver ? "Your chauffeur, " + v.driver + ", " : "Your chauffeur ") + "will be waiting for you in the hotel lobby and will message you on arrival."
-    + " Each seat has its own screen, telling the story of every site in your language as you travel. Modest dress and comfortable shoes are recommended."
-    + "\n\nBooking reference: *" + (b.ref || "") + "*" + (price ? "\nTotal: *SAR " + money(price) + "* for the vehicle, payable before the journey. We will share the payment details with you." : "")
-    + "\n\nShould you need anything at all, simply reply to this message — we are here for you.\n\nMay Allah accept your visit and your prayers." + SIGN;
+  const L = msgLang(b), T = M[L];
+  const stops = (b.tourSites || []).concat((b.sites || []).filter(x => !RAPlan.WEB_TO_TOUR[x])).map(x => stopName(x, L));
+  const h = b.estMin ? hours(b.estMin).replace(" h", "").replace(".5", "½") : "";
+  return T.hi + "\n\n" + T.dear(nameOf(b)) + "\n\n" + T.conf
+    + "\n\n✦ *" + T.jour + "*\n" + longDate(b.date, L) + "\n" + T.pick(time, b.hotel)
+    + "\n" + [guestsTxt(+b.guests || 0, L), T.priv(clsName(v.cls) || "")].filter(Boolean).join(" · ") + (h ? "\n" + T.dur(h) : "")
+    + (stops.length ? "\n\n✦ *" + T.route + "*\n" + stops.map((x, i) => (i + 1) + ". " + x).join("\n") : "")
+    + "\n\n✦ *" + T.day + "*\n" + T.drv(v.driver || "")
+    + "\n\n" + T.ref(b.ref || "") + (price ? "\n" + T.total(money(price)) : "")
+    + "\n\n" + T.help + "\n\n" + T.pray + tail(L);
 }
-function msgDecline(b) {
-  return "السلام عليكم ورحمة الله وبركاته\n\nDear " + guestName(b) + ",\n\nThank you for choosing *Rihlat Aathaar* for your ziyarah (request " + (b.ref || "") + ")."
-    + "\n\nWe are sorry that our vehicles are fully reserved on " + longDate(b.date) + (b.time ? " at " + b.time : "") + ", and we would not wish to offer you anything less than our full care."
-    + "\n\nWe would be delighted to arrange your journey at another time. Simply reply with a day or time that suits you, and we will hold it for you." + SIGN;
-}
-function msgCancel(b) {
-  return "السلام عليكم ورحمة الله وبركاته\n\nDear " + guestName(b) + ",\n\nAs discussed, your ziyarah on " + longDate(b.date) + " (reference " + (b.ref || "") + ") has been cancelled."
-    + "\n\nShould you wish to travel with us on another day, it would be our pleasure — simply reply to this message." + SIGN;
-}
-function msgHello(b) { return "السلام عليكم ورحمة الله وبركاته\n\nDear " + guestName(b) + ",\n\nThis is *Rihlat Aathaar*, regarding your ziyarah request " + (b.ref || "") + ". "; }
+function msgDecline(b) { const L = msgLang(b), T = M[L]; return T.hi + "\n\n" + T.dear(nameOf(b)) + "\n\n" + T.decl(b.ref || "", longDate(b.date, L) + (b.time ? T.at(b.time) : "")) + tail(L); }
+function msgCancel(b) { const L = msgLang(b), T = M[L]; return T.hi + "\n\n" + T.dear(nameOf(b)) + "\n\n" + T.canc(longDate(b.date, L), b.ref || "") + tail(L); }
+function msgHello(b) { const L = msgLang(b), T = M[L]; return T.hi + "\n\n" + T.dear(nameOf(b)) + "\n\n" + T.hello(b.ref || ""); }
+async function setMsgLang(id, l) { try { await fs.set("bookings/" + id, {msgLang: l}); const b = (D.bookings || []).find(x => x._id === id); if (b) b.msgLang = l; toast("Messages to this guest: " + MSG_LANGS[l]); go("bookings"); } catch (e) { fail(e); } }
 function waLink(contact, text) {
   const c = String(contact || "").trim();
   if (c.includes("@")) return "mailto:" + encodeURIComponent(c) + "?subject=" + encodeURIComponent("Your private ziyarah with Rihlat Aathaar") + "&body=" + encodeURIComponent(text);
@@ -529,7 +592,7 @@ function bookingCard(b) {
   const other = (b.sites || []).filter(x => !RAPlan.WEB_TO_TOUR[x]).map(x => WEB_SITES[x] || x);
   const contactLink = waLink(b.contact, msgHello(b));
   let h = '<div class="card" id="bk_' + esc(b._id) + '"><div class="row"><h3>' + esc(b.ref || b._id) + '</h3><span class="pill ' + st[1] + '">' + st[0] + '</span><span class="small muted">' + esc(b.source || "Website") + ' · received ' + ago(b.created) + '</span><span class="sp"></span>'
-    + (contactLink ? '<a class="b small" target="_blank" rel="noopener" href="' + esc(contactLink) + '">Message guest</a>' : "") + '</div>';
+    + (contactLink ? '<a class="b small" target="_blank" rel="noopener" href="' + esc(contactLink) + '">Message guest</a><select class="small" style="padding:4px 6px" title="Language of messages to this guest" onchange="setMsgLang(\'' + esc(b._id) + '\',this.value)">' + Object.keys(MSG_LANGS).map(k => '<option value="' + k + '"' + (k === msgLang(b) ? " selected" : "") + '>' + MSG_LANGS[k] + '</option>').join("") + '</select>' : "") + '</div>';
   h += '<div class="form" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">'
     + kv("Guest", esc(b.name) + '<div class="small">' + esc(b.contact) + '</div>') + kv("Date", esc(fmtDate(b.date)) + (b.end ? '<div class="small muted">until ' + esc(fmtDate(b.end)) + '</div>' : ""))
     + kv("Pick-up time", esc(b.time || "not chosen")) + kv("Hotel", esc(b.hotel || "—")) + kv("Guests", esc(b.guests) + " · " + esc(clsName(b.car)))
@@ -641,7 +704,7 @@ function newBookingForm(city) {
   if (city) nbCity = city;
   const keep = id => { const e = $(id); return e ? e.value : ""; };
   const prev = {src: keep("nb_src") || "WhatsApp", agent: keep("nb_agent"), name: keep("nb_name"), contact: keep("nb_contact"), date: keep("nb_date") || today(), time: keep("nb_time") || "09:00",
-    guests: keep("nb_guests") || "2", car: keep("nb_car"), hotel: keep("nb_hotel"), notes: keep("nb_notes")};
+    guests: keep("nb_guests") || "2", car: keep("nb_car"), ml: keep("nb_ml"), hotel: keep("nb_hotel"), notes: keep("nb_notes")};
   const ids = nbCity === "madinah" ? MADINAH_WEB : MAKKAH_WEB;
   const tab = (c, label) => '<button class="b' + (nbCity === c ? ' gold' : '') + '" onclick="newBookingForm(\'' + c + '\')">' + label + '</button>';
   $("newBk").innerHTML = '<div class="card"><div class="row"><h3>New booking</h3><span class="sp"></span>' + tab("makkah", "Makkah") + tab("madinah", "Madinah") + '</div><div class="form" style="margin-top:12px">'
@@ -649,6 +712,7 @@ function newBookingForm(city) {
     + '<label id="nb_agentL" style="' + (prev.src === "Agent" ? "" : "display:none") + '">Agent name<input id="nb_agent" value="' + esc(prev.agent) + '"></label>'
     + '<label>Guest name<input id="nb_name" value="' + esc(prev.name) + '"></label><label>WhatsApp / mobile or email<input id="nb_contact" value="' + esc(prev.contact) + '" placeholder="+966 5x xxx xxxx"></label>'
     + '<label>Date<input type="date" id="nb_date" value="' + esc(prev.date) + '"></label><label>Pick-up time<input type="time" id="nb_time" value="' + esc(prev.time) + '"></label><label>Guests<input type="number" min="1" id="nb_guests" value="' + esc(prev.guests) + '"></label>'
+    + '<label>Messages in<select id="nb_ml">' + Object.keys(MSG_LANGS).map(k => '<option value="' + k + '"' + (k === (prev.ml || "en") ? " selected" : "") + '>' + MSG_LANGS[k] + '</option>').join("") + '</select></label>'
     + '<label>Vehicle type<select id="nb_car">' + (D.cfg.classes || []).map(k => '<option value="' + k.id + '"' + (k.id === prev.car ? ' selected' : '') + '>' + esc(k.name) + ' (' + k.seats + ')</option>').join("") + '</select></label><label>Hotel<input id="nb_hotel" value="' + esc(prev.hotel) + '"></label>'
     + '<label style="grid-column:1/-1">Notes (paste the WhatsApp message here if useful)<textarea id="nb_notes" rows="2">' + esc(prev.notes) + '</textarea></label></div>'
     + '<p class="small" style="margin:12px 0 4px"><b>' + (nbCity === "madinah" ? "Madinah sites" : "Makkah sites") + '</b> <span class="muted">— none ticked yet; tick what the guest asked for</span></p><div class="row">'
@@ -661,7 +725,7 @@ async function saveNewBooking() {
   const src = $("nb_src").value, agent = $("nb_agent").value.trim();
   const b = {status: "requested", source: src === "Agent" && agent ? "Agent: " + agent : src, name: $("nb_name").value.trim(), contact: $("nb_contact").value.trim(), date: $("nb_date").value, time: $("nb_time").value,
     guests: +$("nb_guests").value || 1, car: $("nb_car").value, hotel: $("nb_hotel").value.trim(), sites: web, tourSites: RAPlan.tourSites(web), estMin: RAPlan.estimateWeb(web, D.cfg) || 180,
-    message: $("nb_notes").value.trim(), dest: nbCity, created: new Date().toISOString(), createdBy: session.email};
+    message: $("nb_notes").value.trim(), msgLang: $("nb_ml").value, dest: nbCity, created: new Date().toISOString(), createdBy: session.email};
   if (!b.date || !web.length) return toast("Choose a date and at least one site");
   if (src === "Agent" && !agent) return toast("Type the agent's name");
   const cls = (D.cfg.classes || []).find(k => k.id === b.car);
