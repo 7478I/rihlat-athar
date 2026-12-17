@@ -571,6 +571,7 @@ async function syncManage(b) {
     guests: +b.guests || 0, car: clsName(b.car) || "", estMin: b.estMin || 0, price: b.price || 0, status: b.status || "", lang: msgLang(b),
     stops: stops.map(x => ({en: stopName(x, "en"), ar: stopName(x, "ar")})), updated: new Date().toISOString()});
 }
+async function makeGuestPage(id) { const b = D.bookings.find(x => x._id === id); try { await syncManage(b); toast("Guest page ready. Use Message guest to send the link."); go("bookings"); } catch (e) { fail(e); } }
 const REQ = {cancel: "asks to cancel", reschedule: "asks for a new date or time"};
 async function reqDone(key) { try { await fs.set("manage/" + key, {request: "", requestHandled: new Date().toISOString(), handledBy: session.email}); toast("Marked as handled"); go("bookings"); } catch (e) { fail(e); } }
 async function setMsgLang(id, l) { try { await fs.set("bookings/" + id, {msgLang: l}); const b = (D.bookings || []).find(x => x._id === id); if (b) b.msgLang = l; toast("Messages to this guest: " + MSG_LANGS[l]); go("bookings"); } catch (e) { fail(e); } }
@@ -629,6 +630,7 @@ function bookingCard(b) {
     + '<div class="row" style="margin-top:8px">' + (mg.request === "cancel" && b.status === "confirmed" ? '<button class="b small danger" onclick="cancelBooking(\'' + esc(b._id) + '\')">Cancel the booking</button>' : "")
     + (mg.request === "reschedule" && b.tripId ? '<button class="b small gold" onclick="tripFrom=tripTo=\'' + esc(b.date) + '\';go(\'trips\');setTimeout(()=>tripForm(\'' + esc(b.tripId) + '\'),500)">Change date or time</button>' : "")
     + '<button class="b small" onclick="reqDone(\'' + esc(b.manageKey) + '\')">Mark as handled</button></div></div>';
+  if (!b.manageKey && b.status === "confirmed") h += '<p class="small" style="margin:6px 0 0"><button class="b small" onclick="makeGuestPage(\'' + esc(b._id) + '\')">Create the guest\'s booking page</button> <span class="muted">(confirmed before booking pages existed)</span></p>';
   if (b.manageKey) h += '<p class="small muted" style="margin:6px 0 0">Guest page: <a href="' + esc(manageUrl(b)) + '" target="_blank" rel="noopener">' + esc(manageUrl(b).replace(/^https:\/\//, "")) + '</a></p>';
   if (b.status === "requested") h += allocPanel(b);
   else if (b.status === "confirmed") {
