@@ -108,7 +108,7 @@ html.dark .p-planned{background:#24324A;color:#C9D4E6}html.dark .p-progress{back
 <header>
   <img src="../images/logo-aathaar.png" alt="Rihlat Aathaar">
   <nav id="nav"></nav>
-  <div class="who"><span class="small" style="color:#6B7688" title="Back office version">v17.12 · 07:30</span><button class="b small" id="themeBtn" onclick="toggleTheme()" style="background:transparent;color:#E6CE96;border-color:rgba(227,185,85,.5)"></button><span id="who"></span><button class="b small" onclick="logout()">Sign out</button></div>
+  <div class="who"><span class="small" style="color:#6B7688" title="Back office version">v17.12 · 08:00</span><button class="b small" id="themeBtn" onclick="toggleTheme()" style="background:transparent;color:#E6CE96;border-color:rgba(227,185,85,.5)"></button><span id="who"></span><button class="b small" onclick="logout()">Sign out</button></div>
 </header>
 <main id="main"></main>
 </div>
@@ -334,13 +334,25 @@ R.today = async function (quiet) {
       const show = p => p === "?" ? "unknown (tablet app older than 0.17)" : p ? p.split(",").map(siteName).map(esc).join(" → ") : "full tour (no plan)";
       h += '<div class="small muted" style="margin-top:6px">Tablets now hold: ' + plans.map(show).join(" <b>|</b> ") + (cur ? "" : " — no trip today, so they keep their last route") + '</div>';
     }
-    h += vt.length ? '<table style="margin-top:10px">' + vt.map(t => { const s = tripStatus(t); return '<tr><td style="width:60px"><b>' + esc(t.time) + '</b></td><td>' + t.sites.map(siteName).map(esc).join(" → ") + '<div class="small muted">' + esc([t.hotel, t.guests ? t.guests + " guests" : "", t.ref].filter(Boolean).join(" · ")) + '</div><div class="small">' + tripProgress(t) + '</div></td><td>' + pill(s) + '</td></tr>'; }).join("") + '</table>' : '<p class="muted small">No trips planned today.</p>';
+    h += vt.length ? '<table style="margin-top:10px">' + vt.map(t => { const s = tripStatus(t); return '<tr><td style="width:60px"><b>' + esc(t.time) + '</b></td><td>' + t.sites.map(siteName).map(esc).join(" → ") + '<div class="small muted">' + esc([t.hotel, t.guests ? t.guests + " guests" : "", t.ref].filter(Boolean).join(" · ")) + '</div><div class="small">' + tripProgress(t) + '</div></td><td>' + pill(s) + (t.job ? '<div style="margin-top:4px">' + jobPill(t) + '</div>' : "") + '<div>' + jobSelect(t) + '</div></td></tr>'; }).join("") + '</table>' : '<p class="muted small">No trips planned today.</p>';
     h += '<div class="row" style="margin-top:12px"><button class="b small gold" onclick="trackSel=\'' + esc(vid) + '\';go(\'track\')">Track</button>' + (tabs.length ? cmdButtons("vehicle", vid) : "") + '</div>';
     h += '</div>';
   }
   h += '</div>';
   $("main").innerHTML = h;
 };
+const JOB = {assigned: ["Waiting for driver", "p-planned"], accepted: ["Driver accepted", "p-progress"], enroute: ["Driver on the way", "p-progress"],
+  onboard: ["Guests on board", "p-progress"], finished: ["Driver finished", "p-done"], declined: ["Driver declined", "p-cancelled"]};
+function jobPill(t) { const j = JOB[t.job]; return j ? '<span class="pill ' + j[1] + '">' + j[0] + '</span>' : ""; }
+function jobSelect(t) {
+  return '<select class="small" style="padding:3px 6px;margin-top:4px" title="Control room override of the driver status" onchange="setJob(\'' + t._id + '\',this.value)"><option value="">Driver: —</option>'
+    + Object.keys(JOB).map(k => '<option value="' + k + '"' + (t.job === k ? " selected" : "") + '>' + JOB[k][0] + '</option>').join("") + '</select>';
+}
+async function setJob(id, job) {
+  try { const at = new Date().toISOString(), k = job || "cleared";
+    await api("PATCH", "/trips/" + id + "?updateMask.fieldPaths=job&updateMask.fieldPaths=jobAt&updateMask.fieldPaths=jobLog." + k, {fields: encFields({job, jobAt: at, jobLog: {[k]: at}})}); toast("Driver status set: " + (JOB[job] ? JOB[job][0] : "none") + ". Tablets follow within about 30 seconds."); }
+  catch (e) { fail(e); }
+}
 function kpi(v, l) { return '<div class="kpi"><b>' + esc(v) + '</b><span>' + esc(l) + '</span></div>'; }
 
 const CMDS = [["start","Start tour"],["next","Next point (test)"],["end","End tour"],["reload","Reload content"],["identify","Identify"]];
@@ -557,6 +569,7 @@ async function confirmBooking(id) {
     const otherSites = (b.sites || []).filter(x => !RAPlan.WEB_TO_TOUR[x]).map(x => WEB_SITES[x] || x);
     const trip = await fs.create("trips", {date: b.date, time, vehicle, status: "planned", sites: b.tourSites || [], otherSites, hotel: b.hotel || "", ref: b.ref || id,
       source: b.source || "Website", guests: b.guests || 0, price, notes: extras, bookingId: id, durationMin: dur, paid: false,
+      guestName: b.name || "", guestPhone: b.contact || "", job: "assigned",
       updated: new Date().toISOString(), updatedBy: session.email});
     await fs.set("bookings/" + id, {status: "confirmed", tripId: trip._id, vehicle, time, price, confirmedBy: session.email, confirmedAt: new Date().toISOString()});
     await publishBusy(b.date);
@@ -680,7 +693,7 @@ R.trips = async function () {
   h += '<div id="tripFormBox"></div>';
   h += '<div class="card" style="margin-top:16px"><table><tr><th>Date</th><th>Time</th><th>Vehicle</th><th>Sites</th><th>Hotel</th><th>Booking</th><th class="num">Guests</th><th class="num">Price (SAR)</th><th>Status</th><th></th></tr>';
   if (!D.trips.length) h += '<tr><td colspan="10" class="muted">No trips in this period.</td></tr>';
-  for (const t of D.trips) h += '<tr><td>' + esc(t.date) + '</td><td>' + esc(t.time) + '</td><td>' + esc(vehName(t.vehicle)) + '</td><td>' + (t.sites || []).map(siteName).map(esc).join(" → ") + ((t.otherSites || []).length ? '<div class="small" style="color:#B7791F">+ ' + esc(t.otherSites.join(" · ")) + '</div>' : "") + '</td><td>' + esc(t.hotel) + '</td><td>' + esc(t.ref) + '<div class="small muted">' + esc(t.source) + '</div></td><td class="num">' + esc(t.guests || "") + '</td><td class="num">' + (t.price ? money(t.price) : "") + '</td><td>' + pill(tripStatus(t)) + '</td><td style="white-space:nowrap"><button class="b small" onclick="tripForm(\'' + t._id + '\')">Edit</button> <button class="b small danger" onclick="delTrip(\'' + t._id + '\')">Delete</button></td></tr>';
+  for (const t of D.trips) h += '<tr><td>' + esc(t.date) + '</td><td>' + esc(t.time) + '</td><td>' + esc(vehName(t.vehicle)) + '</td><td>' + (t.sites || []).map(siteName).map(esc).join(" → ") + ((t.otherSites || []).length ? '<div class="small" style="color:#B7791F">+ ' + esc(t.otherSites.join(" · ")) + '</div>' : "") + '</td><td>' + esc(t.hotel) + '</td><td>' + esc(t.ref) + '<div class="small muted">' + esc(t.source) + '</div></td><td class="num">' + esc(t.guests || "") + '</td><td class="num">' + (t.price ? money(t.price) : "") + '</td><td>' + pill(tripStatus(t)) + (t.job ? '<div style="margin-top:4px">' + jobPill(t) + '</div>' : "") + '</td><td style="white-space:nowrap"><button class="b small" onclick="tripForm(\'' + t._id + '\')">Edit</button> <button class="b small danger" onclick="delTrip(\'' + t._id + '\')">Delete</button></td></tr>';
   $("main").innerHTML = h + '</table></div>';
 };
 
@@ -777,7 +790,7 @@ R.fleet = async function (quiet) {
   let h = '<div class="row"><h2>Fleet</h2></div>';
   h += '<div class="card" style="margin-top:16px"><div class="row"><h3>Vehicles</h3><span class="sp"></span><button class="b gold small" onclick="vehForm()">+ Add vehicle</button></div><div id="vehFormBox"></div><table style="margin-top:10px"><tr><th>Code</th><th>Name</th><th>Type</th><th class="num">Seats</th><th>Shift</th><th>Plate</th><th>Driver</th><th>Driver phone</th><th class="num">Tablets</th><th></th></tr>';
   if (!D.vehicles.length) h += '<tr><td colspan="10" class="muted">No vehicles yet.</td></tr>';
-  for (const v of D.vehicles) h += '<tr><td><b>' + esc(v._id) + '</b>' + (v.active === false ? ' <span class="pill p-cancelled">Off</span>' : "") + '</td><td>' + esc(v.name) + '</td><td>' + esc(clsName(v.cls)) + '</td><td class="num">' + (v.seats ? esc(v.seats) : '<span class="err">set</span>') + '</td><td class="small">' + esc((v.shiftStart || "") + (v.shiftEnd ? "–" + v.shiftEnd : "")) + '</td><td>' + esc(v.plate) + '</td><td>' + esc(v.driver) + '</td><td>' + esc(v.phone) + '</td><td class="num">' + D.tablets.filter(t => t.vehicle === v._id).length + '</td><td style="white-space:nowrap"><button class="b small" onclick="vehForm(\'' + esc(v._id) + '\')">Edit</button> <button class="b small danger" onclick="delVeh(\'' + esc(v._id) + '\')">Delete</button></td></tr>';
+  for (const v of D.vehicles) h += '<tr><td><b>' + esc(v._id) + '</b>' + (v.active === false ? ' <span class="pill p-cancelled">Off</span>' : "") + '</td><td>' + esc(v.name) + '</td><td>' + esc(clsName(v.cls)) + '</td><td class="num">' + (v.seats ? esc(v.seats) : '<span class="err">set</span>') + '</td><td class="small">' + esc((v.shiftStart || "") + (v.shiftEnd ? "–" + v.shiftEnd : "")) + '</td><td>' + esc(v.plate) + '</td><td>' + esc(v.driver) + '</td><td>' + esc(v.phone) + '</td><td class="num">' + D.tablets.filter(t => t.vehicle === v._id).length + '</td><td style="white-space:nowrap"><button class="b small" onclick="vehForm(\'' + esc(v._id) + '\')">Edit</button> <button class="b small" onclick="driverLogin(\'' + esc(v._id) + '\')">' + (v.driverUser ? "Driver login: " + esc(v.driverUser) : "+ Driver login") + '</button> <button class="b small danger" onclick="delVeh(\'' + esc(v._id) + '\')">Delete</button></td></tr>';
   h += '</table></div>';
   const tabs = D.tablets.slice().sort((a, b) => (a.vehicle || "~").localeCompare(b.vehicle || "~") || (a.label || "").localeCompare(b.label || ""));
   h += '<div class="card"><div class="row"><h3>Tablets</h3><span class="muted small">A new tablet appears here by itself the first time it connects. Tick several tablets to assign them to a vehicle in one go; seats are numbered automatically.</span></div>'
@@ -813,6 +826,27 @@ async function saveVeh() {
       cls: $("v_cls").value, seats, shiftStart: $("v_s").value, shiftEnd: $("v_e").value, active: $("v_active").checked});
     await loadBase(); await publishFleet();
     toast("Vehicle saved. The website's availability now includes it."); go("fleet");
+  } catch (e) { fail(e); }
+}
+/** A sign-in for the vehicle's driver on the driver page (/driver/). Firebase needs an email: we build one from the user name. */
+const DRIVER_DOMAIN = "@driver.rihlataathaar.app";
+async function driverLogin(vid) {
+  const v = D.vehicles.find(x => x._id === vid) || {};
+  const user = (prompt("Driver user name for " + (v.name || vid) + " (letters and numbers):", v.driverUser || vid.toLowerCase()) || "").trim().toLowerCase().replace(/[^a-z0-9._-]/g, "");
+  if (!user) return;
+  const pass = prompt("Password for " + user + " (at least 6 characters). Give it to the driver:", "") || "";
+  if (pass.length < 6) return toast("The password needs at least 6 characters");
+  const c = cfg(), email = user + DRIVER_DOMAIN;
+  const call = async (fn) => { const r = await fetch(c.authBase + "/accounts:" + fn + "?key=" + c.apiKey, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({email, password: pass, returnSecureToken: true})}); return [r.ok, await r.json()]; };
+  try {
+    let [ok, j] = await call("signUp");
+    if (!ok && /EMAIL_EXISTS/.test(JSON.stringify(j))) [ok, j] = await call("signInWithPassword");
+    if (!ok) return toast(/EMAIL_EXISTS|INVALID/.test(JSON.stringify(j)) ? "That user name exists with a different password. Choose another name." : "Could not create the login: " + ((j.error && j.error.message) || ""));
+    await fs.set("drivers/" + j.localId, {vehicle: vid, user, name: v.driver || "", phone: v.phone || "", updated: new Date().toISOString()});
+    await fs.set("vehicles/" + vid, {driverUser: user});
+    await loadBase();
+    alert("Driver login ready for " + (v.name || vid) + ".\n\nPage: " + location.origin + location.pathname.replace(/backoffice\/.*$/, "driver/") + "\nUser name: " + user + "\nPassword: " + pass + "\n\nSend these to the driver.");
+    go("fleet");
   } catch (e) { fail(e); }
 }
 async function delVeh(id) { if (D.tablets.some(t => t.vehicle === id)) return toast("Move or unassign its tablets first"); if (!confirm("Delete vehicle " + id + "?")) return; try { await fs.del("vehicles/" + id); go("fleet"); } catch (e) { fail(e); } }

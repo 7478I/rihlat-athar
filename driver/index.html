@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A1628">
+<title>Driver · Rihlat Aathaar</title>
+<link rel="icon" href="../images/icon-64.png">
+<link rel="apple-touch-icon" href="../images/icon-180.png">
+<script src="../planner.js?v=5"></script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{--navy:#0A1628;--card:#111C30;--line:#26344D;--gold:#E3B955;--gold2:#E6CE96;--ink:#EDE8DC;--muted:#9AA6B8;--ok:#3FA37A;--bad:#D46060}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--navy);color:var(--ink);font-family:Figtree,system-ui,sans-serif;font-size:16px}
+body[dir=rtl]{font-family:Figtree,"Noto Naskh Arabic",Amiri,system-ui,sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--navy);z-index:3}
+header img{height:46px}
+header .sp{flex:1}
+.lang button{background:none;border:1px solid var(--line);color:var(--muted);border-radius:16px;padding:4px 10px;font:inherit;font-size:13px;margin-inline-start:4px}
+.lang button.on{border-color:var(--gold);color:var(--gold)}
+main{max-width:640px;margin:0 auto;padding:16px 14px 80px}
+h1,h2{font-family:Newsreader,Georgia,serif;font-weight:500;margin:0}
+h1{font-size:24px}h2{font-size:20px}
+.muted{color:var(--muted)}.small{font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+.card.now{border-color:var(--gold)}
+label{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}
+input{width:100%;font:inherit;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0B1424;color:var(--ink)}
+button.big{width:100%;font:inherit;font-weight:600;font-size:18px;padding:16px;border-radius:14px;border:0;background:var(--gold);color:var(--navy);margin-top:12px;cursor:pointer}
+button.big.alt{background:none;border:1px solid var(--line);color:var(--ink);font-weight:500;font-size:16px;padding:12px}
+button.big.red{background:none;border:1px solid var(--bad);color:var(--bad);font-weight:500;font-size:16px;padding:12px}
+button.big:disabled{opacity:.5}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.when{font-size:28px;font-family:Newsreader,Georgia,serif;color:var(--gold2)}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;margin-top:10px;font-size:15px}
+.kv b{font-weight:500;color:var(--muted);font-size:13px;padding-top:2px}
+a.btn{display:inline-block;text-decoration:none;border:1px solid var(--line);color:var(--ink);border-radius:20px;padding:7px 14px;font-size:14px;margin:6px 6px 0 0}
+a.btn.gold{border-color:var(--gold);color:var(--gold)}
+ol{margin:6px 0 0;padding-inline-start:22px}ol li{margin:4px 0}
+.ar{font-family:Amiri,serif;color:var(--muted);font-size:15px}
+.pill{display:inline-block;font-size:12px;padding:3px 10px;border-radius:12px;background:#24324A;color:#C9D4E6}
+.pill.go{background:#3A2A0C;color:#F3D99A}.pill.ok{background:#143426;color:#9FDDBE}.pill.no{background:#3D1A1A;color:#F0B4B4}
+.steps{display:flex;gap:4px;margin-top:12px}.steps i{flex:1;height:5px;border-radius:3px;background:#24324A}.steps i.on{background:var(--gold)}
+.err{color:var(--bad);font-size:14px;margin-top:8px;min-height:18px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--gold);color:var(--navy);padding:10px 18px;border-radius:20px;font-size:14px;z-index:9}
+.hide{display:none}
+</style>
+</head>
+<body>
+<header><img src="../images/logo-aathaar.png" alt="Rihlat Aathaar"><span class="sp"></span>
+  <span class="lang"><button data-l="en">EN</button><button data-l="ar">ع</button><button data-l="ur">اردو</button></span></header>
+<main id="main"></main>
+
+<script>
+const CONFIG = {apiKey: "AIzaSyCYhMzcFsFM_iS0Qh6m0kaLPweha4M6fIQ", projectId: "rihlat-athar"};
+const DRIVER_DOMAIN = "@driver.rihlataathaar.app";
+function cfg() {
+  const s = JSON.parse(localStorage.getItem("ra_cfg") || "{}");
+  return {apiKey: s.apiKey || CONFIG.apiKey, projectId: s.projectId || CONFIG.projectId,
+    authBase: s.authBase || "https://identitytoolkit.googleapis.com/v1", tokenBase: s.tokenBase || "https://securetoken.googleapis.com/v1",
+    fsBase: s.fsBase || "https://firestore.googleapis.com/v1"};
+}
+
+// ---------------------------------------------------------------- words
+const T = {
+  en: {title: "Driver", user: "User name", pass: "Password", signin: "Sign in", wrong: "Wrong user name or password.", net: "No connection. Check your internet.",
+    notlinked: "This login is not linked to a vehicle yet. Ask the control room.", out: "Sign out", vehicle: "Vehicle", jobs: "Your jobs", none: "No jobs for now. New jobs appear here by themselves.",
+    today: "Today", tomorrow: "Tomorrow", pickup: "Pick-up", hotel: "Hotel", guests: "Guests", guest: "Guest", ref: "Booking", notes: "Notes", stops: "Stops (in this order)", also: "Also visit",
+    call: "Call", wa: "WhatsApp", maphotel: "Map to hotel", route: "Full route in Google Maps",
+    accept: "Accept job", decline: "Decline", leave: "Leaving for the hotel", board: "Guests on board — start tour", finish: "Trip finished",
+    sureDecline: "Decline this job? The control room will give it to another driver.", sureFinish: "Guests dropped back at the hotel?",
+    s_assigned: "New job", s_accepted: "Accepted", s_enroute: "On the way to hotel", s_onboard: "Tour in progress", s_finished: "Finished", s_declined: "Declined",
+    hint_accepted: "Tablets have loaded this route.", hint_enroute: "Tap the next button when the guests are in the vehicle.", hint_onboard: "The tablets are playing the tour. Drive to the stops in order.",
+    hint_declined: "The control room will reassign this job.", saved: "Sent", refresh: "Updated"},
+  ar: {title: "السائق", user: "اسم المستخدم", pass: "كلمة المرور", signin: "دخول", wrong: "اسم المستخدم أو كلمة المرور غير صحيحة.", net: "لا يوجد اتصال. تحقق من الإنترنت.",
+    notlinked: "هذا الحساب غير مرتبط بمركبة بعد. تواصل مع غرفة التحكم.", out: "خروج", vehicle: "المركبة", jobs: "مهامك", none: "لا توجد مهام الآن. تظهر المهام الجديدة هنا تلقائياً.",
+    today: "اليوم", tomorrow: "غداً", pickup: "موعد الانطلاق", hotel: "الفندق", guests: "الضيوف", guest: "الضيف", ref: "الحجز", notes: "ملاحظات", stops: "المحطات (بالترتيب)", also: "زيارات أخرى",
+    call: "اتصال", wa: "واتساب", maphotel: "خريطة الفندق", route: "المسار كاملاً في خرائط جوجل",
+    accept: "قبول المهمة", decline: "رفض", leave: "متجه إلى الفندق", board: "الضيوف في المركبة — ابدأ الجولة", finish: "انتهت الرحلة",
+    sureDecline: "رفض هذه المهمة؟ ستُسند إلى سائق آخر.", sureFinish: "هل أوصلت الضيوف إلى الفندق؟",
+    s_assigned: "مهمة جديدة", s_accepted: "مقبولة", s_enroute: "في الطريق إلى الفندق", s_onboard: "الجولة جارية", s_finished: "انتهت", s_declined: "مرفوضة",
+    hint_accepted: "حمّلت الأجهزة اللوحية هذا المسار.", hint_enroute: "اضغط الزر التالي عندما يركب الضيوف.", hint_onboard: "الأجهزة اللوحية تعرض الجولة. اتجه إلى المحطات بالترتيب.",
+    hint_declined: "ستعيد غرفة التحكم إسناد المهمة.", saved: "تم الإرسال", refresh: "تم التحديث"},
+  ur: {title: "ڈرائیور", user: "یوزر نیم", pass: "پاس ورڈ", signin: "سائن ان", wrong: "یوزر نیم یا پاس ورڈ غلط ہے۔", net: "کنکشن نہیں ہے۔ انٹرنیٹ چیک کریں۔",
+    notlinked: "یہ لاگ اِن ابھی کسی گاڑی سے منسلک نہیں۔ کنٹرول روم سے رابطہ کریں۔", out: "سائن آؤٹ", vehicle: "گاڑی", jobs: "آپ کے کام", none: "ابھی کوئی کام نہیں۔ نئے کام خود بخود یہاں آئیں گے۔",
+    today: "آج", tomorrow: "کل", pickup: "پک اپ", hotel: "ہوٹل", guests: "مہمان", guest: "مہمان", ref: "بکنگ", notes: "نوٹس", stops: "مقامات (اسی ترتیب سے)", also: "مزید مقامات",
+    call: "کال", wa: "واٹس ایپ", maphotel: "ہوٹل کا نقشہ", route: "پورا راستہ گوگل میپس میں",
+    accept: "کام قبول کریں", decline: "انکار", leave: "ہوٹل کے لیے روانہ", board: "مہمان گاڑی میں — ٹور شروع کریں", finish: "ٹرپ مکمل",
+    sureDecline: "یہ کام چھوڑ دیں؟ کنٹرول روم کسی اور ڈرائیور کو دے گا۔", sureFinish: "کیا مہمان ہوٹل واپس پہنچ گئے؟",
+    s_assigned: "نیا کام", s_accepted: "قبول", s_enroute: "ہوٹل کے راستے میں", s_onboard: "ٹور جاری ہے", s_finished: "مکمل", s_declined: "انکار",
+    hint_accepted: "ٹیبلٹس نے یہ راستہ لوڈ کر لیا ہے۔", hint_enroute: "مہمان سوار ہوں تو اگلا بٹن دبائیں۔", hint_onboard: "ٹیبلٹس ٹور چلا رہے ہیں۔ ترتیب سے مقامات پر جائیں۔",
+    hint_declined: "کنٹرول روم یہ کام دوبارہ دے گا۔", saved: "بھیج دیا", refresh: "اپ ڈیٹ"}
+};
+let L = localStorage.getItem("ra_drv_lang") || "en";
+const t = k => (T[L] && T[L][k]) || T.en[k] || k;
+function setLang(l) { L = l; localStorage.setItem("ra_drv_lang", l); document.body.dir = l === "en" ? "ltr" : "rtl"; document.documentElement.lang = l;
+  document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.l === l)); render(); }
+document.querySelectorAll(".lang button").forEach(b => b.onclick = () => setLang(b.dataset.l));
+
+// ---------------------------------------------------------------- sign-in and Firestore REST
+let S = JSON.parse(localStorage.getItem("ra_drv_session") || "null");
+async function token() {
+  if (S.exp - Date.now() > 60000) return S.idToken;
+  const c = cfg();
+  const r = await fetch(c.tokenBase + "/token?key=" + c.apiKey, {method: "POST", headers: {"Content-Type": "application/x-www-form-urlencoded"}, body: "grant_type=refresh_token&refresh_token=" + encodeURIComponent(S.refresh)});
+  if (!r.ok) { signOut(); throw new Error("session"); }
+  const j = await r.json();
+  S.idToken = j.id_token; S.refresh = j.refresh_token; S.exp = Date.now() + (+j.expires_in) * 1000;
+  localStorage.setItem("ra_drv_session", JSON.stringify(S));
+  return S.idToken;
+}
+function docs() { const c = cfg(); return c.fsBase + "/projects/" + c.projectId + "/databases/(default)/documents"; }
+async function api(method, path, body) {
+  const r = await fetch(docs() + path, {method, headers: {"Content-Type": "application/json", Authorization: "Bearer " + await token()}, body: body ? JSON.stringify(body) : undefined});
+  const x = await r.text();
+  if (!r.ok) throw new Error(r.status + " " + x.slice(0, 160));
+  return x ? JSON.parse(x) : {};
+}
+function enc(v) { if (typeof v === "object" && v) return {mapValue: {fields: Object.fromEntries(Object.entries(v).map(([k, w]) => [k, enc(w)]))}}; return {stringValue: String(v)}; }
+function dec(v) { if ("stringValue" in v) return v.stringValue; if ("integerValue" in v) return +v.integerValue; if ("doubleValue" in v) return v.doubleValue; if ("booleanValue" in v) return v.booleanValue;
+  if ("arrayValue" in v) return (v.arrayValue.values || []).map(dec); if ("mapValue" in v) return decF(v.mapValue.fields || {}); return null; }
+function decF(f) { const o = {}; for (const k in f) o[k] = dec(f[k]); return o; }
+function decDoc(d) { const o = decF(d.fields || {}); o._id = d.name.split("/").pop(); return o; }
+
+async function signIn() {
+  const err = document.getElementById("err"); err.textContent = "";
+  const user = document.getElementById("u").value.trim().toLowerCase(), pass = document.getElementById("p").value;
+  if (!user || !pass) return;
+  const c = cfg();
+  try {
+    const r = await fetch(c.authBase + "/accounts:signInWithPassword?key=" + c.apiKey, {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({email: user.includes("@") ? user : user + DRIVER_DOMAIN, password: pass, returnSecureToken: true})});
+    const j = await r.json();
+    if (!r.ok) { err.textContent = t("wrong"); return; }
+    S = {uid: j.localId, user, idToken: j.idToken, refresh: j.refreshToken, exp: Date.now() + (+j.expiresIn) * 1000};
+    localStorage.setItem("ra_drv_session", JSON.stringify(S));
+    load();
+  } catch (e) { err.textContent = t("net"); }
+}
+function signOut() { S = null; localStorage.removeItem("ra_drv_session"); clearInterval(timer); render(); }
+
+// ---------------------------------------------------------------- data
+let me = null, veh = null, jobs = [], timer = null, problem = "";
+const ACTIVE = ["accepted", "enroute", "onboard"];
+function today(n) { return new Intl.DateTimeFormat("en-CA", {timeZone: "Asia/Riyadh"}).format(new Date(Date.now() + (n || 0) * 864e5)); }
+async function load(quiet) {
+  if (!S) return render();
+  try {
+    if (!me) { const d = await api("GET", "/drivers/" + S.uid).catch(() => null); me = d && d.fields ? decF(d.fields) : null; }
+    if (!me || !me.vehicle) { problem = t("notlinked"); return render(); }
+    if (!veh) { const v = await api("GET", "/vehicles/" + me.vehicle).catch(() => null); veh = v && v.fields ? decF(v.fields) : {}; }
+    const res = await api("POST", ":runQuery", {structuredQuery: {from: [{collectionId: "trips"}],
+      where: {fieldFilter: {field: {fieldPath: "vehicle"}, op: "EQUAL", value: {stringValue: me.vehicle}}}}});
+    const d0 = today();
+    jobs = res.filter(x => x.document).map(x => decDoc(x.document))
+      .filter(j => j.status !== "cancelled" && (ACTIVE.includes(j.job) || ((j.date || "") >= d0 && j.job !== "finished" && j.status !== "done")))
+      .sort((a, b) => (ACTIVE.includes(b.job) - ACTIVE.includes(a.job)) || (a.date + a.time).localeCompare(b.date + b.time));
+    problem = "";
+    render();
+    if (quiet) toast(t("refresh"));
+  } catch (e) { if (String(e.message) !== "session") { problem = t("net"); render(); } }
+  clearInterval(timer); timer = setInterval(() => load(), 30000);
+}
+
+async function setJob(id, job) {
+  if (job === "declined" && !confirm(t("sureDecline"))) return;
+  if (job === "finished" && !confirm(t("sureFinish"))) return;
+  const at = new Date().toISOString();
+  try {
+    await api("PATCH", "/trips/" + id + "?updateMask.fieldPaths=job&updateMask.fieldPaths=jobAt&updateMask.fieldPaths=jobLog." + job,
+      {fields: {job: enc(job), jobAt: enc(at), jobLog: enc({[job]: at})}});
+    const j = jobs.find(x => x._id === id); if (j) j.job = job;
+    toast(t("saved")); render(); setTimeout(() => load(), 800);
+  } catch (e) { toast(t("net")); }
+}
+
+// ---------------------------------------------------------------- screen
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"}[c]));
+function toast(m) { const d = document.createElement("div"); d.className = "toast"; d.textContent = m; document.body.appendChild(d); setTimeout(() => d.remove(), 1800); }
+function dayName(d) { if (d === today()) return t("today"); if (d === today(1)) return t("tomorrow");
+  try { return new Date(d + "T12:00:00").toLocaleDateString(L === "en" ? "en-GB" : L === "ar" ? "ar-SA" : "ur-PK", {weekday: "short", day: "numeric", month: "short"}); } catch (e) { return d; } }
+function site(id) { return (RAPlan.SITES || []).find(s => s.id === id); }
+function phoneDigits(p) { let d = String(p || "").replace(/[^\d+]/g, ""); if (d.startsWith("+")) d = d.slice(1); else if (d.startsWith("05")) d = "966" + d.slice(1); else if (d.startsWith("00")) d = d.slice(2); return d; }
+function routeUrl(j) {
+  const pts = (j.sites || []).map(site).filter(Boolean).map(s => s.lat + "," + s.lon);
+  const h = encodeURIComponent((j.hotel || "Masjid al-Haram") + ", Makkah");
+  return "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=" + h + "&destination=" + h + (pts.length ? "&waypoints=" + encodeURIComponent(pts.join("|")) : "");
+}
+const STEP = ["assigned", "accepted", "enroute", "onboard", "finished"];
+function card(j, first) {
+  const st = j.job || "assigned", n = STEP.indexOf(st);
+  const cls = st === "declined" ? "no" : st === "finished" ? "ok" : ACTIVE.includes(st) ? "go" : "";
+  const isEmail = String(j.guestPhone || "").includes("@");
+  let h = '<div class="card' + (first ? " now" : "") + '"><div class="row"><span class="when">' + esc(j.time || "") + '</span><span class="muted">' + esc(dayName(j.date)) + '</span><span style="flex:1"></span><span class="pill ' + cls + '">' + t("s_" + st) + '</span></div>';
+  if (st !== "declined") h += '<div class="steps">' + STEP.slice(1).map((s, i) => '<i class="' + (i < n ? "on" : "") + '"></i>').join("") + '</div>';
+  h += '<div class="kv"><b>' + t("hotel") + '</b><span>' + esc(j.hotel || "—") + '</span><b>' + t("guests") + '</b><span>' + esc(j.guests || "—") + '</span>'
+    + (j.guestName ? '<b>' + t("guest") + '</b><span>' + esc(j.guestName) + '</span>' : "") + (j.ref ? '<b>' + t("ref") + '</b><span>' + esc(j.ref) + '</span>' : "")
+    + (j.notes ? '<b>' + t("notes") + '</b><span>' + esc(j.notes) + '</span>' : "") + '</div>';
+  h += '<div>';
+  if (j.guestPhone && !isEmail) h += '<a class="btn" href="tel:+' + phoneDigits(j.guestPhone) + '">📞 ' + t("call") + '</a><a class="btn" href="https://wa.me/' + phoneDigits(j.guestPhone) + '" target="_blank" rel="noopener">💬 ' + t("wa") + '</a>';
+  if (j.hotel) h += '<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(j.hotel + ", Makkah") + '">📍 ' + t("maphotel") + '</a>';
+  h += '</div>';
+  const stops = (j.sites || []).map(site).filter(Boolean);
+  if (stops.length || (j.otherSites || []).length) {
+    h += '<p class="small muted" style="margin:14px 0 0">' + t("stops") + '</p><ol>' + stops.map(s => '<li>' + esc(s.en) + ' <span class="ar">' + esc(s.ar) + '</span></li>').join("") + '</ol>';
+    if ((j.otherSites || []).length) h += '<p class="small" style="margin:6px 0 0"><span class="muted">' + t("also") + ':</span> ' + esc(j.otherSites.join(" · ")) + '</p>';
+    if (stops.length) h += '<a class="btn gold" target="_blank" rel="noopener" href="' + routeUrl(j) + '">🗺 ' + t("route") + '</a>';
+  }
+  if (t("hint_" + st) !== "hint_" + st) h += '<p class="small muted" style="margin:12px 0 0">' + t("hint_" + st) + '</p>';
+  const go = (job, label, c) => '<button class="big ' + (c || "") + '" onclick="setJob(\'' + j._id + '\',\'' + job + '\')">' + label + '</button>';
+  if (st === "assigned") h += go("accepted", t("accept")) + go("declined", t("decline"), "red");
+  else if (st === "accepted") h += go("enroute", t("leave"));
+  else if (st === "enroute") h += go("onboard", t("board"));
+  else if (st === "onboard") h += go("finished", t("finish"));
+  return h + '</div>';
+}
+function render() {
+  const m = document.getElementById("main");
+  if (!S) {
+    m.innerHTML = '<div class="card" style="margin-top:40px"><h1>' + t("title") + '</h1><label>' + t("user") + '</label><input id="u" autocapitalize="none" autocomplete="username">'
+      + '<label>' + t("pass") + '</label><input id="p" type="password" autocomplete="current-password"><button class="big" onclick="signIn()">' + t("signin") + '</button><div class="err" id="err"></div></div>';
+    document.getElementById("p").onkeydown = e => { if (e.key === "Enter") signIn(); };
+    return;
+  }
+  let h = '<div class="row"><h1>' + t("jobs") + '</h1><span style="flex:1"></span><button class="big alt" style="width:auto;margin:0;padding:6px 12px;font-size:13px" onclick="load(true)">↻</button><button class="big alt" style="width:auto;margin:0;padding:6px 12px;font-size:13px" onclick="signOut()">' + t("out") + '</button></div>';
+  if (me && me.vehicle) h += '<p class="muted small" style="margin:6px 0 0">' + t("vehicle") + ': <b style="color:var(--ink)">' + esc((veh && veh.name) || me.vehicle) + '</b>' + (veh && veh.plate ? " · " + esc(veh.plate) : "") + ' · ' + esc(S.user) + '</p>';
+  if (problem) h += '<div class="card"><p class="err" style="margin:0">' + esc(problem) + '</p></div>';
+  else if (!jobs.length) h += '<div class="card"><p class="muted" style="margin:0">' + t("none") + '</p></div>';
+  else h += jobs.map((j, i) => card(j, i === 0)).join("");
+  document.getElementById("main").innerHTML = h;
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden && S) load(); });
+setLang(L);
+if (S) load();
+</script>
+</body>
+</html>
