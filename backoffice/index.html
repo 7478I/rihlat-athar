@@ -108,7 +108,7 @@ html.dark .p-planned{background:#24324A;color:#C9D4E6}html.dark .p-progress{back
 <header>
   <img src="../images/logo-aathaar.png" alt="Rihlat Aathaar">
   <nav id="nav"></nav>
-  <div class="who"><span class="small" style="color:#6B7688" title="Back office version">v17.12 · 09:30</span><button class="b small" id="themeBtn" onclick="toggleTheme()" style="background:transparent;color:#E6CE96;border-color:rgba(227,185,85,.5)"></button><span id="who"></span><button class="b small" onclick="logout()">Sign out</button></div>
+  <div class="who"><span class="small" style="color:#6B7688" title="Back office version">v17.12 · 10:00</span><button class="b small" id="themeBtn" onclick="toggleTheme()" style="background:transparent;color:#E6CE96;border-color:rgba(227,185,85,.5)"></button><span id="who"></span><button class="b small" onclick="logout()">Sign out</button></div>
 </header>
 <main id="main"></main>
 </div>
@@ -308,6 +308,8 @@ R.today = async function (quiet) {
   const avg = fb.length ? (fb.reduce((s, f) => s + (f.rating || 0), 0) / fb.length).toFixed(1) : "—";
   let h = '<div class="row"><h2>Today</h2><span class="muted">' + new Date().toLocaleDateString("en-GB", {timeZone:"Asia/Riyadh", weekday:"long", day:"numeric", month:"long"}) + '</span><span class="sp"></span><button class="b gold" onclick="go(\'trips\');setTimeout(()=>tripForm(),300)">+ New trip</button></div>';
   if (D.cfg.testMode !== false) h += '<div class="small warnbar" style="margin-top:12px;padding:8px 12px;border-radius:8px;cursor:pointer" onclick="go(\'setup\')"><b>Test mode is on</b> — tablets follow the latest trip for their vehicle, whatever its date. Turn it off in Setup before real tours ›</div>';
+  let gReq = 0; try { gReq = (await fs.list("manage")).filter(m => m.request).length; } catch (e) {}
+  if (gReq) h += '<div class="card alertbar" style="margin-top:14px;cursor:pointer" onclick="bkFilter=\'confirmed\';go(\'bookings\')"><b>' + gReq + ' guest request' + (gReq > 1 ? "s" : "") + ' to cancel or change a booking</b> <span class="small">— open Bookings ›</span></div>';
   if (waiting) h += '<div class="card alertbar" style="margin-top:14px;cursor:pointer" onclick="bkFilter=\'requested\';go(\'bookings\')"><b>' + waiting + ' booking request' + (waiting > 1 ? "s" : "") + ' waiting</b> <span class="small">— open Bookings to confirm and allocate a vehicle ›</span></div>';
   h += '<div class="kpis">' + kpi(trips.filter((t,i) => st[i] !== "cancelled").length, "Trips today") + kpi(st.filter(s => s === "progress").length, "In progress") + kpi(st.filter(s => s === "done").length, "Completed")
      + kpi(on + " / " + D.tablets.length, "Tablets online") + kpi(avg, "Rating, last 30 days") + '</div>';
@@ -497,8 +499,9 @@ function guestsTxt(n, L) {
   return n + " guest" + (n > 1 ? "s" : "");
 }
 const M = {
-  en: {hi: "السلام عليكم ورحمة الله وبركاته", dear: n => "Dear " + (n || "Honoured guest") + ",",
-    sign: "With warm regards,\n*Rihlat Aathaar* · رحلة آثار\n_Private ziyarah in Makkah & Madinah_",
+  en: {hi: "Assalamu alaikum wa rahmatullahi wa barakatuh", dear: n => "Dear " + (n || "Honoured guest") + ",",
+    sign: "With warm regards,\n*Rihlat Aathaar*\n_Private ziyarah in Makkah & Madinah_",
+    manage: "To view your booking, change its date or time, or cancel it:",
     conf: "It is our honour to confirm your private ziyarah with *Rihlat Aathaar*. Everything has been arranged for you.",
     jour: "Your journey", route: "Your route", day: "On the day",
     pick: (t, h) => "Pick-up at *" + t + "* from the lobby of " + (h || "your hotel"), priv: c => "Private " + c,
@@ -511,7 +514,8 @@ const M = {
     canc: (d, r) => "As discussed, your ziyarah on " + d + " (reference " + r + ") has been cancelled.\n\nShould you wish to travel with us on another day, it would be our pleasure — simply reply to this message.",
     hello: r => "This is *Rihlat Aathaar*, regarding your ziyarah request " + r + ". "},
   ar: {hi: "السلام عليكم ورحمة الله وبركاته", dear: n => "ضيفنا الكريم" + (n ? " " + n : "") + "،",
-    sign: "مع أطيب التحيات،\n*رحلة آثار* · Rihlat Aathaar\n_زيارات خاصة في مكة المكرمة والمدينة المنورة_",
+    sign: "مع أطيب التحيات،\n*رحلة آثار*\n_زيارات خاصة في مكة المكرمة والمدينة المنورة_",
+    manage: "لعرض حجزكم أو تغيير موعده أو إلغائه:",
     conf: "يسعدنا ويشرّفنا تأكيد رحلة زيارتكم الخاصة مع *رحلة آثار*، وقد أعددنا كل شيء لاستقبالكم.",
     jour: "تفاصيل الرحلة", route: "مسار الزيارة", day: "يوم الرحلة",
     pick: (t, h) => "الانطلاق الساعة *" + t + "* من بهو " + (h ? "فندق " + h : "فندقكم"), priv: c => "سيارة خاصة " + c,
@@ -524,7 +528,8 @@ const M = {
     canc: (d, r) => "كما اتفقنا، تم إلغاء زيارتكم المقررة يوم " + d + " (رقم الحجز " + r + ").\n\nوإن رغبتم في مرافقتنا في يوم آخر فيسعدنا ذلك؛ يكفي الرد على هذه الرسالة.",
     hello: r => "معكم *رحلة آثار* بخصوص طلب زيارتكم رقم " + r + ". "},
   ur: {hi: "السلام علیکم ورحمۃ اللہ وبرکاتہ", dear: n => "محترم" + (n ? " " + n : " مہمان") + "،",
-    sign: "نیک تمناؤں کے ساتھ،\n*رحلة آثار* · Rihlat Aathaar\n_مکہ مکرمہ اور مدینہ منورہ میں نجی زیارات_",
+    sign: "نیک تمناؤں کے ساتھ،\n*رحلة آثار*\n_مکہ مکرمہ اور مدینہ منورہ میں نجی زیارات_",
+    manage: "اپنی بکنگ دیکھنے، تاریخ یا وقت بدلنے یا منسوخ کرنے کے لیے:",
     conf: "*رحلة آثار* کے ساتھ آپ کی نجی زیارت کی تصدیق کرتے ہوئے ہمیں بے حد خوشی ہے۔ آپ کے لیے تمام انتظامات مکمل ہیں۔",
     jour: "آپ کا سفر", route: "زیارت کا راستہ", day: "سفر کے دن",
     pick: (t, h) => "*" + t + "* بجے " + (h ? h + " کی لابی" : "ہوٹل کی لابی") + " سے روانگی", priv: c => "نجی " + c,
@@ -538,7 +543,9 @@ const M = {
     hello: r => "*رحلة آثار* کی جانب سے، آپ کی زیارت کی درخواست " + r + " کے بارے میں۔ "}
 };
 const nameOf = b => String(b.name || "").trim();
-const tail = L => "\n\n" + M[L].sign + "\n" + SITE_URL;
+const tail = L => "\n\n" + M[L].sign;
+const manageUrl = b => b.manageKey ? SITE_URL + "booking.html?k=" + b.manageKey : "";
+const manageLine = (b, L) => manageUrl(b) ? "\n\n" + M[L].manage + "\n" + manageUrl(b) : "";
 function msgConfirm(b, time, v, price) {
   const L = msgLang(b), T = M[L];
   const stops = (b.tourSites || []).concat((b.sites || []).filter(x => !RAPlan.WEB_TO_TOUR[x])).map(x => stopName(x, L));
@@ -549,11 +556,23 @@ function msgConfirm(b, time, v, price) {
     + (stops.length ? "\n\n✦ *" + T.route + "*\n" + stops.map((x, i) => (i + 1) + ". " + x).join("\n") : "")
     + "\n\n✦ *" + T.day + "*\n" + T.drv(v.driver || "")
     + "\n\n" + T.ref(b.ref || "") + (price ? "\n" + T.total(money(price)) : "")
-    + "\n\n" + T.help + "\n\n" + T.pray + tail(L);
+    + manageLine(b, L) + "\n\n" + T.help + "\n\n" + T.pray + tail(L);
 }
 function msgDecline(b) { const L = msgLang(b), T = M[L]; return T.hi + "\n\n" + T.dear(nameOf(b)) + "\n\n" + T.decl(b.ref || "", longDate(b.date, L) + (b.time ? T.at(b.time) : "")) + tail(L); }
 function msgCancel(b) { const L = msgLang(b), T = M[L]; return T.hi + "\n\n" + T.dear(nameOf(b)) + "\n\n" + T.canc(longDate(b.date, L), b.ref || "") + tail(L); }
-function msgHello(b) { const L = msgLang(b), T = M[L]; return T.hi + "\n\n" + T.dear(nameOf(b)) + "\n\n" + T.hello(b.ref || ""); }
+function msgHello(b) { const L = msgLang(b), T = M[L]; return T.hi + "\n\n" + T.dear(nameOf(b)) + "\n\n" + T.hello(b.ref || "") + manageLine(b, L); }
+function newKey() { const a = "abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789"; return Array.from(crypto.getRandomValues(new Uint32Array(22)), x => a[x % a.length]).join(""); }
+/** Copy of a confirmed booking the guest can open from the link in their messages (no phone or email in it). */
+async function syncManage(b) {
+  if (!b) return;
+  if (!b.manageKey) { b.manageKey = newKey(); await fs.set("bookings/" + b._id, {manageKey: b.manageKey}); }
+  const stops = (b.tourSites || []).concat((b.sites || []).filter(x => !RAPlan.WEB_TO_TOUR[x]));
+  await fs.set("manage/" + b.manageKey, {bookingId: b._id, ref: b.ref || b._id, name: b.name || "", date: b.date || "", time: b.time || "", hotel: b.hotel || "",
+    guests: +b.guests || 0, car: clsName(b.car) || "", estMin: b.estMin || 0, price: b.price || 0, status: b.status || "", lang: msgLang(b),
+    stops: stops.map(x => ({en: stopName(x, "en"), ar: stopName(x, "ar")})), updated: new Date().toISOString()});
+}
+const REQ = {cancel: "asks to cancel", reschedule: "asks for a new date or time"};
+async function reqDone(key) { try { await fs.set("manage/" + key, {request: "", requestHandled: new Date().toISOString(), handledBy: session.email}); toast("Marked as handled"); go("bookings"); } catch (e) { fail(e); } }
 async function setMsgLang(id, l) { try { await fs.set("bookings/" + id, {msgLang: l}); const b = (D.bookings || []).find(x => x._id === id); if (b) b.msgLang = l; toast("Messages to this guest: " + MSG_LANGS[l]); go("bookings"); } catch (e) { fail(e); } }
 function waLink(contact, text) {
   const c = String(contact || "").trim();
@@ -570,6 +589,7 @@ function hours(m) { return m ? (Math.round(m / 30) / 2) + " h" : "—"; }
 R.bookings = async function () {
   await loadBase();
   D.bookings = (await fs.list("bookings")).sort((a, b) => (b.created || "").localeCompare(a.created || ""));
+  D.manage = {}; try { (await fs.list("manage")).forEach(m => { if (m.bookingId) D.manage[m.bookingId] = m; }); } catch (e) {}
   const counts = {}; D.bookings.forEach(b => counts[b.status] = (counts[b.status] || 0) + 1);
   const tabs = [["requested", "Requests"], ["confirmed", "Confirmed"], ["declined", "Declined"], ["all", "All"]];
   let h = '<div class="row"><h2>Bookings</h2><span class="muted small">Requests from the website, WhatsApp, phone and agents. Confirm each one to put it on a vehicle; the vehicle\'s tablets then load the route by themselves.</span><span class="sp"></span><button class="b gold" onclick="newBookingForm()">+ WhatsApp, phone or agent booking</button></div>';
@@ -602,6 +622,14 @@ function bookingCard(b) {
   if (stops.length) h += '<p class="small" style="margin:4px 0 0"><b>Tablet route:</b> ' + stops.map(siteName).map(esc).join(" → ") + '</p>';
   if (other.length) h += '<p class="small" style="margin:4px 0 0;color:#B7791F"><b>Not yet on the tablet tour:</b> ' + esc(other.join(" · ")) + (stops.length ? ' (the driver takes the guests there; the tablets narrate the other stops)' : ' (the driver takes the guests there; the tablets show the welcome and road stories only)') + '</p>';
   if (extras.length) h += '<p class="small muted" style="margin:4px 0 0">' + esc(extras.join(" · ")) + '</p>';
+  const mg = (D.manage || {})[b._id];
+  if (mg && mg.request) h += '<div class="small warnbar" style="margin-top:12px;padding:10px 12px;border-radius:8px"><b>The guest ' + esc(REQ[mg.request] || mg.request) + '</b>'
+    + (mg.request === "reschedule" ? ': ' + esc(fmtDate(mg.requestDate)) + (mg.requestTime ? " at " + esc(mg.requestTime) : "") : "") + (mg.requestNote ? ' — “' + esc(mg.requestNote) + '”' : "")
+    + ' <span class="muted">(' + esc(mg.requestAt ? new Date(mg.requestAt).toLocaleString("en-GB", {timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short"}) : "") + ')</span>'
+    + '<div class="row" style="margin-top:8px">' + (mg.request === "cancel" && b.status === "confirmed" ? '<button class="b small danger" onclick="cancelBooking(\'' + esc(b._id) + '\')">Cancel the booking</button>' : "")
+    + (mg.request === "reschedule" && b.tripId ? '<button class="b small gold" onclick="tripFrom=tripTo=\'' + esc(b.date) + '\';go(\'trips\');setTimeout(()=>tripForm(\'' + esc(b.tripId) + '\'),500)">Change date or time</button>' : "")
+    + '<button class="b small" onclick="reqDone(\'' + esc(b.manageKey) + '\')">Mark as handled</button></div></div>';
+  if (b.manageKey) h += '<p class="small muted" style="margin:6px 0 0">Guest page: <a href="' + esc(manageUrl(b)) + '" target="_blank" rel="noopener">' + esc(manageUrl(b).replace(/^https:\/\//, "")) + '</a></p>';
   if (b.status === "requested") h += allocPanel(b);
   else if (b.status === "confirmed") {
     const t = (D.dayTrips[b.date] || []).find(x => x._id === b.tripId) || {};
@@ -662,6 +690,8 @@ async function confirmBooking(id) {
       guestName: b.name || "", guestPhone: b.contact || "", job: "assigned",
       updated: new Date().toISOString(), updatedBy: session.email});
     await fs.set("bookings/" + id, {status: "confirmed", tripId: trip._id, vehicle, time, price, confirmedBy: session.email, confirmedAt: new Date().toISOString()});
+    Object.assign(b, {status: "confirmed", tripId: trip._id, vehicle, time, price});
+    await syncManage(b).catch(e => toast("Booking confirmed, but the guest's booking page could not be made: " + e.message));
     await publishBusy(b.date);
     const msg = msgConfirm(b, time, v, price);
     const link = waLink(b.contact, msg);
@@ -686,6 +716,7 @@ async function cancelBooking(id) {
   if (!confirm("Cancel booking " + (b.ref || id) + "? Its trip is cancelled and the vehicle becomes free.")) return;
   try {
     await fs.set("bookings/" + id, {status: "cancelled", cancelledBy: session.email, cancelledAt: new Date().toISOString()});
+    if (b.manageKey) { b.status = "cancelled"; await syncManage(b).catch(() => {}); if ((D.manage || {})[id] && D.manage[id].request === "cancel") await fs.set("manage/" + b.manageKey, {request: "", requestHandled: new Date().toISOString()}).catch(() => {}); }
     if (b.tripId) await fs.set("trips/" + b.tripId, {status: "cancelled"});
     await publishBusy(b.date);
     const link = waLink(b.contact, msgCancel(b));
@@ -869,6 +900,7 @@ async function saveTrip(id) {
     const before = id ? D.trips.find(t => t._id === id) : null;
     if (id) await fs.set("trips/" + id, o); else await fs.create("trips", o);
     if (before && before.bookingId) await fs.set("bookings/" + before.bookingId, {vehicle: o.vehicle, time: o.time, date: o.date, price: o.price, status: o.status === "cancelled" ? "cancelled" : "confirmed"});
+    if (before && before.bookingId) { const bk = await fs.get1("bookings/" + before.bookingId); if (bk && bk.manageKey) await syncManage(bk).catch(() => {}); }
     await publishBusy(o.date); if (before && before.date !== o.date) await publishBusy(before.date);
     toast(id ? "Trip updated. Tablets pick it up within about 30 seconds." : "Trip saved. Tablets in " + vehName(o.vehicle) + " pick it up within about 30 seconds.");
     go("trips");

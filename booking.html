@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A1628">
+<title>Your booking · Rihlat Aathaar</title>
+<meta property="og:title" content="Your booking · Rihlat Aathaar">
+<meta property="og:description" content="View your private ziyarah, change its date or time, or cancel it.">
+<meta property="og:image" content="https://7478i.github.io/rihlat-athar/images/mosque-night.jpg">
+<link rel="icon" href="images/icon-64.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{--navy:#0A1628;--gold:#E3B955;--gold2:#E6CE96;--ivory:#F4EFE4;--line:rgba(227,185,85,.28);--muted:rgba(244,239,228,.62)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--navy);color:var(--ivory);font-family:Figtree,sans-serif}
+body[dir=rtl]{font-family:Figtree,Amiri,"Noto Naskh Arabic",sans-serif}
+.wrap{max-width:620px;margin:0 auto;padding:28px 20px 70px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top img{height:84px}
+.lang button{background:none;border:1px solid var(--line);color:var(--muted);border-radius:16px;padding:5px 11px;font:inherit;font-size:13px;margin-inline-start:4px;cursor:pointer}
+.lang button.on{border-color:var(--gold);color:var(--gold)}
+.eye{margin:30px 0 6px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:Newsreader,serif;font-weight:300;font-size:clamp(30px,7vw,42px);line-height:1.12;color:var(--gold2);margin:0 0 6px}
+body[dir=rtl] h1{font-family:Amiri,serif;font-weight:400}
+.sub{color:var(--muted);margin:0 0 22px}
+.card{border:1px solid var(--line);border-radius:16px;padding:22px;background:rgba(255,255,255,.025);margin:16px 0}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:10px 14px;font-size:15px}
+.kv b{font-weight:400;color:var(--muted);font-size:13px;padding-top:2px}
+.when{font-family:Newsreader,serif;font-size:26px;color:var(--gold2);margin:0 0 14px}
+body[dir=rtl] .when{font-family:Amiri,serif}
+ol{margin:4px 0 0;padding-inline-start:22px;line-height:1.8}
+.pill{display:inline-block;font-size:12.5px;padding:4px 12px;border-radius:14px;background:rgba(63,163,122,.18);color:#9FDDBE}
+.pill.no{background:rgba(212,96,96,.16);color:#F0B4B4}.pill.wait{background:rgba(227,185,85,.16);color:var(--gold2)}
+h2{font-family:Newsreader,serif;font-weight:400;font-size:21px;color:var(--gold2);margin:0 0 12px}
+body[dir=rtl] h2{font-family:Amiri,serif}
+label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted);margin:10px 0}
+input,select,textarea{font:inherit;font-size:15px;color:var(--ivory);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:11px 12px;color-scheme:dark}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row label{flex:1;min-width:150px}
+button.main{background:var(--gold);color:var(--navy);border:0;border-radius:24px;padding:12px 26px;font:inherit;font-weight:600;cursor:pointer;margin-top:8px}
+button.ghost{background:none;border:1px solid rgba(212,96,96,.6);color:#F0B4B4;border-radius:24px;padding:11px 24px;font:inherit;cursor:pointer;margin-top:8px}
+.note{font-size:13.5px;color:var(--muted);margin:10px 0 0}
+.msg{font-family:Newsreader,serif;font-size:20px;color:var(--gold2);line-height:1.45}
+body[dir=rtl] .msg{font-family:Amiri,serif}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="index.html"><img src="images/logo-aathaar.png" alt="Rihlat Aathaar"></a><span class="lang"><button data-l="en">EN</button><button data-l="ar">ع</button><button data-l="ur">اردو</button></span></div>
+  <div id="main"></div>
+</div>
+<script>
+(function () {
+  var C = {projectId: "rihlat-athar", fsBase: "https://firestore.googleapis.com/v1"};
+  try { var o = JSON.parse(localStorage.getItem("ra_cfg") || "{}"); if (o.fsBase) C.fsBase = o.fsBase; if (o.projectId) C.projectId = o.projectId; } catch (e) {}
+  var key = new URLSearchParams(location.search).get("k") || "";
+  var url = C.fsBase + "/projects/" + C.projectId + "/databases/(default)/documents/manage/" + encodeURIComponent(key);
+  var T = {
+    en: {eye: "Your private ziyarah", dear: function (n) { return n ? "Welcome, " + n : "Welcome"; }, sub: "Everything about your journey, in one place.",
+      ok: "Confirmed", cancelled: "Cancelled", past: "Completed", date: "Date", pick: "Pick-up", from: "From the lobby of", guests: "Guests", vehicle: "Vehicle", length: "Length",
+      hours: function (h) { return "About " + h + " hours"; }, route: "Your route", ref: "Booking", total: "Total", sar: function (p) { return "SAR " + p; },
+      chTitle: "Change the date or time", newDate: "New date", newTime: "New pick-up time", note: "Anything we should know? (optional)", send: "Request this change",
+      cTitle: "Cancel your booking", cBtn: "Cancel my booking", cSure: "Cancel this booking? Our team will confirm on WhatsApp.",
+      reqC: "We have your request to cancel. Our team will confirm with you on WhatsApp shortly.",
+      reqR: function (d, t) { return "We have your request to move your journey to " + d + (t ? " at " + t : "") + ". Our team will confirm with you on WhatsApp shortly."; },
+      sent: "Thank you. Your request has reached our team, and we will confirm with you on WhatsApp shortly.",
+      gone: "This booking has been cancelled. We would be honoured to welcome you on another day.", book: "Book a new journey",
+      none: "We could not find this booking. Please use the link in your confirmation message.", err: "It could not be sent just now. Please try again in a moment.",
+      pickDate: "Please choose a new date.", changeNote: "Changes are confirmed by our team, subject to availability."},
+    ar: {eye: "زيارتكم الخاصة", dear: function (n) { return n ? "أهلًا بكم، " + n : "أهلًا بكم"; }, sub: "كل ما يخص رحلتكم في مكان واحد.",
+      ok: "مؤكَّد", cancelled: "ملغى", past: "تمّت", date: "التاريخ", pick: "الانطلاق", from: "من بهو", guests: "الضيوف", vehicle: "السيارة", length: "المدة",
+      hours: function (h) { return "نحو " + h + " ساعة"; }, route: "مسار الزيارة", ref: "رقم الحجز", total: "الإجمالي", sar: function (p) { return p + " ريال"; },
+      chTitle: "تغيير التاريخ أو الوقت", newDate: "التاريخ الجديد", newTime: "وقت الانطلاق الجديد", note: "هل من شيء تودّون إخبارنا به؟ (اختياري)", send: "طلب التغيير",
+      cTitle: "إلغاء الحجز", cBtn: "إلغاء حجزي", cSure: "هل تريدون إلغاء هذا الحجز؟ سيؤكد فريقنا ذلك عبر واتساب.",
+      reqC: "وصلنا طلبكم بالإلغاء، وسيؤكد فريقنا ذلك معكم عبر واتساب قريبًا.",
+      reqR: function (d, t) { return "وصلنا طلبكم بنقل رحلتكم إلى " + d + (t ? " الساعة " + t : "") + "، وسيؤكد فريقنا ذلك معكم عبر واتساب قريبًا."; },
+      sent: "شكرًا لكم. وصل طلبكم إلى فريقنا، وسنؤكد معكم عبر واتساب قريبًا.",
+      gone: "تم إلغاء هذا الحجز. يشرّفنا استقبالكم في يوم آخر.", book: "احجزوا رحلة جديدة",
+      none: "لم نعثر على هذا الحجز. يرجى استخدام الرابط في رسالة التأكيد.", err: "تعذّر الإرسال الآن. يرجى المحاولة بعد قليل.",
+      pickDate: "يرجى اختيار تاريخ جديد.", changeNote: "يؤكد فريقنا التغييرات حسب التوفر."},
+    ur: {eye: "آپ کی نجی زیارت", dear: function (n) { return n ? "خوش آمدید، " + n : "خوش آمدید"; }, sub: "آپ کے سفر کی تمام تفصیلات ایک جگہ۔",
+      ok: "تصدیق شدہ", cancelled: "منسوخ", past: "مکمل", date: "تاریخ", pick: "روانگی", from: "لابی:", guests: "مہمان", vehicle: "گاڑی", length: "دورانیہ",
+      hours: function (h) { return "تقریباً " + h + " گھنٹے"; }, route: "زیارت کا راستہ", ref: "بکنگ نمبر", total: "کل رقم", sar: function (p) { return p + " ریال"; },
+      chTitle: "تاریخ یا وقت تبدیل کریں", newDate: "نئی تاریخ", newTime: "نیا وقتِ روانگی", note: "کوئی بات جو ہمیں معلوم ہونی چاہیے؟ (اختیاری)", send: "تبدیلی کی درخواست بھیجیں",
+      cTitle: "بکنگ منسوخ کریں", cBtn: "میری بکنگ منسوخ کریں", cSure: "کیا یہ بکنگ منسوخ کرنی ہے؟ ہماری ٹیم واٹس ایپ پر تصدیق کرے گی۔",
+      reqC: "منسوخی کی آپ کی درخواست مل گئی ہے۔ ہماری ٹیم جلد واٹس ایپ پر تصدیق کرے گی۔",
+      reqR: function (d, t) { return "سفر کو " + d + (t ? "، " + t + " بجے" : "") + " پر منتقل کرنے کی آپ کی درخواست مل گئی ہے۔ ہماری ٹیم جلد واٹس ایپ پر تصدیق کرے گی۔"; },
+      sent: "شکریہ۔ آپ کی درخواست ہماری ٹیم تک پہنچ گئی ہے، ہم جلد واٹس ایپ پر تصدیق کریں گے۔",
+      gone: "یہ بکنگ منسوخ ہو چکی ہے۔ کسی اور دن آپ کا استقبال ہمارے لیے باعثِ عزت ہوگا۔", book: "نیا سفر بک کریں",
+      none: "یہ بکنگ نہیں ملی۔ براہِ کرم تصدیقی پیغام میں دیا گیا لنک استعمال کریں۔", err: "ابھی بھیجا نہیں جا سکا۔ براہِ کرم تھوڑی دیر بعد دوبارہ کوشش کریں۔",
+      pickDate: "براہِ کرم نئی تاریخ منتخب کریں۔", changeNote: "تبدیلیوں کی تصدیق ہماری ٹیم دستیابی کے مطابق کرتی ہے۔"}
+  };
+  var B = null, L = "en", sent = false;
+  function t(k) { return (T[L] && T[L][k]) || T.en[k]; }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"}[c]; }); }
+  function dec(v) { if (!v) return null; if ("stringValue" in v) return v.stringValue; if ("integerValue" in v) return +v.integerValue; if ("doubleValue" in v) return v.doubleValue;
+    if ("booleanValue" in v) return v.booleanValue; if ("arrayValue" in v) return (v.arrayValue.values || []).map(dec);
+    if ("mapValue" in v) { var o = {}, f = v.mapValue.fields || {}; for (var k in f) o[k] = dec(f[k]); return o; } return null; }
+  function today() { return new Intl.DateTimeFormat("en-CA", {timeZone: "Asia/Riyadh"}).format(new Date()); }
+  function longDate(d) { if (!d) return ""; var p = d.split("-"), dt = new Date(+p[0], +p[1] - 1, +p[2]);
+    var loc = L === "ar" ? "ar-SA-u-ca-gregory-nu-latn" : L === "ur" ? "ur-PK-u-nu-latn" : "en-GB";
+    try { return dt.toLocaleDateString(loc, {weekday: "long", day: "numeric", month: "long", year: "numeric"}); } catch (e) { return d; } }
+  function hrs(m) { return String(Math.round(m / 30) / 2).replace(".5", "½"); }
+  function times() { var o = []; for (var m = 6 * 60; m <= 20 * 60; m += 30) o.push(String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0")); return o; }
+  function setLang(l) { L = l; document.body.dir = l === "en" ? "ltr" : "rtl"; document.documentElement.lang = l;
+    document.querySelectorAll(".lang button").forEach(function (b) { b.classList.toggle("on", b.dataset.l === l); }); render(); }
+  document.querySelectorAll(".lang button").forEach(function (b) { b.onclick = function () { setLang(b.dataset.l); }; });
+
+  function render() {
+    var m = document.getElementById("main");
+    if (!B) { m.innerHTML = '<div class="card" style="margin-top:40px"><p class="msg">' + esc(t("none")) + '</p></div>'; return; }
+    var past = B.date && B.date < today(), cancelled = B.status === "cancelled";
+    var pill = cancelled ? '<span class="pill no">' + t("cancelled") + '</span>' : past ? '<span class="pill">' + t("past") + '</span>' : '<span class="pill">' + t("ok") + '</span>';
+    var h = '<p class="eye">' + esc(t("eye")) + '</p><h1>' + esc(t("dear")(B.name)) + '</h1><p class="sub">' + esc(t("sub")) + '</p>';
+    h += '<div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><p class="when">' + esc(longDate(B.date)) + '</p>' + pill + '</div><div class="kv">'
+      + '<b>' + t("pick") + '</b><span><bdi>' + esc(B.time) + '</bdi>' + (B.hotel ? " · " + esc(t("from")) + " <bdi>" + esc(B.hotel) + "</bdi>" : "") + '</span>'
+      + (B.guests ? '<b>' + t("guests") + '</b><span>' + B.guests + '</span>' : "")
+      + (B.car ? '<b>' + t("vehicle") + '</b><span><bdi>' + esc(B.car) + '</bdi></span>' : "")
+      + (B.estMin ? '<b>' + t("length") + '</b><span>' + esc(t("hours")(hrs(B.estMin))) + '</span>' : "")
+      + '<b>' + t("ref") + '</b><span><bdi>' + esc(B.ref) + '</bdi></span>'
+      + (B.price ? '<b>' + t("total") + '</b><span>' + esc(t("sar")(Number(B.price).toLocaleString("en"))) + '</span>' : "") + '</div>';
+    if ((B.stops || []).length) h += '<p class="note" style="margin-top:18px">' + t("route") + '</p><ol>' + B.stops.map(function (s) { return '<li>' + esc(L === "en" ? s.en : s.ar) + '</li>'; }).join("") + '</ol>';
+    h += '</div>';
+    if (cancelled) h += '<div class="card"><p class="msg">' + esc(t("gone")) + '</p><button class="main" onclick="location.href=\'inquire.html\'">' + esc(t("book")) + '</button></div>';
+    else if (sent) h += '<div class="card"><p class="msg">' + esc(t("sent")) + '</p></div>';
+    else if (B.request === "cancel") h += '<div class="card"><p class="msg">' + esc(t("reqC")) + '</p></div>';
+    else if (B.request === "reschedule") h += '<div class="card"><p class="msg">' + esc(t("reqR")(longDate(B.requestDate), B.requestTime)) + '</p></div>';
+    else if (!past) {
+      h += '<div class="card"><h2>' + t("chTitle") + '</h2><div class="row"><label>' + t("newDate") + '<input type="date" id="nd" min="' + today() + '" value="' + esc(B.date) + '"></label>'
+        + '<label>' + t("newTime") + '<select id="nt">' + times().map(function (x) { return '<option' + (x === B.time ? " selected" : "") + '>' + x + '</option>'; }).join("") + '</select></label></div>'
+        + '<label>' + t("note") + '<textarea id="nn" rows="2" maxlength="300" dir="auto"></textarea></label>'
+        + '<button class="main" id="goR">' + t("send") + '</button><p class="note">' + t("changeNote") + '</p><p class="note" id="er1"></p></div>';
+      h += '<div class="card"><h2>' + t("cTitle") + '</h2><button class="ghost" id="goC">' + t("cBtn") + '</button><p class="note" id="er2"></p></div>';
+    }
+    m.innerHTML = h;
+    var r = document.getElementById("goR"), c = document.getElementById("goC");
+    if (r) r.onclick = function () {
+      var d = document.getElementById("nd").value, tm = document.getElementById("nt").value;
+      if (!d) { document.getElementById("er1").textContent = t("pickDate"); return; }
+      ask({request: "reschedule", requestDate: d, requestTime: tm, requestNote: document.getElementById("nn").value.trim()}, "er1");
+    };
+    if (c) c.onclick = function () { if (confirm(t("cSure"))) ask({request: "cancel", requestDate: "", requestTime: "", requestNote: ""}, "er2"); };
+  }
+  function ask(o, errId) {
+    o.requestAt = new Date().toISOString(); o.requestLang = L;
+    var mask = Object.keys(o).map(function (k) { return "updateMask.fieldPaths=" + k; }).join("&"), f = {};
+    Object.keys(o).forEach(function (k) { f[k] = {stringValue: String(o[k])}; });
+    fetch(url + "?" + mask, {method: "PATCH", headers: {"Content-Type": "application/json"}, body: JSON.stringify({fields: f})})
+      .then(function (r) { if (!r.ok) throw 0; Object.assign(B, o); sent = true; render(); window.scrollTo({top: 0, behavior: "smooth"}); })
+      .catch(function () { var e = document.getElementById(errId); if (e) e.textContent = t("err"); });
+  }
+  if (!key) { setLang("en"); return; }
+  fetch(url).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (d && d.fields) { B = {}; for (var k in d.fields) B[k] = dec(d.fields[k]); }
+    setLang(B && T[B.lang] ? B.lang : "en");
+  }).catch(function () { setLang("en"); });
+})();
+</script>
+</body>
+</html>
