@@ -55,8 +55,9 @@
 <span aria-hidden="true" style="width: 60px; height: 60px; border: 1px solid #E3B955; transform: rotate(45deg); display: flex; align-items: center; justify-content: center"><span style="transform: rotate(-45deg); color: #E3B955; font-size: 24px">✓</span></span>
 <span style="font-family: Figtree, sans-serif; font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: #E3B955; margin-top: 14px">Request Received</span>
 <p style="margin: 0; font-family: Newsreader, serif; font-weight: 300; font-weight: 300; font-size: 34px; line-height: 1.15; color: #F4EFE4">{{ thanks }}</p>
-<p style="margin: 0; font-weight: 300; font-size: 15px; line-height: 1.7; color: #A9B4C4">Our team will check the vehicle and confirm your booking by WhatsApp or email. Please keep this reference.</p>
+<p style="margin: 0; font-weight: 300; font-size: 15px; line-height: 1.7; color: #A9B4C4">{{ doneNote }}</p>
 <span style="padding: 14px 24px; border: 1px solid rgba(227,185,85,0.5); font-family: Figtree, sans-serif; font-size: 18px; letter-spacing: 0.24em; color: #E3B955">{{ ref }}</span>
+<a href="{{ waConfirm }}" target="_blank" rel="noopener" style="display: {{ waDisp }}; align-items: center; justify-content: center; gap: 10px; padding: 15px 30px; min-height: 44px; background: #E3B955; color: #0A1628; text-decoration: none; font-family: Figtree, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; border-radius: 14px; box-sizing: border-box"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Confirm on WhatsApp</a>
 <button type="button" class="ghost" onClick="{{ reset }}" style="padding: 15px 30px; min-height: 44px; border: 1px solid rgba(227,185,85,0.7); background: rgba(110,31,46,0.45); color: #E6CE96; font-family: Figtree, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; border-radius: 14px; line-height: 1.35; text-align: center; box-sizing: border-box">Edit Request</button>
 </div></sc-if>
 </div>
@@ -196,6 +197,11 @@ sumSites: picked.length ? picked.map((s) => s.name).join(' · ') : 'None selecte
 sumReqs: reqs.join(' · '),
 open: !st.done, done: st.done, ref: st.ref, hint: st.hint,
 thanks: 'Thank you, ' + (st.name.trim().split(' ')[0] || 'dear guest'),
+waDisp: st.done && (st.cfg || {}).waNumber ? 'inline-flex' : 'none',
+waConfirm: (() => { const n = String((st.cfg || {}).waNumber || '').replace(/\D/g, ''); if (!n) return '#';
+  return 'https://wa.me/' + n + '?text=' + encodeURIComponent('Assalamu alaikum. I would like to confirm my booking request ' + st.ref + (st.start ? ' for ' + st.start : '') + (st.name.trim() ? '. Name: ' + st.name.trim() : '') + '.'); })(),
+doneNote: (st.cfg || {}).waNumber ? 'One last step: please tap the button below to send us your booking reference on WhatsApp. This confirms we can reach you there, and our team will reply with your confirmation.'
+  : 'Our team will check the vehicle and confirm your booking by WhatsApp. Please keep this reference.',
 send: () => {
   if (st.sending) return;
   const dial = DIAL(st.cc), phoneDigits = cleanPhone(dial, st.phone);

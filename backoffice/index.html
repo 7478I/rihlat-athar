@@ -108,7 +108,7 @@ html.dark .p-planned{background:#24324A;color:#C9D4E6}html.dark .p-progress{back
 <header>
   <img src="../images/logo-aathaar.png" alt="Rihlat Aathaar">
   <nav id="nav"></nav>
-  <div class="who"><span class="small" style="color:#6B7688" title="Back office version">v17.12 · 10:00</span><button class="b small" id="themeBtn" onclick="toggleTheme()" style="background:transparent;color:#E6CE96;border-color:rgba(227,185,85,.5)"></button><span id="who"></span><button class="b small" onclick="logout()">Sign out</button></div>
+  <div class="who"><span class="small" style="color:#6B7688" title="Back office version">v18.12 · 13:00</span><button class="b small" id="themeBtn" onclick="toggleTheme()" style="background:transparent;color:#E6CE96;border-color:rgba(227,185,85,.5)"></button><span id="who"></span><button class="b small" onclick="logout()">Sign out</button></div>
 </header>
 <main id="main"></main>
 </div>
@@ -256,7 +256,7 @@ function clsName(id) { const k = (D.cfg.classes || []).find(x => x.id === id); r
 async function publishFleet() {
   await fs.set("public/fleet", {vehicles: fleetForPlan(), updated: new Date().toISOString()});
   const c = D.cfg;
-  await fs.set("public/config", {classes: c.classes, shortMaxSites: c.shortMaxSites, bufferMin: c.bufferMin, slotStart: c.slotStart, slotEnd: c.slotEnd, slotStep: c.slotStep, visit: c.visit || {}, testMode: c.testMode !== false});
+  await fs.set("public/config", {classes: c.classes, shortMaxSites: c.shortMaxSites, bufferMin: c.bufferMin, slotStart: c.slotStart, slotEnd: c.slotEnd, slotStep: c.slotStep, visit: c.visit || {}, testMode: c.testMode !== false, waNumber: c.waNumber || ""});
 }
 async function publishBusy(date) {
   if (!date) return;
@@ -571,6 +571,7 @@ async function syncManage(b) {
     guests: +b.guests || 0, car: clsName(b.car) || "", estMin: b.estMin || 0, price: b.price || 0, status: b.status || "", lang: msgLang(b),
     stops: stops.map(x => ({en: stopName(x, "en"), ar: stopName(x, "ar")})), updated: new Date().toISOString()});
 }
+async function setWaOk(id, on) { try { await fs.set("bookings/" + id, {waConfirmed: on, waConfirmedAt: on ? new Date().toISOString() : ""}); const b = D.bookings.find(x => x._id === id); if (b) b.waConfirmed = on; go("bookings"); } catch (e) { fail(e); } }
 async function makeGuestPage(id) { const b = D.bookings.find(x => x._id === id); try { await syncManage(b); toast("Guest page ready. Use Message guest to send the link."); go("bookings"); } catch (e) { fail(e); } }
 const REQ = {cancel: "asks to cancel", reschedule: "asks for a new date or time"};
 async function reqDone(key) { try { await fs.set("manage/" + key, {request: "", requestHandled: new Date().toISOString(), handledBy: session.email}); toast("Marked as handled"); go("bookings"); } catch (e) { fail(e); } }
@@ -632,6 +633,7 @@ function bookingCard(b) {
     + '<button class="b small" onclick="reqDone(\'' + esc(b.manageKey) + '\')">Mark as handled</button></div></div>';
   if (!b.manageKey && b.status === "confirmed") h += '<p class="small" style="margin:6px 0 0"><button class="b small" onclick="makeGuestPage(\'' + esc(b._id) + '\')">Create the guest\'s booking page</button> <span class="muted">(confirmed before booking pages existed)</span></p>';
   if (b.manageKey) h += '<p class="small muted" style="margin:6px 0 0">Guest page: <a href="' + esc(manageUrl(b)) + '" target="_blank" rel="noopener">' + esc(manageUrl(b).replace(/^https:\/\//, "")) + '</a></p>';
+  if (b.status === "requested" || b.status === "confirmed") h += '<label class="small" style="flex-direction:row;align-items:center;gap:6px;margin-top:10px;color:' + (b.waConfirmed ? "#3FA37A" : "var(--ink)") + '"><input type="checkbox"' + (b.waConfirmed ? " checked" : "") + ' onchange="setWaOk(\'' + esc(b._id) + '\',this.checked)"> Guest confirmed on WhatsApp' + (b.waConfirmed ? " ✓" : ' <span class="muted">— tick when their message with ' + esc(b.ref || "") + ' arrives</span>') + '</label>';
   if (b.status === "requested") h += allocPanel(b);
   else if (b.status === "confirmed") {
     const t = (D.dayTrips[b.date] || []).find(x => x._id === b.tripId) || {};
@@ -1094,6 +1096,8 @@ R.setup = async function () {
     + '<p class="small" style="margin:16px 0 6px"><b>Minutes spent at each site</b> <span class="muted">— used with driving time to work out how long a tour takes.</span></p><div class="form">'
     + RAPlan.SITES.map(x => '<label>' + esc(x.en) + '<input type="number" min="0" id="vs_' + x.id + '" value="' + ((P.visit || {})[x.id] != null ? P.visit[x.id] : x.visit) + '"></label>').join("") + '</div>'
     + '<div class="row" style="margin-top:14px"><button class="b gold small" onclick="saveSettings()">Save prices and planning</button><span class="small muted">Example: full tour of all 5 sites ≈ ' + Math.round(RAPlan.estimate(RAPlan.order(RAPlan.SITES.map(x => x.id)), P) / 6) / 10 + ' hours.</span></div></div>';
+  h += '<div class="card" style="margin-top:16px"><h3>Business WhatsApp number</h3><p class="small muted" style="margin:6px 0 10px">After a website booking, guests are asked to tap <b>Confirm on WhatsApp</b>, which sends their booking reference to this number. That proves their number works on WhatsApp. Leave it empty to hide the button.</p>'
+    + '<div class="row"><input id="st_wa" placeholder="+966 5x xxx xxxx" value="' + esc(P.waNumber || "") + '" style="max-width:260px"><button class="b gold" onclick="saveWaNumber()">Save</button></div></div>';
   const tm = P.testMode !== false;
   h += '<div class="card" style="margin-top:16px"><h3>Testing</h3><label style="flex-direction:row;align-items:center;gap:10px;color:var(--ink);margin-top:8px"><input type="checkbox" id="st_test"' + (tm ? " checked" : "") + ' onchange="saveTestMode(this.checked)"> <b>Test mode</b></label>'
     + '<p class="small muted" style="margin:6px 0 0">On: each vehicle\'s tablets load the <b>most recently created or edited trip</b> for that vehicle, whatever its date. Confirm a booking (or edit a trip) and the tablets pick it up within about 30 seconds.<br>Off (for real operations): tablets load only <b>today\'s</b> trips, the earliest one first.</p></div>';
@@ -1107,6 +1111,11 @@ async function saveSettings() {
   const visit = {}; RAPlan.SITES.forEach(x => visit[x.id] = +$("vs_" + x.id).value || 0);
   const o = {classes, visit, shortMaxSites: +$("st_short").value || 3, bufferMin: +$("st_buf").value || 0, slotStart: $("st_a").value || "06:00", slotEnd: $("st_b").value || "20:00", slotStep: P.slotStep || 30};
   try { await fs.set("config/settings", o); await loadBase(); await publishFleet(); toast("Saved. The website uses the new prices and times."); go("setup"); } catch (e) { fail(e); }
+}
+async function saveWaNumber() {
+  const raw = $("st_wa").value.trim(), d = raw.replace(/\D/g, "").replace(/^00/, "");
+  if (raw && (d.length < 9 || d.startsWith("0"))) return toast("Write it with the country code, e.g. +966 5x xxx xxxx");
+  try { await fs.set("config/settings", {waNumber: d ? "+" + d : ""}); await loadBase(); await publishFleet(); toast(d ? "Saved: guests will confirm on WhatsApp to +" + d : "Removed: the button is hidden"); } catch (e) { fail(e); }
 }
 async function saveTestMode(on) {
   try { const c = await fs.get1("config/settings") || {}; c.testMode = on; delete c._id; await fs.set("config/settings", c); await loadBase(); await publishFleet(); toast(on ? "Test mode on: tablets follow the latest trip" : "Test mode off: tablets follow today's trips"); } catch (e) { fail(e); }
