@@ -222,7 +222,7 @@ html{scroll-behavior:smooth}
 .m-side ul{list-style:none;margin:0;padding:6px 0}
 .m-side li a{display:flex;align-items:center;gap:14px;padding:10px 22px;color:#F4EFE4;text-decoration:none;font-family:Newsreader,serif;font-weight:300;font-size:23px;line-height:1.2;text-shadow:0 1px 12px rgba(7,17,32,.85)}
 .m-side li+li a{border-top:1px solid rgba(227,185,85,.12)}
-.m-dot{flex:0 0 auto;width:6px;height:6px;border:1px solid #E3B955;transform:rotate(45deg)}
+.m-dot{display:none}
 .m-side li a:hover .m-dot,.m-side li a:focus-visible .m-dot{background:#E3B955}
 .m-side-cta{display:block;margin:4px 14px 14px;padding:12px 16px;text-align:center;border:1px solid rgba(227,185,85,.6);border-radius:12px;background:rgba(94,24,38,.5);color:#F4EFE4;text-decoration:none;font-family:Newsreader,serif;font-weight:300;font-size:23px;line-height:1.2;transition:background .4s ease,border-color .4s ease}
 .m-side-cta:hover,.m-side-cta:focus-visible{background:rgba(142,43,62,.85);border-color:#E6CE96}
@@ -233,7 +233,7 @@ html{scroll-behavior:smooth}
 .m-side.closed .m-side-ch{transform:none}
 .m-side.no-anim *{transition:none!important}
 .m-cap{position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom,0px));margin:0;padding:0 6vw;display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:4px 14px;text-align:center;pointer-events:none}
-.m-cap-en{font-family:Figtree,sans-serif;font-size:11px;font-weight:400;letter-spacing:.3em;text-transform:uppercase;color:rgba(244,239,228,.5)}
+.m-cap-en{font-family:Figtree,sans-serif;font-size:11px;font-weight:400;letter-spacing:0;text-transform:none;color:rgba(244,239,228,.5)}
 .m-cap-ar{font-family:Amiri,serif;font-size:16px;color:rgba(227,185,85,.6)}
 @media (max-width:700px){
   .m-side{left:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:min(270px,calc(100vw - 24px))}
@@ -252,7 +252,7 @@ html{scroll-behavior:smooth}
 /* guest reviews on the home page */
 .rv{background:#0A1628;color:#F4EFE4;font-family:Figtree,sans-serif;padding:clamp(60px,9vw,120px) 6vw;border-top:1px solid rgba(227,185,85,.22)}
 .rv-in{max-width:1120px;margin:0 auto}
-.rv-eye{margin:0;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#E3B955}
+.rv-eye{margin:0;font-size:12px;letter-spacing:0;text-transform:none;color:#E3B955}
 .rv h2{font-family:Newsreader,serif;font-weight:300;font-size:clamp(28px,4vw,46px);line-height:1.12;color:#E6CE96;margin:12px 0 10px}
 .rv-sum{margin:0 0 30px;color:rgba(244,239,228,.75);font-size:15px}
 .rv-stars span{color:rgba(227,185,85,.28);letter-spacing:2px}.rv-stars span.on{color:#E3B955}
@@ -276,6 +276,6 @@ html{scroll-behavior:smooth}
 .rv-note{margin:0;font-size:13px;color:rgba(244,239,228,.55)}.rv-thanks{color:#E6CE96;font-family:Newsreader,serif;font-size:20px}
 @media (min-width:901px){.rv-in{margin-left:max(390px,calc((100vw - 1120px)/2));max-width:min(1120px,calc(100vw - 390px - 6vw))}}
 @media (max-width:900px){.rv{padding-bottom:60px}}
-.rv-staff{margin:56px 0 0;text-align:right}.rv-staff a{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,239,228,.28);text-decoration:none}.rv-staff a:hover{color:#E3B955}
+.rv-staff{margin:56px 0 0;text-align:right}.rv-staff a{font-size:11px;letter-spacing:0;text-transform:none;color:rgba(244,239,228,.28);text-decoration:none}.rv-staff a:hover{color:#E3B955}
 @media (min-width:901px){.home-foot footer>div{padding-left:max(390px,6vw)!important}}
 @media (max-width:900px){footer{padding-bottom:96px!important}.home-foot .rv{padding-bottom:60px}}

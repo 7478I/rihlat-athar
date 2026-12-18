@@ -22,7 +22,7 @@
   function render() {
     var n = list.length, avg = n ? list.reduce(function (s, r) { return s + (r.rating || 0); }, 0) / n : 0;
     var shown = showAll ? list : list.slice(0, 6);
-    var h = '<div class="rv-in"><p class="rv-eye">Guest reflections</p><h2>Words from those who travelled with us</h2>';
+    var h = '<div class="rv-in"><p class="rv-eye">Reviews</p><h2>What our guests say</h2>';
     if (n) h += '<p class="rv-sum"><span class="rv-stars">' + star(Math.round(avg)) + '</span> ' + avg.toFixed(1) + ' out of 5 · ' + n + ' review' + (n > 1 ? "s" : "") + '</p>';
     h += '<div class="rv-grid">' + shown.map(function (r) {
       return '<figure class="rv-card"><div class="rv-stars">' + star(r.rating) + '</div><blockquote dir="auto">' + esc(r.comment) + '</blockquote><figcaption>'

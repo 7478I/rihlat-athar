@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rihlat Aathaar">
 <meta property="og:title" content="Rihlat Aathaar — The Experience">
-<meta property="og:description" content="Private guided ziyarah in Makkah and Madinah, from your hotel lobby and back.">
+<meta property="og:description" content="Private ziyarah tours in Makkah, Madinah and Taif, from your hotel lobby and back.">
 <meta property="og:image" content="https://7478i.github.io/rihlat-athar/images/mosque-night.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/icon-64.png">
@@ -32,7 +32,7 @@
 .ex-lede{margin:0;font-weight:300;font-size:18px;line-height:1.7;max-width:600px;text-shadow:0 1px 18px rgba(7,17,32,.7)}
 .ex-cue{margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--gold2);text-decoration:none;font-size:11px;letter-spacing:.3em;text-transform:uppercase}
 .ex-cue i{position:relative;display:block;width:1px;height:64px;background:linear-gradient(180deg,var(--gold),rgba(227,185,85,0))}
-.ex-cue i::after{content:"";position:absolute;left:-4px;top:0;width:8px;height:8px;border:1px solid var(--gold);background:#0A1628;transform:rotate(45deg);animation:cue 2.4s ease-in-out infinite}
+.ex-cue i::after{content:"";position:absolute;left:-4px;top:0;width:8px;height:8px;border:1px solid var(--gold);background:#0A1628;border-radius:50%;animation:cue 2.4s ease-in-out infinite}
 @keyframes cue{0%{top:0;opacity:0}20%{opacity:1}100%{top:56px;opacity:0}}
 
 .ex-story{position:relative}
@@ -46,7 +46,7 @@
 .ex-ch p{margin:0;font-weight:300;font-size:17px;line-height:1.75;color:#D9DCE2}
 .ex-ch ul{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
 .ex-ch li{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mute)}
-.ex-ch li::before{content:"";flex:0 0 auto;width:6px;height:6px;border:1px solid var(--gold);background:#6E1F2E;transform:rotate(45deg)}
+.ex-ch li::before{content:"";flex:0 0 auto;width:6px;height:6px;border:1px solid var(--gold);background:#6E1F2E;border-radius:50%}
 
 .ex-rail{position:relative;list-style:none;margin:0;padding:0 0 0 3.2vw;display:flex;flex-direction:column;gap:30px}
 .ex-rail li{position:relative;z-index:1;display:flex;align-items:center;gap:12px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(244,239,228,.38);transition:color .5s}
@@ -181,7 +181,7 @@
 .row b{font-weight:400;color:#F4EFE4;text-align:right}
 .b-req{background:#E3B955;color:#0A1628}
 .b-ok{opacity:0;background:rgba(110,31,46,.85);border:1px solid #E3B955;color:#E6CE96}
-.b-ok i{width:6px;height:6px;border:1px solid #E6CE96;transform:rotate(45deg)}
+.b-ok i{width:6px;height:6px;border:1px solid #E6CE96;border-radius:50%}
 .tab-btn.done .b-req{opacity:0}.tab-btn.done .b-ok{opacity:1}
 .tap{position:absolute;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:2px solid rgba(255,248,230,.9);background:rgba(255,248,230,.25);opacity:0;pointer-events:none}
 
@@ -240,7 +240,7 @@
 <div class="ex-hero-in">
 <p class="ex-eyebrow">The Experience</p>
 <h1>From the first tap <em>to the final farewell</em></h1>
-<p class="ex-lede">Scroll slowly. Your ziyarah unfolds moment by moment, from booking to the gift we hand you at your door.</p>
+<p class="ex-lede">How a tour works, from booking to the moment you are back at your hotel.</p>
 <a class="ex-cue" href="#story"><span>Begin the journey</span><i aria-hidden="true"></i></a>
 </div>
 </section>
@@ -253,12 +253,12 @@
   <li data-i="2"><b>03</b><span>The journey</span></li>
   <li data-i="3"><b>04</b><span>Voice guidance</span></li>
   <li data-i="4"><b>05</b><span>On-board film</span></li>
-  <li data-i="5"><b>06</b><span>Drop-off &amp; gift</span></li>
+  <li data-i="5"><b>06</b><span>Back at your hotel</span></li>
   <i class="ex-rail-line"><i class="ex-rail-fill"></i></i>
  </ol>
  <div class="ex-stage">
   <div class="ex-stage-in">
-  <!-- 1 · booking: an iPad showing the Compose Your Journey page and the 3D route map -->
+  <!-- 1 · booking: an iPad showing the Book a tour page and the 3D route map -->
   <div class="sc sc-book">
    <div class="ipad"><div class="ipad-body"><div class="ipad-bez"><i class="ipad-cam"></i><div class="ipad-scr">
     <div class="sb">
@@ -266,11 +266,11 @@
      <span class="sb-l"><svg viewBox="0 0 16 12" aria-hidden="true"><path d="M8 11.2 5.6 8.6a3.4 3.4 0 0 1 4.8 0Z" fill="currentColor"/><path d="M3.6 6.6a6.2 6.2 0 0 1 8.8 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M1.4 4.3a9.4 9.4 0 0 1 13.2 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span class="bat"><i></i></span><span>86%</span></span>
     </div>
     <div class="app">
-     <div class="app-h"><img src="images/emblem-aathaar.png" alt=""><div><small>Inquire</small><b>Compose Your Private Journey</b></div><span class="app-pill">Makkah</span></div>
+     <div class="app-h"><img src="images/emblem-aathaar.png" alt=""><div><small>Inquire</small><b>Book a private tour</b></div><span class="app-pill">Makkah</span></div>
      <div class="app-b">
       <div class="app-l">
-       <div class="st"><div class="st-h"><span class="rn">i.</span><b>Choose Cities</b></div><div class="opts c2"><div class="o" data-at=".06">Makkah Ziyarah<small>From your hotel</small></div><div class="o">Madinah Ziyarah<small>From your hotel</small></div></div></div>
-       <div class="st"><div class="st-h"><span class="rn">ii.</span><b>Select Historical Sites</b></div><div class="opts c3">
+       <div class="st"><div class="st-h"><span class="rn">1</span><b>Choose Cities</b></div><div class="opts c2"><div class="o" data-at=".06">Makkah Ziyarah<small>From your hotel</small></div><div class="o">Madinah Ziyarah<small>From your hotel</small></div></div></div>
+       <div class="st"><div class="st-h"><span class="rn">2</span><b>Select Historical Sites</b></div><div class="opts c3">
         <div class="o" data-at=".16" data-s="1">Masjid al-Jinn<small>Makkah</small></div>
         <div class="o">Jannat al-Muʿalla<small>Makkah</small></div>
         <div class="o" data-at=".26" data-s="2">Jabal al-Nour<small>Makkah</small></div>
@@ -278,8 +278,8 @@
         <div class="o" data-at=".46" data-s="4">Arafat &amp; Jabal al-Rahmah<small>Makkah</small></div>
         <div class="o" data-at=".56" data-s="5">Jabal Thawr<small>Makkah</small></div>
        </div></div>
-       <div class="st"><div class="st-h"><span class="rn">iii.</span><b>Choose Vehicle</b></div><div class="opts c2"><div class="o" data-at=".66">GMC Yukon<small>Up to 6 passengers</small></div><div class="o">Toyota Camry<small>Up to 3 passengers</small></div></div></div>
-       <div class="st"><div class="st-h"><span class="rn">iv.</span><b>Dates &amp; Guests</b></div><div class="opts c3"><div class="o" data-at=".7">Fri 18 Dec<small>Date</small></div><div class="o" data-at=".7">After Fajr<small>Pick-up</small></div><div class="o" data-at=".7">2 guests<small>Couple</small></div></div></div>
+       <div class="st"><div class="st-h"><span class="rn">3</span><b>Choose Vehicle</b></div><div class="opts c2"><div class="o" data-at=".66">GMC Yukon<small>Up to 6 passengers</small></div><div class="o">Toyota Camry<small>Up to 3 passengers</small></div></div></div>
+       <div class="st"><div class="st-h"><span class="rn">4</span><b>Dates &amp; Guests</b></div><div class="opts c3"><div class="o" data-at=".7">Fri 18 Dec<small>Date</small></div><div class="o" data-at=".7">After Fajr<small>Pick-up</small></div><div class="o" data-at=".7">2 guests<small>Couple</small></div></div></div>
       </div>
       <div class="app-r">
        <div class="mini"><div class="mini-plane"><div class="sat"><img alt=""></div><svg viewBox="0 0 1424 1000"><g class="mini-sk"></g><g class="mini-rt"></g><g class="mini-pins"></g></svg></div></div>
@@ -290,7 +290,7 @@
         <div class="row" data-at=".72"><span>Dates</span><b>Fri 18 Dec · after Fajr</b></div>
         <div class="row" data-at=".74"><span>Guests</span><b>2 · Couple</b></div>
        </div>
-       <div class="tab-btn"><span class="b-req">Request Bespoke Itinerary</span><span class="b-ok"><i></i>Confirmed by your Murafiq</span></div>
+       <div class="tab-btn"><span class="b-req">Send request</span><span class="b-ok"><i></i>Confirmed on WhatsApp</span></div>
       </div>
      </div>
     </div>
@@ -303,7 +303,7 @@
    <video class="pk-vid" muted playsinline preload="none" poster="images/experience-pickup.jpg" aria-hidden="true" tabindex="-1"><source src="images/experience-pickup.mp4" type="video/mp4"></video>
    <div class="pk-veil" aria-hidden="true"></div>
    <div class="chip pk-time"><i class="dot"></i>5:40 AM · after Fajr</div>
-   <div class="card pk-card"><span class="k">Your chauffeur</span><b>Waiting for you in the lobby</b><div class="icons"><span>Zamzam</span><span>Wi-Fi</span><span>Arabic coffee</span></div></div>
+   <div class="card pk-card"><span class="k">Your chauffeur</span><b>Waiting for you in the lobby</b><div class="icons"><span>Wi-Fi</span><span>Screen per seat</span></div></div>
   </div>
 
   <!-- 3–5 · the drive, voice guidance and the on-board film: the 3D satellite route map -->
@@ -481,31 +481,31 @@
 </div>
 
 <div class="ex-steps">
- <article class="ex-ch" data-i="0"><span class="ex-n">01 · Booking</span><h2>Compose your journey in a few calm taps</h2><p>Choose Makkah, Madinah or both, then the sites that matter to you, your vehicle and your day. A personal Murafiq replies with a written itinerary.</p><ul><li>Sites, vehicle and date in one place</li><li>Your plan confirmed in writing</li></ul></article>
- <article class="ex-ch" data-i="1"><span class="ex-n">02 · Pick-up</span><h2>Welcomed in your hotel lobby</h2><p>After Fajr, your chauffeur waits for you inside the lobby, not at the kerb. Zamzam, Wi-Fi and Arabic coffee are ready on board.</p><ul><li>A vehicle for your party alone</li><li>Timed around the prayers</li></ul></article>
- <article class="ex-ch" data-i="2"><span class="ex-n">03 · The journey</span><h2>One unhurried loop, followed in gold</h2><p>Your private vehicle moves from site to site on a route planned around the prayers. The drives are short; the time is for the places themselves.</p><ul><li>Makkah: nine sites in about 4 to 5 hours</li><li>Or a shorter route of your own</li></ul></article>
- <article class="ex-ch" data-i="3"><span class="ex-n">04 · Voice guidance</span><h2>The story begins as you arrive</h2><p>GPS follows the journey. As you approach each site, voice guidance in your chosen language tells you where you are and why it matters, at the moment it matters.</p><ul><li>English, Arabic, Urdu, Turkish, Malay and French</li><li>Started by your location, not a button</li></ul></article>
- <article class="ex-ch" data-i="4"><span class="ex-n">05 · On-board film</span><h2>The right film at the right moment</h2><p>On the screen before you, a short film of each site plays as it comes into view: what happened here, and what pilgrims have sought here ever since.</p><ul><li>Plays on arrival at each site</li><li>Pictures, history and the verses connected to it</li></ul></article>
- <article class="ex-ch" data-i="5"><span class="ex-n">06 · Drop-off &amp; gift</span><h2>Returned to your door, with a keepsake</h2><p>Your chauffeur brings you back to the same lobby. Before you part, a small gift to remember the day by.</p><ul><li>The same lobby you left from</li><li>A keepsake of your ziyarah</li></ul></article>
+ <article class="ex-ch" data-i="0"><span class="ex-n">01 · Booking</span><h2>Book in a few minutes</h2><p>Choose Makkah, Madinah or Taif, tick the sites you want, then pick a vehicle and a date. We confirm on WhatsApp with your pick-up time and price.</p><ul><li>Sites, vehicle and date on one page</li><li>Confirmed on WhatsApp</li></ul></article>
+ <article class="ex-ch" data-i="1"><span class="ex-n">02 · Pick-up</span><h2>Your driver meets you in the lobby</h2><p>At the time you booked, your driver waits inside your hotel lobby, not outside at the kerb, and walks you to the vehicle. Only your group travels in it.</p><ul><li>A vehicle for your group alone</li><li>Pick-up times planned around prayers</li></ul></article>
+ <article class="ex-ch" data-i="2"><span class="ex-n">03 · The journey</span><h2>Site to site, in a sensible order</h2><p>We put your sites in the order with the shortest drives, so your time is spent at the places themselves rather than in traffic.</p><ul><li>Makkah: all ten sites in about 7 hours</li><li>Or only the sites you choose</li></ul></article>
+ <article class="ex-ch" data-i="3"><span class="ex-n">04 · Voice guidance</span><h2>The story plays as you arrive</h2><p>Every seat has its own screen. It knows where the vehicle is, so as you approach a site it tells you where you are and why it matters, in the language you chose.</p><ul><li>Arabic, English, Urdu, Indonesian, Malay, Turkish, Bengali and French</li><li>Starts by itself, nothing to press</li></ul></article>
+ <article class="ex-ch" data-i="4"><span class="ex-n">05 · On-board film</span><h2>Pictures and verses at each site</h2><p>When you reach a site, the screen shows its photographs, a short history, and the Qur'an verses and supplications connected to it.</p><ul><li>Plays on arrival at each site</li><li>A children's mode with animated stories</li></ul></article>
+ <article class="ex-ch" data-i="5"><span class="ex-n">06 · Back at your hotel</span><h2>Home, with a page to keep</h2><p>Your driver brings you back to the same lobby. Before you leave, scan the code on the screen to keep a page of the places you visited.</p><ul><li>The same lobby you left from</li><li>Your journey page to keep</li></ul></article>
 </div>
 </section>
 
 <section style="position: relative; overflow: hidden; background: linear-gradient(180deg, #0A1628 0%, #071120 34%, #3A1420 100%); padding: 110px 6vw">
 <div aria-hidden="true" class="pat" style="position: absolute; inset: 0; pointer-events: none; opacity: 0.5; -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.9) 32%, rgba(0,0,0,0.9) 68%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.9) 32%, rgba(0,0,0,0.9) 68%, transparent 100%)"></div>
 <div aria-hidden="true" style="position: absolute; inset: 0 0 auto 0; height: 50%; background: linear-gradient(180deg, #0A1628 0%, rgba(10,22,40,0.6) 35%, rgba(10,22,40,0) 100%); pointer-events: none"></div><div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 26px; text-align: center">
-<div aria-hidden="true" style="display: flex; align-items: center; gap: 14px"><span style="display: block; width: 72px; height: 1px; background: #E3B955; opacity: 0.6"></span><span style="display: block; width: 8px; height: 8px; border: 1px solid #E3B955; transform: rotate(45deg)"></span><span style="display: block; width: 72px; height: 1px; background: #E3B955; opacity: 0.6"></span></div>
-<h2 style="margin: 0; font-family: Newsreader, serif; font-weight: 300; font-size: clamp(34px, 4vw, 54px); line-height: 1.15; color: #F4EFE4">Begin with a <em style="color: #E3B955">private</em> conversation</h2>
-<p style="margin: 0; font-family: Figtree, sans-serif; font-weight: 300; font-size: 17px; line-height: 1.75; color: #A9B4C4; max-width: 560px">Tell us your hotel, your day and who travels with you. We arrange the rest.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-top: 10px"><a class="btn" href="inquire.html" style="display: inline-block; padding: 15px 30px; background: #E3B955; border: 1px solid #E3B955; color: #0A1628; font-family: Figtree, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; text-align: center; border-radius: 14px; line-height: 1.35; box-sizing: border-box">Compose Your Journey</a><a class="ghost" href="sites.html" style="display: inline-block; padding: 15px 30px; border: 1px solid rgba(227,185,85,0.7); background: rgba(110,31,46,0.45); color: #E6CE96; font-family: Figtree, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; text-align: center; border-radius: 14px; line-height: 1.35; box-sizing: border-box">View Sacred Sites</a></div>
+
+<h2 style="margin: 0; font-family: Newsreader, serif; font-weight: 300; font-size: clamp(34px, 4vw, 54px); line-height: 1.15; color: #F4EFE4">Book a tour</h2>
+<p style="margin: 0; font-family: Figtree, sans-serif; font-weight: 300; font-size: 17px; line-height: 1.75; color: #A9B4C4; max-width: 560px">Tell us your hotel and the day you want. We reply on WhatsApp to confirm.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-top: 10px"><a class="btn" href="inquire.html" style="display: inline-block; padding: 15px 30px; background: #E3B955; border: 1px solid #E3B955; color: #0A1628; font-family: Figtree, sans-serif; font-size: 15px; font-weight: 600; letter-spacing: 0; text-transform: none; text-align: center; border-radius: 14px; line-height: 1.35; box-sizing: border-box">Book a tour</a><a class="ghost" href="sites.html" style="display: inline-block; padding: 15px 30px; border: 1px solid rgba(227,185,85,0.7); background: rgba(110,31,46,0.45); color: #E6CE96; font-family: Figtree, sans-serif; font-size: 15px; font-weight: 600; letter-spacing: 0; text-transform: none; text-align: center; border-radius: 14px; line-height: 1.35; box-sizing: border-box">View Sacred Sites</a></div>
 </div>
 </section>
 <footer style="box-sizing: border-box; width: 100%; background: linear-gradient(180deg, #050D19 0%, #2B0F18 100%); border-top: 1px solid #E3B955; font-family: Figtree, sans-serif; color: #F4EFE4">
 <div style="padding: 30px 6vw 22px; display: flex; flex-wrap: wrap; gap: 22px 56px; align-items: flex-start">
-<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start"><img src="images/logo-aathaar.png" alt="Rihlat Aathaar" style="height: 84px; width: auto; display: block"><p style="margin: 0; font-size: 12.5px; font-weight: 300; line-height: 1.55; color: #A9B4C4; max-width: 240px">Private guided ziyarah in Makkah and Madinah, from your hotel lobby and back.</p></div>
-<nav aria-label="Footer" style="flex: 0 1 300px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 26px; align-content: start"><span style="font-family: Figtree, sans-serif; font-size: 11px; letter-spacing: 0.3em; color: #E3B955; text-transform: uppercase; margin-bottom: 4px; grid-column: 1 / -1">Navigate</span><a href="index.html" style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #F4EFE4">Home</a><a href="experience.html" style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #F4EFE4">The Experience</a><a href="sites.html" style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #F4EFE4">Sacred &amp; Historical Sites</a><a href="services.html" style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #F4EFE4">Our Services</a><a href="fleet.html" style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #F4EFE4">Private Fleet</a><a href="inquire.html" style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #F4EFE4">Inquire</a></nav>
-<div style="flex: 2 1 380px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: Figtree, sans-serif; font-size: 11px; letter-spacing: 0.3em; color: #E3B955; text-transform: uppercase">Where We Serve</span><div style="display: flex; flex-wrap: wrap; gap: 14px 24px"><div style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: Newsreader, serif; font-weight: 300; font-size: 19px; color: #F4EFE4">Makkah</span><span style="font-family: Figtree, sans-serif; font-size: 12px; font-weight: 300; color: #A9B4C4">From your hotel lobby, near the Haram</span></div><div style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: Newsreader, serif; font-weight: 300; font-size: 19px; color: #F4EFE4">Madinah</span><span style="font-family: Figtree, sans-serif; font-size: 12px; font-weight: 300; color: #A9B4C4">From your hotel lobby, near the Prophet's Mosque</span></div></div></div>
+<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start"><img src="images/logo-aathaar.png" alt="Rihlat Aathaar" style="height: 84px; width: auto; display: block"><p style="margin: 0; font-size: 12.5px; font-weight: 300; line-height: 1.55; color: #A9B4C4; max-width: 240px">Private ziyarah tours in Makkah, Madinah and Taif, from your hotel lobby and back.</p></div>
+<nav aria-label="Footer" style="flex: 0 1 300px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 26px; align-content: start"><span style="font-family: Figtree, sans-serif; font-size: 13.5px; letter-spacing: 0; color: #E3B955; text-transform: none; margin-bottom: 4px; grid-column: 1 / -1">Navigate</span><a href="index.html" style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #F4EFE4">Home</a><a href="experience.html" style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #F4EFE4">The Experience</a><a href="sites.html" style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #F4EFE4">Sacred &amp; Historical Sites</a><a href="services.html" style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #F4EFE4">Our Services</a><a href="fleet.html" style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #F4EFE4">Private Fleet</a><a href="inquire.html" style="font-family: Figtree, sans-serif; font-size: 13px; font-weight: 300; color: #F4EFE4">Inquire</a></nav>
+<div style="flex: 2 1 380px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: Figtree, sans-serif; font-size: 13.5px; letter-spacing: 0; color: #E3B955; text-transform: none">Where We Serve</span><div style="display: flex; flex-wrap: wrap; gap: 14px 24px"><div style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: Newsreader, serif; font-weight: 300; font-size: 19px; color: #F4EFE4">Makkah</span><span style="font-family: Figtree, sans-serif; font-size: 12px; font-weight: 300; color: #A9B4C4">From your hotel lobby, near the Haram</span></div><div style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: Newsreader, serif; font-weight: 300; font-size: 19px; color: #F4EFE4">Madinah</span><span style="font-family: Figtree, sans-serif; font-size: 12px; font-weight: 300; color: #A9B4C4">From your hotel lobby, near the Prophet's Mosque</span></div></div></div>
 </div>
-<div style="border-top: 1px solid rgba(227,185,85,0.28); padding: 12px 6vw; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 11px; letter-spacing: 0.1em; color: #A9B4C4">© 2026 Rihlat Aathaar. All rights reserved. · <a href="credits.html" style="color: inherit; text-decoration: underline; text-underline-offset: 3px">Credits</a> · <a href="staff.html" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline; text-underline-offset: 3px">Admin</a></span><span lang="ar" dir="rtl" style="font-family: Amiri, serif; font-size: 17px; color: #E3B955">رحلة آثار</span></div>
+<div style="border-top: 1px solid rgba(227,185,85,0.28); padding: 12px 6vw; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 11px; letter-spacing: 0.1em; color: #A9B4C4">© 2026 Rihlat Aathaar. All rights reserved. · <a href="credits.html" style="color: inherit; text-decoration: underline; text-underline-offset: 3px">Credits</a> · <a href="staff.html" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline; text-underline-offset: 3px">Admin</a> · <a href="ar.html" lang="ar" style="color: inherit; text-decoration: underline; text-underline-offset: 3px">العربية</a></span><span lang="ar" dir="rtl" style="font-family: Amiri, serif; font-size: 17px; color: #E3B955">رحلة آثار</span></div>
 </footer>
 </div>
 <script>
@@ -661,5 +661,6 @@ if(!reduce)setInterval(function(){if(vc.classList.contains('play'))req()},700);
 })();
 </script>
 
+<script src="trust.js?v=2" defer></script>
 </body>
 </html>

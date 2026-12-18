@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="bo-1530b">
+<meta name="app-version" content="bo-1630">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Back Office · Rihlat Aathaar</title>
@@ -136,7 +136,7 @@ html.dark .p-planned{background:#24324A;color:#C9D4E6}html.dark .p-progress{back
 <header>
   <img src="../images/logo-aathaar.png" alt="Rihlat Aathaar">
   <nav id="nav"></nav>
-  <div class="who"><span class="small" style="color:#6B7688" title="Back office version">v18.12 · 15:40</span><button class="b small" id="themeBtn" onclick="toggleTheme()" style="background:transparent;color:#E6CE96;border-color:rgba(227,185,85,.5)"></button><span id="who"></span><button class="b small" onclick="logout()">Sign out</button></div>
+  <div class="who"><span class="small" style="color:#6B7688" title="Back office version">v18.12 · 16:30</span><button class="b small" id="themeBtn" onclick="toggleTheme()" style="background:transparent;color:#E6CE96;border-color:rgba(227,185,85,.5)"></button><span id="who"></span><button class="b small" onclick="logout()">Sign out</button></div>
 </header>
 <main id="main"></main>
 </div>
@@ -284,7 +284,8 @@ function clsName(id) { const k = (D.cfg.classes || []).find(x => x.id === id); r
 async function publishFleet() {
   await fs.set("public/fleet", {vehicles: fleetForPlan(), updated: new Date().toISOString()});
   const c = D.cfg;
-  await fs.set("public/config", {classes: c.classes, shortMaxSites: c.shortMaxSites, bufferMin: c.bufferMin, slotStart: c.slotStart, slotEnd: c.slotEnd, slotStep: c.slotStep, visit: c.visit || {}, testMode: c.testMode !== false, waNumber: c.waNumber || ""});
+  await fs.set("public/config", {classes: c.classes, shortMaxSites: c.shortMaxSites, bufferMin: c.bufferMin, slotStart: c.slotStart, slotEnd: c.slotEnd, slotStep: c.slotStep, visit: c.visit || {}, testMode: c.testMode !== false, waNumber: c.waNumber || "",
+    crNumber: c.crNumber || "", licence: c.licence || "", email: c.email || "", address: c.address || ""});
 }
 async function publishBusy(date) {
   if (!date) return;
@@ -1132,6 +1133,12 @@ R.setup = async function () {
     + '<p class="small" style="margin:16px 0 6px"><b>Minutes spent at each site</b> <span class="muted">— used with driving time to work out how long a tour takes.</span></p><div class="form">'
     + RAPlan.SITES.map(x => '<label>' + esc(x.en) + '<input type="number" min="0" id="vs_' + x.id + '" value="' + ((P.visit || {})[x.id] != null ? P.visit[x.id] : x.visit) + '"></label>').join("") + '</div>'
     + '<div class="row" style="margin-top:14px"><button class="b gold small" onclick="saveSettings()">Save prices and planning</button><span class="small muted">Example: full tour of all 5 sites ≈ ' + Math.round(RAPlan.estimate(RAPlan.order(RAPlan.SITES.map(x => x.id)), P) / 6) / 10 + ' hours.</span></div></div>';
+  h += '<div class="card" style="margin-top:16px"><h3>Business details on the website</h3><p class="small muted" style="margin:6px 0 10px">Shown in the footer of every page and on About us. Leave a box empty to hide it.</p><div class="form">'
+    + '<label>Commercial registration (CR) number<input id="bd_cr" value="' + esc(P.crNumber || "") + '"></label>'
+    + '<label>Ministry of Tourism licence number<input id="bd_lic" value="' + esc(P.licence || "") + '"></label>'
+    + '<label>Email<input id="bd_em" type="email" value="' + esc(P.email || "") + '"></label>'
+    + '<label>Office address<input id="bd_ad" value="' + esc(P.address || "") + '" placeholder="e.g. Al Aziziyah, Makkah"></label></div>'
+    + '<div class="row" style="margin-top:12px"><button class="b gold" onclick="saveBiz()">Save business details</button><span class="small muted">The WhatsApp number below is shown too.</span></div></div>';
   h += '<div class="card" style="margin-top:16px"><h3>Business WhatsApp number</h3><p class="small muted" style="margin:6px 0 10px">After a website booking, guests are asked to tap <b>Confirm on WhatsApp</b>, which sends their booking reference to this number. That proves their number works on WhatsApp. Leave it empty to hide the button.</p>'
     + '<div class="row"><input id="st_wa" placeholder="+966 5x xxx xxxx" value="' + esc(P.waNumber || "") + '" style="max-width:260px"><button class="b gold" onclick="saveWaNumber()">Save</button></div></div>';
   const tm = P.testMode !== false;
@@ -1147,6 +1154,10 @@ async function saveSettings() {
   const visit = {}; RAPlan.SITES.forEach(x => visit[x.id] = +$("vs_" + x.id).value || 0);
   const o = {classes, visit, shortMaxSites: +$("st_short").value || 3, bufferMin: +$("st_buf").value || 0, slotStart: $("st_a").value || "06:00", slotEnd: $("st_b").value || "20:00", slotStep: P.slotStep || 30};
   try { await fs.set("config/settings", o); await loadBase(); await publishFleet(); toast("Saved. The website uses the new prices and times."); go("setup"); } catch (e) { fail(e); }
+}
+async function saveBiz() {
+  const v = {crNumber: $("bd_cr").value.trim(), licence: $("bd_lic").value.trim(), email: $("bd_em").value.trim(), address: $("bd_ad").value.trim()};
+  try { await fs.set("config/settings", v); await loadBase(); await publishFleet(); toast("Saved. The website shows them within a minute."); } catch (e) { fail(e); }
 }
 async function saveWaNumber() {
   const raw = $("st_wa").value.trim(), d = raw.replace(/\D/g, "").replace(/^00/, "");
