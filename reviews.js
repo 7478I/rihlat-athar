@@ -35,8 +35,7 @@
       + '<label>Your name <small>(as you would like it shown, e.g. "Aisha, London")</small><input id="rvName" maxlength="60"></label>'
       + '<label>Your words<textarea id="rvText" rows="4" maxlength="800" dir="auto"></textarea></label>'
       + '<label>Booking reference <small>(optional)</small><input id="rvRef" maxlength="20" placeholder="RA-…"></label>'
-      + '<button type="submit" class="rv-send">Send review</button><p class="rv-note" id="rvNote">Reviews are read by our team before they appear here.</p></form></details>'
-      + '<p class="rv-staff"><a href="staff.html" target="_blank" rel="noopener">Staff</a></p></div>';
+      + '<button type="submit" class="rv-send">Send review</button><p class="rv-note" id="rvNote">Reviews are read by our team before they appear here.</p></form></details></div>';
     box.innerHTML = h;
     if (location.hash === "#review" && !render.done) { render.done = true; setTimeout(function () { document.getElementById("review").scrollIntoView({behavior: "smooth"}); }, 300); }
     var more = document.getElementById("rvMore"); if (more) more.onclick = function () { showAll = true; render(); };
