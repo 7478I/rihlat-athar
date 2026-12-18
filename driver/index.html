@@ -201,7 +201,8 @@ function card(j, first) {
   h += '<div>';
   if (j.guestPhone && !isEmail) h += '<a class="btn" href="tel:+' + phoneDigits(j.guestPhone) + '">📞 ' + t("call") + '</a><a class="btn" href="https://wa.me/' + phoneDigits(j.guestPhone) + '" target="_blank" rel="noopener">💬 ' + t("wa") + '</a>';
   if (j.pickupLat) h += '<a class="btn gold" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + j.pickupLat + ',' + j.pickupLng + '">📍 ' + t("maphotel") + '</a>';
-  else if (j.hotel) h += '<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(j.hotel + ", Makkah") + '">📍 ' + t("maphotel") + '</a>';
+  else if (j.pickupLink) h += '<a class="btn gold" target="_blank" rel="noopener" href="' + esc(j.pickupLink) + '">📍 ' + t("maphotel") + '</a>';
+else if (j.hotel) h += '<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(j.hotel + ", Makkah") + '">📍 ' + t("maphotel") + '</a>';
   h += '</div>';
   const stops = (j.sites || []).map(site).filter(Boolean);
   if (stops.length || (j.otherSites || []).length) {

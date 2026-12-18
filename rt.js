@@ -11,7 +11,7 @@
   var handlers = [];
   var fill = function (tpl, scope) {
     // event attributes: onClick="{{ fn }}" / onChange="{{ fn }}"
-    tpl = tpl.replace(/\son(Click|Change)="\{\{([^}]+)\}\}"/g, function (m, ev, p) {
+    tpl = tpl.replace(/\son(Click|Change|Input|Focus)="\{\{([^}]+)\}\}"/g, function (m, ev, p) {
       var fn = look(scope, p); if (typeof fn !== 'function') return '';
       handlers.push(fn); return ' data-ev-' + ev.toLowerCase() + '="' + (handlers.length - 1) + '"';
     });
@@ -34,6 +34,7 @@
     if (a.nodeType !== b.nodeType || a.nodeName !== b.nodeName) { a.parentNode.replaceChild(b.cloneNode(true), a); return; }
     if (a.nodeType === 3 || a.nodeType === 8) { if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue; return; }
     if (a.nodeType !== 1) return;
+    if (a.hasAttribute('data-keep')) return;   /* owned by a widget (e.g. a map): leave it alone */
     morphAttrs(a, b);
     var tag = a.nodeName;
     if (tag === 'INPUT' || tag === 'TEXTAREA') {
@@ -75,6 +76,8 @@
       var hs = handlers;
       root.querySelectorAll('[data-ev-click]').forEach(function (el) { el.onclick = function (e) { hs[+el.getAttribute('data-ev-click')](e); }; });
       root.querySelectorAll('[data-ev-change]').forEach(function (el) { el.onchange = function (e) { hs[+el.getAttribute('data-ev-change')](e); }; });
+      root.querySelectorAll('[data-ev-input]').forEach(function (el) { el.oninput = function (e) { hs[+el.getAttribute('data-ev-input')](e); }; });
+      root.querySelectorAll('[data-ev-focus]').forEach(function (el) { el.onfocus = function (e) { hs[+el.getAttribute('data-ev-focus')](e); }; });
     }
   };
 })();
