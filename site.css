@@ -276,3 +276,4 @@ html{scroll-behavior:smooth}
 .rv-note{margin:0;font-size:13px;color:rgba(244,239,228,.55)}.rv-thanks{color:#E6CE96;font-family:Newsreader,serif;font-size:20px}
 @media (min-width:901px){.rv-in{margin-left:max(390px,calc((100vw - 1120px)/2));max-width:min(1120px,calc(100vw - 390px - 6vw))}}
 @media (max-width:900px){.rv{padding-bottom:130px}}
+.rv-staff{margin:56px 0 0;text-align:right}.rv-staff a{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,239,228,.28);text-decoration:none}.rv-staff a:hover{color:#E3B955}
