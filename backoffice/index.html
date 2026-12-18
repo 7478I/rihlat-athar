@@ -71,6 +71,33 @@ details summary{list-style:none;display:inline-block;font-size:12px;border:1px s
 .vmk .tag{margin-top:3px;background:var(--navy);color:var(--gold2);font-size:11px;padding:2px 8px;border-radius:10px;white-space:nowrap}
 .smk{width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--gold);color:var(--navy);font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center}
 @media(max-width:900px){.track{grid-template-columns:1fr;height:auto}#tmap{height:420px}}
+/* ---------- phones ---------- */
+@media(max-width:760px){
+ header{flex-wrap:wrap;gap:4px 10px;padding:6px 12px 0}
+ header img{height:42px}
+ header .who{gap:8px}
+ header .who [title="Back office version"],#who{display:none}
+ nav{order:3;width:calc(100% + 24px);margin:0 -12px;padding:2px 12px 8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ nav::-webkit-scrollbar{display:none}
+ nav button{flex:0 0 auto;padding:9px 13px}
+ main{padding:16px 12px 70px}
+ h2{font-size:23px}
+ .card{padding:14px;border-radius:12px}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+ .kpi{padding:12px 14px}.kpi b{font-size:26px}
+ .card table,.veh table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ th,td{padding:8px 8px}
+ .form{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ input,select,textarea{font-size:16px;min-height:40px}
+ input[type=checkbox],input[type=radio]{min-height:0}
+ button.b,a.b{padding:9px 14px}
+ button.small{padding:7px 12px;font-size:12.5px}
+ .row{gap:10px}
+ .veh{grid-template-columns:1fr}
+ .login{margin:4vh 12px;padding:24px 20px}
+ #tmap{height:60vh}
+}
+@media(max-width:420px){.form{grid-template-columns:1fr}}
 html.dark{--paper:#0B1424;--ink:#E9E4D8;--muted:#9AA6B8;--line:#26344D}
 html.dark body{background:var(--paper);color:var(--ink)}
 html.dark .card,html.dark .kpi,html.dark .login,html.dark .vrow,html.dark input,html.dark select,html.dark textarea,html.dark button.b,html.dark a.b,html.dark summary{background:#111C30;color:var(--ink);border-color:var(--line)}
@@ -108,7 +135,7 @@ html.dark .p-planned{background:#24324A;color:#C9D4E6}html.dark .p-progress{back
 <header>
   <img src="../images/logo-aathaar.png" alt="Rihlat Aathaar">
   <nav id="nav"></nav>
-  <div class="who"><span class="small" style="color:#6B7688" title="Back office version">v18.12 · 15:15</span><button class="b small" id="themeBtn" onclick="toggleTheme()" style="background:transparent;color:#E6CE96;border-color:rgba(227,185,85,.5)"></button><span id="who"></span><button class="b small" onclick="logout()">Sign out</button></div>
+  <div class="who"><span class="small" style="color:#6B7688" title="Back office version">v18.12 · 15:30</span><button class="b small" id="themeBtn" onclick="toggleTheme()" style="background:transparent;color:#E6CE96;border-color:rgba(227,185,85,.5)"></button><span id="who"></span><button class="b small" onclick="logout()">Sign out</button></div>
 </header>
 <main id="main"></main>
 </div>
@@ -292,6 +319,7 @@ let view = "today", timer = null;
 function nav() { $("nav").innerHTML = Object.entries(VIEWS).map(([k, v]) => '<button class="' + (k === view ? "on" : "") + '" onclick="go(\'' + k + '\')">' + v + '</button>').join(""); }
 async function go(v) {
   view = v; nav(); clearInterval(timer);
+  setTimeout(() => { const on = document.querySelector('nav button.on'); if (on && on.scrollIntoView) on.scrollIntoView({block: 'nearest', inline: 'center'}); }, 0);
   $("main").innerHTML = '<p class="muted">Loading…</p>';
   try { await R[v](); } catch (e) { $("main").innerHTML = '<div class="card"><h3>Could not load</h3><p class="err">' + esc(e.message) + '</p></div>'; }
   if (v !== "track" && tmap) { try { tmap.remove(); } catch (e) {} tmap = null; tmarks = {}; }
