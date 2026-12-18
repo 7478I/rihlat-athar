@@ -110,7 +110,7 @@ function cleanPhone(cc, raw) {
 }
 
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { dest: 'makkah', sites: {}, car: 'suv', start: '', end: '', time: '', guests: 2, party: 'suite', wheelchair: false, seats: false, lang: 'English', name: '', contact: '', cc: guessCc(), phone: '', hotel: '', done: false, ref: '', hint: '', sending: false, fleet: null, cfg: null, busy: {} }; }
+constructor(props) { super(props); this.state = { dest: 'makkah', sites: {}, car: 'suv', start: '', end: '', time: '', guests: 6, party: 'suite', wheelchair: false, seats: false, lang: 'English', name: '', contact: '', cc: guessCc(), phone: '', hotel: '', done: false, ref: '', hint: '', sending: false, fleet: null, cfg: null, busy: {} }; }
 componentDidMount() {
   var self = this;
   BOOK.get('public/fleet').then(function (d) { self.setState({ fleet: (d && d.vehicles) || [] }); }).catch(function () { self.setState({ fleet: [] }); });
@@ -174,7 +174,7 @@ const pr = cls ? (makkahPicked.length <= (cfg.shortMaxSites || 3) ? cls.short : 
 return {
 dests: DEST.map((d) => Object.assign({ label: d.label, note: '', pick: () => { if (st.dest === d.id) return; const keep = {}; SITES.forEach((x) => { if (st.sites[x.id] && x.city.toLowerCase() === d.id) keep[x.id] = true; }); set({ dest: d.id, sites: keep, time: '' }); } }, sty(st.dest === d.id))),
 sites: shown.map((s) => Object.assign({ label: s.name, note: '', pick: () => set({ sites: Object.assign({}, st.sites, { [s.id]: !st.sites[s.id] }) }) }, sty(!!st.sites[s.id]), cityLook(s.city))),
-cars: CARS.map((c) => Object.assign({ label: c.label, note: 'up to ' + capOf(c.id), pick: () => set(st.guests > capOf(c.id) ? { car: c.id, guests: capOf(c.id), hint: c.label + ' seats up to ' + capOf(c.id) + ' guests, so we set the group to ' + capOf(c.id) + '.' } : { car: c.id, hint: '' }) }, sty(st.car === c.id))),
+cars: CARS.map((c) => Object.assign({ label: c.label, note: 'up to ' + capOf(c.id), pick: () => set({ car: c.id, guests: capOf(c.id), hint: '' }) }, sty(st.car === c.id))),
 parties: PARTY.map((p) => Object.assign({ label: p.label, note: p.note, pick: () => set({ party: p.id }) }, sty(st.party === p.id))),
 reqs: [Object.assign({ label: 'Wheelchair assistance', note: '', pick: () => set({ wheelchair: !st.wheelchair }) }, sty(st.wheelchair)), Object.assign({ label: 'Child seats', note: '', pick: () => set({ seats: !st.seats }) }, sty(st.seats))],
 start: st.start, end: st.end, guests: st.guests, lang: st.lang, name: st.name, contact: st.contact, hotel: st.hotel, sumHotel: st.hotel ? st.hotel : 'Your hotel lobby',
