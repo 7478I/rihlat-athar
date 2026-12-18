@@ -47,7 +47,7 @@
 <sc-if value="{{ open }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 10px; padding-top: 14px">
 <label for="i-hotel" style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: Figtree, sans-serif; font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: #E3B955">Hotel (pick-up)</span><input id="i-hotel" type="text" value="{{ hotel }}" onChange="{{ setHotel }}" style="appearance: none; -webkit-appearance: none; width: 100%; box-sizing: border-box; background: #0A1628; border: 1px solid rgba(227,185,85,0.4); color: #F4EFE4; font-size: 15px; padding: 10px 14px; min-height: 42px; border-radius: 14px"></label>
 <div style="display: flex; gap: 10px; flex-wrap: wrap"><label for="i-name" style="flex: 1 1 140px; min-width: 0; display: flex; flex-direction: column; gap: 8px"><span style="font-family: Figtree, sans-serif; font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: #E3B955">Name</span><input id="i-name" type="text" autocomplete="name" value="{{ name }}" onChange="{{ setName }}" style="appearance: none; -webkit-appearance: none; width: 100%; box-sizing: border-box; background: #0A1628; border: 1px solid rgba(227,185,85,0.4); color: #F4EFE4; font-size: 15px; padding: 10px 14px; min-height: 42px; border-radius: 14px"></label>
-<label for="i-contact" style="flex: 1 1 140px; min-width: 0; display: flex; flex-direction: column; gap: 8px"><span style="font-family: Figtree, sans-serif; font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: #E3B955">WhatsApp or email</span><input id="i-contact" type="text" value="{{ contact }}" onChange="{{ setContact }}" style="appearance: none; -webkit-appearance: none; width: 100%; box-sizing: border-box; background: #0A1628; border: 1px solid rgba(227,185,85,0.4); color: #F4EFE4; font-size: 15px; padding: 10px 14px; min-height: 42px; border-radius: 14px"></label></div>
+<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 8px"><label for="i-phone" style="font-family: Figtree, sans-serif; font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: #E3B955">WhatsApp number</label><div style="display: flex; gap: 8px"><div style="position: relative; flex: 0 0 auto"><button type="button" id="i-cc" aria-label="Country code" aria-haspopup="listbox" onClick="{{ toggleCc }}" style="display: flex; align-items: center; gap: 7px; height: 100%; min-height: 42px; box-sizing: border-box; background: #0A1628; border: 1px solid rgba(227,185,85,0.4); color: #F4EFE4; font: inherit; font-size: 15px; padding: 0 12px; border-radius: 14px; cursor: pointer; white-space: nowrap"><img src="images/flags/{{ ccIso }}.png" alt="" width="20" height="15" style="border-radius: 2px; display: block">+{{ ccDial }}<span style="color: #E3B955; font-size: 11px">▾</span></button><div onClick="{{ closeCc }}" style="display: {{ ccDisp }}; position: fixed; inset: 0; z-index: 40"></div><div role="listbox" style="display: {{ ccDisp }}; position: fixed; top: {{ ccTop }}px; left: {{ ccLeft }}px; z-index: 41; width: 260px; max-height: {{ ccMax }}px; overflow-y: auto; background: #0E1B30; border: 1px solid rgba(227,185,85,0.45); border-radius: 12px; padding: 6px; box-shadow: 0 14px 40px rgba(0,0,0,.45)"><sc-for list="{{ ccList }}" as="o"><button type="button" role="option" onClick="{{ o.pick }}" style="display: flex; align-items: center; gap: 10px; width: 100%; background: {{ o.bg }}; border: 0; border-radius: 8px; color: #F4EFE4; font: inherit; font-size: 14px; padding: 8px 10px; cursor: pointer; text-align: left"><img src="images/flags/{{ o.iso }}.png" alt="" width="20" height="15" loading="lazy" style="border-radius: 2px; flex: 0 0 auto"><span style="flex: 1">{{ o.name }}</span><span style="color: #A9B4C4">+{{ o.dial }}</span></button></sc-for></div></div><input id="i-phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="{{ phonePh }}" value="{{ phone }}" onChange="{{ setPhone }}" style="appearance: none; -webkit-appearance: none; box-sizing: border-box; background: #0A1628; border: 1px solid rgba(227,185,85,0.4); color: #F4EFE4; font-size: 15px; padding: 10px 14px; min-height: 42px; border-radius: 14px; flex: 1 1 auto; width: 100%; min-width: 0"></div><span style="font-size: 12px; line-height: 1.5; color: #A9B4C4">{{ phoneNote }}</span></div></div>
 <button type="button" class="btn" onClick="{{ send }}" style="margin-top: 8px; padding: 15px 30px; min-height: 44px; background: #E3B955; border: 1px solid #E3B955; color: #0A1628; font-family: Figtree, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; border-radius: 14px; line-height: 1.35; text-align: center; box-sizing: border-box">{{ sendLabel }}</button>
 <p style="margin: 0; font-size: 13px; color: #A9B4C4; text-align: center">{{ hint }}</p>
 </div></sc-if>
@@ -93,8 +93,23 @@ var BOOK = (function () {
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
   };
 })();
+const CC = [['966','Saudi Arabia','sa'],['971','UAE','ae'],['965','Kuwait','kw'],['974','Qatar','qa'],['973','Bahrain','bh'],['968','Oman','om'],['92','Pakistan','pk'],['91','India','in'],['880','Bangladesh','bd'],['62','Indonesia','id'],['60','Malaysia','my'],['90','Türkiye','tr'],['20','Egypt','eg'],['44','United Kingdom','gb'],['1','USA','us'],['1','Canada','ca'],['93','Afghanistan','af'],['355','Albania','al'],['213','Algeria','dz'],['61','Australia','au'],['43','Austria','at'],['994','Azerbaijan','az'],['32','Belgium','be'],['387','Bosnia','ba'],['673','Brunei','bn'],['86','China','cn'],['251','Ethiopia','et'],['33','France','fr'],['49','Germany','de'],['98','Iran','ir'],['964','Iraq','iq'],['353','Ireland','ie'],['39','Italy','it'],['962','Jordan','jo'],['7','Kazakhstan','kz'],['254','Kenya','ke'],['383','Kosovo','xk'],['996','Kyrgyzstan','kg'],['961','Lebanon','lb'],['218','Libya','ly'],['960','Maldives','mv'],['223','Mali','ml'],['230','Mauritius','mu'],['212','Morocco','ma'],['31','Netherlands','nl'],['64','New Zealand','nz'],['227','Niger','ne'],['234','Nigeria','ng'],['47','Norway','no'],['970','Palestine','ps'],['63','Philippines','ph'],['7','Russia','ru'],['221','Senegal','sn'],['65','Singapore','sg'],['252','Somalia','so'],['27','South Africa','za'],['34','Spain','es'],['94','Sri Lanka','lk'],['249','Sudan','sd'],['46','Sweden','se'],['41','Switzerland','ch'],['963','Syria','sy'],['992','Tajikistan','tj'],['255','Tanzania','tz'],['66','Thailand','th'],['216','Tunisia','tn'],['993','Turkmenistan','tm'],['998','Uzbekistan','uz'],['967','Yemen','ye']];
+const DIAL = (iso) => (CC.find((c) => c[2] === iso) || CC[0])[0];
+function guessCc() {
+  try { const langs = navigator.languages || [navigator.language || '']; for (const l of langs) { const r = (String(l).split('-')[1] || '').toLowerCase(); if (CC.some((c) => c[2] === r)) return r; } } catch (e) {}
+  return 'sa';
+}
+/** National number as typed -> digits only, without the country code or a leading 0 (e.g. 0551234567 -> 551234567). */
+function cleanPhone(cc, raw) {
+  let d = String(raw || '').replace(/[^\d+]/g, '');
+  if (d.startsWith('+')) { d = d.slice(1); if (d.startsWith(cc)) d = d.slice(cc.length); }
+  else if (d.startsWith('00' + cc)) d = d.slice(2 + cc.length);
+  d = d.replace(/\D/g, '').replace(/^0+/, '');
+  return d;
+}
+
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { dest: 'both', sites: {}, car: 'suv', start: '', end: '', time: '', guests: 2, party: 'suite', wheelchair: false, seats: false, lang: 'English', name: '', contact: '', hotel: '', done: false, ref: '', hint: '', sending: false, fleet: null, cfg: null, busy: {} }; }
+constructor(props) { super(props); this.state = { dest: 'both', sites: {}, car: 'suv', start: '', end: '', time: '', guests: 2, party: 'suite', wheelchair: false, seats: false, lang: 'English', name: '', contact: '', cc: guessCc(), phone: '', hotel: '', done: false, ref: '', hint: '', sending: false, fleet: null, cfg: null, busy: {} }; }
 componentDidMount() {
   var self = this;
   BOOK.get('public/fleet').then(function (d) { self.setState({ fleet: (d && d.vehicles) || [] }); }).catch(function () { self.setState({ fleet: [] }); });
@@ -156,6 +171,21 @@ sendLabel: st.sending ? 'Sending…' : 'Request Booking',
 sumWhen: st.start ? fmt(st.start) + (st.time ? ' · ' + st.time : '') : 'Choose a date',
 sumGuests: st.guests + (st.guests === 1 ? ' guest' : ' guests') + ' · ' + CARS.find((c) => c.id === st.car).label, seatNote: 'Up to ' + capOf(st.car) + ' in the ' + CARS.find((c) => c.id === st.car).label, setEnd: (e) => set({ end: e.target.value }), setLang: (e) => set({ lang: e.target.value }),
 setHotel: (e) => set({ hotel: e.target.value }), setName: (e) => set({ name: e.target.value }), setContact: (e) => set({ contact: e.target.value }),
+ccIso: st.cc, ccDial: DIAL(st.cc), ccDisp: st.ccOpen ? 'block' : 'none', phone: st.phone, setPhone: (e) => set({ phone: e.target.value }),
+ccTop: st.ccTop || 0, ccLeft: st.ccLeft || 0, ccMax: st.ccMax || 300,
+toggleCc: () => {
+  if (st.ccOpen) return set({ ccOpen: false });
+  const r = document.getElementById('i-cc').getBoundingClientRect(), below = innerHeight - r.bottom - 12, above = r.top - 12;
+  const up = below < 220 && above > below, max = Math.min(300, up ? above : below);
+  set({ ccOpen: true, ccMax: Math.round(max), ccTop: Math.round(up ? r.top - 6 - max : r.bottom + 6), ccLeft: Math.round(Math.min(r.left, innerWidth - 270)) });
+  const shut = () => { window.removeEventListener('scroll', shut); window.removeEventListener('resize', shut); set({ ccOpen: false }); };
+  setTimeout(() => { window.addEventListener('scroll', shut, { passive: true }); window.addEventListener('resize', shut); }, 50);
+},
+closeCc: () => set({ ccOpen: false }),
+ccList: CC.map((c, i) => ({ iso: c[2], name: c[1], dial: c[0], bg: c[2] === st.cc ? 'rgba(227,185,85,0.16)' : 'transparent',
+  pick: () => { set({ cc: c[2], ccOpen: false }); setTimeout(() => { const el = document.getElementById('i-phone'); if (el) el.focus(); }, 0); } })),
+phonePh: st.cc === 'sa' ? '5X XXX XXXX' : 'Mobile number',
+phoneNote: (() => { const d = cleanPhone(DIAL(st.cc), st.phone); return d.length >= 6 ? 'We will message you on WhatsApp at +' + DIAL(st.cc) + ' ' + d : 'Your mobile number with WhatsApp, so we can confirm your journey.'; })(),
 less: () => set({ guests: Math.max(1, st.guests - 1), hint: '' }),
 more: () => { if (st.guests >= capOf(st.car)) { set({ hint: CARS.find((c) => c.id === st.car).label + ' seats up to ' + capOf(st.car) + ' guests. Choose a larger vehicle for more.' }); return; } set({ guests: st.guests + 1, hint: '' }); },
 sumDest: DEST.find((d) => d.id === st.dest).label,
@@ -168,7 +198,9 @@ open: !st.done, done: st.done, ref: st.ref, hint: st.hint,
 thanks: 'Thank you, ' + (st.name.trim().split(' ')[0] || 'dear guest'),
 send: () => {
   if (st.sending) return;
-  if (!st.name.trim() || !st.contact.trim()) { set({ hint: 'Please add your name and how we may reach you.' }); return; }
+  const dial = DIAL(st.cc), phoneDigits = cleanPhone(dial, st.phone);
+  if (!st.name.trim()) { set({ hint: 'Please add your name.' }); return; }
+  if (phoneDigits.length < 6 || phoneDigits.length > 14) { set({ hint: 'Please enter your WhatsApp mobile number.' }); return; }
   if (!st.start) { set({ hint: 'Please choose a date.' }); return; }
   if (!picked.length) { set({ hint: 'Please select at least one site.' }); return; }
   if (!st.time && slotList.some((x) => x.ok)) { set({ hint: 'Please choose a pick-up time.' }); return; }
@@ -176,7 +208,7 @@ send: () => {
   const b = { ref: ref, status: 'requested', source: 'Website', dest: st.dest, sites: pickedIds, tourSites: P.tourSites(makkahPicked),
     date: st.start, end: st.end || '', time: st.time || '', estMin: dur, guests: st.guests, party: st.party, car: st.car,
     wheelchair: st.wheelchair, childSeats: st.seats, lang: st.lang, hotel: st.hotel.trim().slice(0, 150),
-    name: st.name.trim().slice(0, 100), contact: st.contact.trim().slice(0, 100), created: new Date().toISOString() };
+    name: st.name.trim().slice(0, 100), contact: '+' + dial + phoneDigits, phoneCc: dial, phoneCountry: st.cc, phone: phoneDigits, created: new Date().toISOString() };
   set({ sending: true, hint: '' });
   BOOK.create('bookings', ref, b).then(() => set({ sending: false, done: true, ref: ref }))
     .catch(() => set({ sending: false, hint: 'Sorry, we could not send your request. Please check your connection and try again.' }));
