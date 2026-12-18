@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="app-version" content="bo-1530b">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Back Office · Rihlat Aathaar</title>
@@ -135,7 +136,7 @@ html.dark .p-planned{background:#24324A;color:#C9D4E6}html.dark .p-progress{back
 <header>
   <img src="../images/logo-aathaar.png" alt="Rihlat Aathaar">
   <nav id="nav"></nav>
-  <div class="who"><span class="small" style="color:#6B7688" title="Back office version">v18.12 · 15:30</span><button class="b small" id="themeBtn" onclick="toggleTheme()" style="background:transparent;color:#E6CE96;border-color:rgba(227,185,85,.5)"></button><span id="who"></span><button class="b small" onclick="logout()">Sign out</button></div>
+  <div class="who"><span class="small" style="color:#6B7688" title="Back office version">v18.12 · 15:40</span><button class="b small" id="themeBtn" onclick="toggleTheme()" style="background:transparent;color:#E6CE96;border-color:rgba(227,185,85,.5)"></button><span id="who"></span><button class="b small" onclick="logout()">Sign out</button></div>
 </header>
 <main id="main"></main>
 </div>
@@ -1170,6 +1171,18 @@ function start() {
 }
 if (session) start(); else if (!cfg().apiKey) toggleCfg(true);
 document.addEventListener("keydown", e => { if (e.key === "Enter" && !$("loginView").classList.contains("hide")) login(); });
+</script>
+<script>
+/* freshCheck: phones keep an old copy of this page for a while; if the live page is newer, load it */
+(function () {
+  try {
+    var mine = (document.querySelector('meta[name=app-version]') || {}).content;
+    fetch(location.pathname + '?fresh=' + Date.now(), {cache: 'no-store'}).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+      var m = t.match(/<meta name="app-version" content="([^"]+)"/);
+      if (m && mine && m[1] !== mine && sessionStorage.getItem('ra_fresh') !== m[1]) { sessionStorage.setItem('ra_fresh', m[1]); location.replace(location.pathname + '?v=' + encodeURIComponent(m[1]) + location.hash); }
+    }).catch(function () {});
+  } catch (e) {}
+})();
 </script>
 </body>
 </html>
