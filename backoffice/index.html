@@ -108,7 +108,7 @@ html.dark .p-planned{background:#24324A;color:#C9D4E6}html.dark .p-progress{back
 <header>
   <img src="../images/logo-aathaar.png" alt="Rihlat Aathaar">
   <nav id="nav"></nav>
-  <div class="who"><span class="small" style="color:#6B7688" title="Back office version">v18.12 · 14:45</span><button class="b small" id="themeBtn" onclick="toggleTheme()" style="background:transparent;color:#E6CE96;border-color:rgba(227,185,85,.5)"></button><span id="who"></span><button class="b small" onclick="logout()">Sign out</button></div>
+  <div class="who"><span class="small" style="color:#6B7688" title="Back office version">v18.12 · 15:00</span><button class="b small" id="themeBtn" onclick="toggleTheme()" style="background:transparent;color:#E6CE96;border-color:rgba(227,185,85,.5)"></button><span id="who"></span><button class="b small" onclick="logout()">Sign out</button></div>
 </header>
 <main id="main"></main>
 </div>
@@ -622,7 +622,7 @@ function bookingCard(b) {
     + (contactLink ? '<a class="b small" target="_blank" rel="noopener" href="' + esc(contactLink) + '">Message guest</a><select class="small" style="padding:4px 6px" title="Language of messages to this guest" onchange="setMsgLang(\'' + esc(b._id) + '\',this.value)">' + Object.keys(MSG_LANGS).map(k => '<option value="' + k + '"' + (k === msgLang(b) ? " selected" : "") + '>' + MSG_LANGS[k] + '</option>').join("") + '</select>' : "") + '</div>';
   h += '<div class="form" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">'
     + kv("Guest", esc(b.name) + '<div class="small">' + esc(b.contact) + '</div>') + kv("Date", esc(fmtDate(b.date)) + (b.end ? '<div class="small muted">until ' + esc(fmtDate(b.end)) + '</div>' : ""))
-    + kv("Pick-up time", esc(b.time || "not chosen")) + kv("Hotel", esc(b.hotel || "—")) + kv("Guests", esc(b.guests) + " · " + esc(clsName(b.car)))
+    + kv("Pick-up time", esc(b.time || "not chosen")) + kv("Hotel", esc(b.hotel || "—") + (b.pickupLat ? ' <a class="small" target="_blank" rel="noopener" href="https://www.google.com/maps?q=' + b.pickupLat + ',' + b.pickupLng + '">📍 map</a>' : "")) + kv("Guests", esc(b.guests) + " · " + esc(clsName(b.car)))
     + kv("Tour length", hours(b.estMin)) + '</div>';
   h += '<p class="small" style="margin:12px 0 0"><b>Sites chosen:</b> ' + esc(web.join(" · ") || "—") + '</p>';
   if (b.message) h += '<p class="small" style="margin:4px 0 0;white-space:pre-wrap"><b>Notes:</b> ' + esc(b.message) + '</p>';
@@ -697,6 +697,7 @@ async function confirmBooking(id) {
     const trip = await fs.create("trips", {date: b.date, time, vehicle, status: "planned", sites: b.tourSites || [], otherSites, hotel: b.hotel || "", ref: b.ref || id,
       source: b.source || "Website", guests: b.guests || 0, price, notes: extras, bookingId: id, durationMin: dur, paid: false,
       guestName: b.name || "", guestPhone: b.contact || "", job: "assigned",
+      pickupLat: b.pickupLat || 0, pickupLng: b.pickupLng || 0,
       updated: new Date().toISOString(), updatedBy: session.email});
     await fs.set("bookings/" + id, {status: "confirmed", tripId: trip._id, vehicle, time, price, confirmedBy: session.email, confirmedAt: new Date().toISOString()});
     Object.assign(b, {status: "confirmed", tripId: trip._id, vehicle, time, price});

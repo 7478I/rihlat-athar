@@ -25,6 +25,30 @@
     tpl = tpl.replace(/<sc-if value="\{\{([^}]+)\}\}"[^>]*>([\s\S]*?)<\/sc-if>/g, function (m, p, inner) { return look(scope, p) ? inner : ''; });
     return fill(tpl, scope);
   };
+  /* Update the page in place instead of rebuilding it, so an open date picker, a focused field or a dropdown is never torn down. */
+  var morphAttrs = function (a, b) {
+    for (var i = a.attributes.length - 1; i >= 0; i--) { var n = a.attributes[i].name; if (!b.hasAttribute(n)) a.removeAttribute(n); }
+    for (var j = 0; j < b.attributes.length; j++) { var at = b.attributes[j]; if (a.getAttribute(at.name) !== at.value) a.setAttribute(at.name, at.value); }
+  };
+  var morph = function (a, b) {
+    if (a.nodeType !== b.nodeType || a.nodeName !== b.nodeName) { a.parentNode.replaceChild(b.cloneNode(true), a); return; }
+    if (a.nodeType === 3 || a.nodeType === 8) { if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue; return; }
+    if (a.nodeType !== 1) return;
+    morphAttrs(a, b);
+    var tag = a.nodeName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA') {
+      var v = b.getAttribute('value'); if (tag === 'TEXTAREA') v = b.value;
+      if (a !== document.activeElement && v != null && a.value !== v && a.type !== 'checkbox' && a.type !== 'radio' && a.type !== 'file') a.value = v;
+      if (a.type === 'checkbox' || a.type === 'radio') a.checked = b.hasAttribute('checked');
+      return;
+    }
+    morphKids(a, b);
+  };
+  var morphKids = function (a, b) {
+    var bk = b.childNodes, i;
+    for (i = 0; i < bk.length; i++) { if (a.childNodes[i]) morph(a.childNodes[i], bk[i]); else a.appendChild(bk[i].cloneNode(true)); }
+    while (a.childNodes.length > bk.length) a.removeChild(a.lastChild);
+  };
   function DCLogic(props) { this.props = props || {}; this.state = {}; }
   DCLogic.prototype.setState = function (patch) { for (var k in patch) this.state[k] = patch[k]; window.RT.render(); };
   DCLogic.prototype.forceUpdate = function () { window.RT.render(); };
@@ -42,9 +66,11 @@
       var key = html.replace(/data-ev-\w+="\d+"/g, '');
       if (key !== last) {
         var y = window.scrollY;
-        root.innerHTML = html; last = key;
-        root.querySelectorAll('select[value]').forEach(function (s) { s.value = s.getAttribute('value'); });
-        window.scrollTo(0, y);
+        if (last === null) root.innerHTML = html;
+        else { var fresh = document.createElement(root.tagName); fresh.innerHTML = html; morphKids(root, fresh); }
+        last = key;
+        root.querySelectorAll('select[value]').forEach(function (s) { if (s !== document.activeElement) s.value = s.getAttribute('value'); });
+        if (window.scrollY !== y) window.scrollTo(0, y);
       }
       var hs = handlers;
       root.querySelectorAll('[data-ev-click]').forEach(function (el) { el.onclick = function (e) { hs[+el.getAttribute('data-ev-click')](e); }; });

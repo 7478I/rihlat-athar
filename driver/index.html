@@ -185,7 +185,7 @@ function site(id) { return (RAPlan.SITES || []).find(s => s.id === id); }
 function phoneDigits(p) { let d = String(p || "").replace(/[^\d+]/g, ""); if (d.startsWith("+")) d = d.slice(1); else if (d.startsWith("05")) d = "966" + d.slice(1); else if (d.startsWith("00")) d = d.slice(2); return d; }
 function routeUrl(j) {
   const pts = (j.sites || []).map(site).filter(Boolean).map(s => s.lat + "," + s.lon);
-  const h = encodeURIComponent((j.hotel || "Masjid al-Haram") + ", Makkah");
+  const h = j.pickupLat ? j.pickupLat + "," + j.pickupLng : encodeURIComponent((j.hotel || "Masjid al-Haram") + ", Makkah");
   return "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=" + h + "&destination=" + h + (pts.length ? "&waypoints=" + encodeURIComponent(pts.join("|")) : "");
 }
 const STEP = ["assigned", "accepted", "enroute", "onboard", "finished"];
@@ -200,7 +200,8 @@ function card(j, first) {
     + (j.notes ? '<b>' + t("notes") + '</b><span>' + esc(j.notes) + '</span>' : "") + '</div>';
   h += '<div>';
   if (j.guestPhone && !isEmail) h += '<a class="btn" href="tel:+' + phoneDigits(j.guestPhone) + '">📞 ' + t("call") + '</a><a class="btn" href="https://wa.me/' + phoneDigits(j.guestPhone) + '" target="_blank" rel="noopener">💬 ' + t("wa") + '</a>';
-  if (j.hotel) h += '<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(j.hotel + ", Makkah") + '">📍 ' + t("maphotel") + '</a>';
+  if (j.pickupLat) h += '<a class="btn gold" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + j.pickupLat + ',' + j.pickupLng + '">📍 ' + t("maphotel") + '</a>';
+  else if (j.hotel) h += '<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(j.hotel + ", Makkah") + '">📍 ' + t("maphotel") + '</a>';
   h += '</div>';
   const stops = (j.sites || []).map(site).filter(Boolean);
   if (stops.length || (j.otherSites || []).length) {
