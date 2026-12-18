@@ -145,6 +145,18 @@ const todayStr = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Riyadh' }).f
 const nowMin = (() => { const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Riyadh', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date()).split(':'); return (+p[0]) * 60 + (+p[1]); })();
 const busy = st.start ? st.busy[st.start] : null;
 let slotList = [], availNote = '';
+/** Plain reason when no time fits, so guests know what to change. */
+const whyFull = () => {
+  const tm = (m) => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+  const big = fleet.filter((v) => v.active !== false && (v.seats || 0) >= st.guests);
+  if (!big.length) return 'Our vehicles of this type seat up to ' + Math.max(0, ...fleet.map((v) => v.seats || 0)) + '. Choose a larger vehicle, or send your request and we will arrange it.';
+  const s0 = P.toMin(cfg.slotStart || '06:00'), s1 = P.toMin(cfg.slotEnd || '20:00');
+  const win = big.map((v) => { const a = Math.max(s0, v.shiftStart ? P.toMin(v.shiftStart) : 0), b = v.shiftEnd ? P.toMin(v.shiftEnd) : 24 * 60; return {a: a, b: b, len: Math.min(b, s1 + dur) - a}; })
+    .sort((x, y) => y.len - x.len)[0];
+  if (dur > win.len) return 'This route takes about ' + hrs(dur) + ', longer than our service hours that day (' + tm(win.a) + '–' + tm(win.b) + '). Choose fewer sites, or send your request and we will arrange it personally.';
+  if (st.start === todayStr && nowMin + 120 + dur > win.b) return 'There is no longer time for this route today. Please choose another date, or send your request and we will do our best.';
+  return 'This day is fully booked for your group. Choose another date, or send your request and we will suggest options.';
+};
 if (madinahOnly) availNote = 'Madinah journeys are arranged personally by our team; choose a preferred time and we will confirm.';
 else if (!st.start) availNote = 'Choose a date to see the available pick-up times.';
 else if (!makkahPicked.length) availNote = 'Select the sites you would like to visit to see the available times.';
@@ -152,7 +164,7 @@ else if (st.fleet && !st.fleet.length) availNote = 'Choose your preferred time; 
 else if (st.fleet && busy) {
   slotList = P.slots(fleet, busy, dur, st.guests, cfg, st.start === todayStr ? nowMin + 120 : (st.start < todayStr ? 99999 : null));
   const free = slotList.filter((x) => x.ok).length;
-  availNote = free ? free + ' pick-up times available · tour about ' + hrs(dur) : 'This day is fully booked for your group. Choose another date, or send your request and we will suggest options.';
+  availNote = free ? free + ' pick-up times available · tour about ' + hrs(dur) : whyFull();
 } else availNote = 'Checking availability…';
 const times = [{ v: '', label: st.start ? 'Select a time' : 'Choose a date first', dis: '' }].concat(
   slotList.length ? slotList.map((x) => ({ v: x.time, label: x.time + (x.ok ? '' : '  ·  fully booked'), dis: x.ok ? '' : 'disabled' }))

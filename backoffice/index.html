@@ -108,7 +108,7 @@ html.dark .p-planned{background:#24324A;color:#C9D4E6}html.dark .p-progress{back
 <header>
   <img src="../images/logo-aathaar.png" alt="Rihlat Aathaar">
   <nav id="nav"></nav>
-  <div class="who"><span class="small" style="color:#6B7688" title="Back office version">v18.12 · 13:00</span><button class="b small" id="themeBtn" onclick="toggleTheme()" style="background:transparent;color:#E6CE96;border-color:rgba(227,185,85,.5)"></button><span id="who"></span><button class="b small" onclick="logout()">Sign out</button></div>
+  <div class="who"><span class="small" style="color:#6B7688" title="Back office version">v18.12 · 14:30</span><button class="b small" id="themeBtn" onclick="toggleTheme()" style="background:transparent;color:#E6CE96;border-color:rgba(227,185,85,.5)"></button><span id="who"></span><button class="b small" onclick="logout()">Sign out</button></div>
 </header>
 <main id="main"></main>
 </div>
@@ -263,6 +263,11 @@ async function publishBusy(date) {
   const trips = await fs.range("trips", "date", date, date);
   const items = RAPlan.busyFromTrips(trips, fleetForPlan(), D.cfg).map(b => ({v: b.v, s: b.s, e: b.e}));
   await fs.set("busy/" + date, {items, updated: new Date().toISOString()});
+}
+/** Hours a vehicle can take guests, as the website sees them; warns when they look too short. */
+function shiftNote(v) {
+  const a = RAPlan.toMin(v.shiftStart || "00:00"), b = v.shiftEnd ? RAPlan.toMin(v.shiftEnd) : 24 * 60, len = b - Math.max(a, RAPlan.toMin(D.cfg.slotStart || "06:00"));
+  return len < 8 * 60 ? '<div class="small warnbar" style="margin-top:6px;padding:6px 10px;border-radius:8px">Works ' + esc(v.shiftStart || "00:00") + '–' + esc(v.shiftEnd || "24:00") + ': the website only offers tours that finish by ' + esc(v.shiftEnd || "24:00") + '. Longer routes will show as fully booked.</div>' : "";
 }
 function vehName(id) { const v = D.vehicles.find(x => x._id === id); return v ? (v.name || v._id) : (id || "—"); }
 
@@ -918,7 +923,7 @@ R.fleet = async function (quiet) {
   let h = '<div class="row"><h2>Fleet</h2></div>';
   h += '<div class="card" style="margin-top:16px"><div class="row"><h3>Vehicles</h3><span class="sp"></span><button class="b gold small" onclick="vehForm()">+ Add vehicle</button></div><div id="vehFormBox"></div><table style="margin-top:10px"><tr><th>Code</th><th>Name</th><th>Type</th><th class="num">Seats</th><th>Shift</th><th>Plate</th><th>Driver</th><th>Driver phone</th><th class="num">Tablets</th><th></th></tr>';
   if (!D.vehicles.length) h += '<tr><td colspan="10" class="muted">No vehicles yet.</td></tr>';
-  for (const v of D.vehicles) h += '<tr><td><b>' + esc(v._id) + '</b>' + (v.active === false ? ' <span class="pill p-cancelled">Off</span>' : "") + '</td><td>' + esc(v.name) + '</td><td>' + esc(clsName(v.cls)) + '</td><td class="num">' + (v.seats ? esc(v.seats) : '<span class="err">set</span>') + '</td><td class="small">' + esc((v.shiftStart || "") + (v.shiftEnd ? "–" + v.shiftEnd : "")) + '</td><td>' + esc(v.plate) + '</td><td>' + esc(v.driver) + '</td><td>' + esc(v.phone) + '</td><td class="num">' + D.tablets.filter(t => t.vehicle === v._id).length + '</td><td style="white-space:nowrap"><button class="b small" onclick="vehForm(\'' + esc(v._id) + '\')">Edit</button> <button class="b small" onclick="driverLogin(\'' + esc(v._id) + '\')">' + (v.driverUser ? "New driver login (" + esc(v.driverUser) + ")" : "+ Driver login") + '</button> <button class="b small danger" onclick="delVeh(\'' + esc(v._id) + '\')">Delete</button></td></tr>';
+  for (const v of D.vehicles) h += '<tr><td><b>' + esc(v._id) + '</b>' + (v.active === false ? ' <span class="pill p-cancelled">Off</span>' : "") + '</td><td>' + esc(v.name) + '</td><td>' + esc(clsName(v.cls)) + '</td><td class="num">' + (v.seats ? esc(v.seats) : '<span class="err">set</span>') + '</td><td class="small">' + esc((v.shiftStart || "") + (v.shiftEnd ? "–" + v.shiftEnd : "")) + shiftNote(v) + '</td><td>' + esc(v.plate) + '</td><td>' + esc(v.driver) + '</td><td>' + esc(v.phone) + '</td><td class="num">' + D.tablets.filter(t => t.vehicle === v._id).length + '</td><td style="white-space:nowrap"><button class="b small" onclick="vehForm(\'' + esc(v._id) + '\')">Edit</button> <button class="b small" onclick="driverLogin(\'' + esc(v._id) + '\')">' + (v.driverUser ? "New driver login (" + esc(v.driverUser) + ")" : "+ Driver login") + '</button> <button class="b small danger" onclick="delVeh(\'' + esc(v._id) + '\')">Delete</button></td></tr>';
   h += '</table></div>';
   const tabs = D.tablets.slice().sort((a, b) => (a.vehicle || "~").localeCompare(b.vehicle || "~") || (a.label || "").localeCompare(b.label || ""));
   h += '<div class="card"><div class="row"><h3>Tablets</h3><span class="muted small">A new tablet appears here by itself the first time it connects. Tick several tablets to assign them to a vehicle in one go; seats are numbered automatically.</span></div>'
